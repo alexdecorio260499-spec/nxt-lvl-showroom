@@ -258,5 +258,31 @@ export const CONCEPTS_DATA = [
     heroStyle: '3x3 photo matrix featuring Mauritian cultural portraits and festival scenography with graphic badge overlays',
     layoutStyle: 'Curated lookbook grid with radiating crown spike accents and concentric eye targets',
     bestFor: 'Curated seasonal event drops, bespoke merchandise, and exclusive experience releases'
+  },
+  {
+    id: 'concept-acquisition',
+    number: '11',
+    name: 'Visual Luxury & Client Acquisition',
+    category: 'Client Acquisition Engine',
+    tagline: 'Dark Luxury • 3-Tap Experience Builder • Low Text • WhatsApp-First',
+    description: 'Designed specifically to convert new clients effortlessly. 80% visual / 20% copy, 9:16 mobile video reels, visual format cards, and a 3-tap experience configurator connected directly to WhatsApp (+230).',
+    philosophy: 'Maximizes conversion by eliminating blank-form friction, respecting user attention, and delivering immediate visual impact.',
+    palette: {
+      bg: '#07080A',
+      text: '#FFFFFF',
+      accent: '#D1211E',
+      secondary: '#4076E6',
+      surface: '#0E1016',
+      border: 'rgba(255, 255, 255, 0.12)'
+    },
+    paletteSwatches: ['#07080A', '#D1211E', '#4076E6', '#10B981'],
+    typography: {
+      heading: 'Towering Bold Condensed & Space Grotesk',
+      body: 'Inter & JetBrains Mono',
+      style: 'Ultra-Lean Microcopy, Tagline Badges, Zero Long Paragraphs'
+    },
+    heroStyle: 'Atmospheric dark luxury hero with subtle radiating spikes, towering brand headline, and direct 30-second builder CTA',
+    layoutStyle: 'Mobile-first vertical reels, 6 visual offering cards, 3-step experience builder, and persistent WhatsApp pill',
+    bestFor: 'Maximum B2B and private client conversion, luxury event commissioning, and high-converting mobile acquisition'
   }
 ];

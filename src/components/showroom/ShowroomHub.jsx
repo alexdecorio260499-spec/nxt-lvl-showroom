@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Grid as GridIcon, Table, Sparkles, Check, ArrowRight, Award, MessageSquare, Filter, Layers, Smartphone } from 'lucide-react';
+import { Grid as GridIcon, Table, Sparkles, Check, ArrowRight, Award, MessageSquare, Filter, Layers, Smartphone, Zap } from 'lucide-react';
 import BrandLogo, { BrandFullLockup } from '../brand/BrandLogo.jsx';
 import { WavyArmDivider, RadiatingSpikesBurst, ConcentricEyeTarget, EditorialStamp } from '../brand/BrandMotifs.jsx';
 import ConceptCard from './ConceptCard.jsx';
@@ -19,6 +19,7 @@ export default function ShowroomHub({
 
   const categories = [
     'All',
+    'Client Acquisition Engine',
     'High-Fashion Editorial',
     'Swiss Graphic Design',
     'Contemporary Art-Direction',
@@ -52,6 +53,14 @@ export default function ShowroomHub({
           <BrandLogo size="lg" />
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => onExploreConcept('concept-acquisition')}
+              className="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-[#D1211E] text-white hover:bg-[#b01815] shadow-sm animate-pulse"
+            >
+              <Zap className="w-3.5 h-3.5 fill-white" />
+              <span>⚡ Client Acquisition Engine</span>
+            </button>
+
             <button
               onClick={onOpenInstagram}
               className="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-[#000000] text-white hover:bg-[#D1211E] border-2 border-transparent shadow-sm"

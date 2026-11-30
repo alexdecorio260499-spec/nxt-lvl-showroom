@@ -16,12 +16,13 @@ import Concept07ArchitecturalMinimalism from './components/concepts/Concept07Arc
 import Concept08ModernAbstract from './components/concepts/Concept08ModernAbstract.jsx';
 import Concept09ContemporaryMauritian from './components/concepts/Concept09ContemporaryMauritian.jsx';
 import Concept10BrutalistMonochrome from './components/concepts/Concept10BrutalistMonochrome.jsx';
+import ConceptClientAcquisition from './components/concepts/ConceptClientAcquisition.jsx';
 
 export default function App() {
   const [currentView, setCurrentView] = useState(() => {
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('concept')) {
+      if (urlParams.get('concept') || urlParams.get('view') === 'acquisition') {
         return 'concept';
       }
       if (urlParams.get('view') === 'instagram' || window.location.hash === '#instagram') {
@@ -34,9 +35,13 @@ export default function App() {
   const [activeConceptIndex, setActiveConceptIndex] = useState(() => {
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('view') === 'acquisition') {
+        const acqIdx = CONCEPTS_DATA.findIndex((c) => c.id === 'concept-acquisition');
+        if (acqIdx !== -1) return acqIdx;
+      }
       const c = urlParams.get('concept');
       if (c) {
-        const idx = CONCEPTS_DATA.findIndex((item) => item.id === c || item.number === c || item.number === `0${c}`);
+        const idx = CONCEPTS_DATA.findIndex((item) => item.id === c || item.number === c || item.number === `0${c}` || (c === 'acquisition' && item.id === 'concept-acquisition'));
         if (idx !== -1) return idx;
       }
     }
@@ -153,6 +158,7 @@ export default function App() {
       case 'concept-08': return <Concept08ModernAbstract {...props} />;
       case 'concept-09': return <Concept09ContemporaryMauritian {...props} />;
       case 'concept-10': return <Concept10BrutalistMonochrome {...props} />;
+      case 'concept-acquisition': return <ConceptClientAcquisition {...props} />;
       default: return <Concept01BoldCinematic {...props} />;
     }
   };
