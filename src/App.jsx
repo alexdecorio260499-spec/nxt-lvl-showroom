@@ -4,6 +4,7 @@ import ShowroomHub from './components/showroom/ShowroomHub.jsx';
 import PersistentConceptNav from './components/common/PersistentConceptNav.jsx';
 import SelectionModal from './components/common/SelectionModal.jsx';
 import InstagramGridShowroom from './components/social/InstagramGridShowroom.jsx';
+import CommunicationStrategyView from './components/strategy/CommunicationStrategyView.jsx';
 
 // Import all 10 Concept Components
 import Concept01BoldCinematic from './components/concepts/Concept01BoldCinematic.jsx';
@@ -24,6 +25,9 @@ export default function App() {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('concept') || urlParams.get('view') === 'acquisition') {
         return 'concept';
+      }
+      if (urlParams.get('view') === 'strategy' || window.location.hash === '#strategy') {
+        return 'strategy';
       }
       if (urlParams.get('view') === 'instagram' || window.location.hash === '#instagram') {
         return 'instagram';
@@ -165,10 +169,25 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen">
-      {currentView === 'instagram' ? (
+      {currentView === 'strategy' ? (
+        <CommunicationStrategyView
+          onBackToHub={() => {
+            setCurrentView('hub');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onOpenInstagram={() => {
+            setCurrentView('instagram');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      ) : currentView === 'instagram' ? (
         <InstagramGridShowroom
           onBackToWebsite={() => {
             setCurrentView('hub');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onOpenStrategy={() => {
+            setCurrentView('strategy');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
@@ -181,6 +200,10 @@ export default function App() {
           onOpenSummary={() => setIsSummaryOpen(true)}
           onOpenInstagram={() => {
             setCurrentView('instagram');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onOpenStrategy={() => {
+            setCurrentView('strategy');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           comments={comments}

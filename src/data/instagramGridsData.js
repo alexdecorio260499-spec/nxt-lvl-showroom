@@ -37,7 +37,12 @@ export const INSTAGRAM_PROFILE_DATA = {
   ]
 };
 
+import { NEW_X_CAMPAIGNS_DATA } from './newXCampaignGridsData.js';
+
 export const INSTAGRAM_GRIDS_DATA = [
+  // 3 NEW 10-YEAR ANNIVERSARY X CAMPAIGN CONCEPTS (DECEMBER 10 YEARS IN MOTION)
+  ...NEW_X_CAMPAIGNS_DATA,
+
   // =========================================================================
   // CAMPAIGN 02 — THE LIVING X (AN X THAT FLOWS, MOVES AND CONNECTS)
   // Inspired directly by the NXT LVL logo's blue human silhouette & wavy arms

@@ -18,6 +18,7 @@ import {
   AnniversaryTenStamp,
   BRAND_COLORS
 } from '../brand/BrandMotifs.jsx';
+import NewXTileMotif from './NewXTileMotifs.jsx';
 
 export default function InstagramPostTile({ post, onClick, isSelected, isMini = false }) {
   const {
@@ -61,6 +62,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
         /* CASE B: GENERATIVE INTERACTIVE GRAPHIC TILES BASED ON SLIDES 22 & 23 */
         <>
           {/* 1. BACKGROUND PHOTOGRAPHY & SHAPE MASKS */}
+          <NewXTileMotif cropShape={cropShape} image={image} isMini={isMini} post={post} />
 
           {/* Style 1: Stacked TALENT (poppy red background + B&W portrait + massive white letters) */}
           {cropShape === 'stacked-talent' && (
@@ -1055,8 +1057,13 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 />
               )}
 
-              {/* Top-Right Decorative Motif */}
+              {/* Top-Right Decorative Motif & Placeholder Tag */}
               <div className="flex items-center gap-1">
+                {post.isPlaceholder && !isMini && (
+                  <span className="text-[6.5px] font-mono uppercase px-1.5 py-0.5 rounded bg-black/70 text-neutral-200 font-bold border border-white/20 drop-shadow">
+                    ARCHIVE PLACEHOLDER
+                  </span>
+                )}
                 {motif === 'intertwined-s' && <IntertwinedWavySMark size={isMini ? 12 : 20} />}
                 {motif === 'concentric-eye' && <ConcentricEyeTarget size={isMini ? 10 : 18} />}
                 {motif === 'spikes' && <RadiatingSpikesBurst size={isMini ? 12 : 20} />}

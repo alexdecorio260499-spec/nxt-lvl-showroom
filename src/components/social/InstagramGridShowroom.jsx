@@ -26,8 +26,11 @@ import {
   Film,
   Compass,
   Layers,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Trash2,
+  RotateCcw
 } from 'lucide-react';
+import DeleteConfirmModal from '../common/DeleteConfirmModal.jsx';
 import { 
   WavyArmDivider, 
   RadiatingSpikesBurst, 
@@ -36,12 +39,55 @@ import {
   BRAND_COLORS
 } from '../brand/BrandMotifs.jsx';
 
-export default function InstagramGridShowroom({ onBackToWebsite }) {
+export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy }) {
   const [activeGridIndex, setActiveGridIndex] = useState(0);
   const [viewMode, setViewMode] = useState('phone'); // 'phone' | 'grid' | 'comparison'
   const [selectedPost, setSelectedPost] = useState(null);
   const [copiedCaption, setCopiedCaption] = useState(false);
   const [useExactSlideCrops, setUseExactSlideCrops] = useState(true);
+
+  // Persistent grid deletions
+  const [deletedGridIds, setDeletedGridIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('nxt_lvl_deleted_grids');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+  const [gridToDelete, setGridToDelete] = useState(null);
+  const [undoDeletedGrid, setUndoDeletedGrid] = useState(null);
+
+  const visibleGrids = INSTAGRAM_GRIDS_DATA.filter(g => !deletedGridIds.includes(g.id));
+  const activeGrid = visibleGrids[activeGridIndex] || visibleGrids[0] || INSTAGRAM_GRIDS_DATA[0];
+
+  const handleDeleteConfirm = () => {
+    if (!gridToDelete) return;
+    const nextDeleted = [...deletedGridIds, gridToDelete.id];
+    setDeletedGridIds(nextDeleted);
+    localStorage.setItem('nxt_lvl_deleted_grids', JSON.stringify(nextDeleted));
+    setUndoDeletedGrid(gridToDelete);
+    setGridToDelete(null);
+    if (activeGridIndex >= visibleGrids.length - 1) {
+      setActiveGridIndex(Math.max(0, visibleGrids.length - 2));
+    }
+    setTimeout(() => {
+      setUndoDeletedGrid(prev => (prev?.id === gridToDelete.id ? null : prev));
+    }, 6000);
+  };
+
+  const handleUndoDelete = () => {
+    if (!undoDeletedGrid) return;
+    const nextDeleted = deletedGridIds.filter(id => id !== undoDeletedGrid.id);
+    setDeletedGridIds(nextDeleted);
+    localStorage.setItem('nxt_lvl_deleted_grids', JSON.stringify(nextDeleted));
+    setUndoDeletedGrid(null);
+  };
+
+  const handleRestoreAll = () => {
+    setDeletedGridIds([]);
+    localStorage.removeItem('nxt_lvl_deleted_grids');
+  };
   
   // Client selection persistence for Instagram
   const [selectedGridId, setSelectedGridId] = useState(() => {
@@ -55,8 +101,6 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
       return {};
     }
   });
-
-  const activeGrid = INSTAGRAM_GRIDS_DATA[activeGridIndex] || INSTAGRAM_GRIDS_DATA[0];
 
   // Save selection
   const handleSelectGrid = (gridId) => {
@@ -95,6 +139,14 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Showroom</span>
+            </button>
+            <button
+              onClick={onOpenStrategy}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#4076E6] text-white rounded-md text-xs font-mono font-bold hover:bg-[#285dc7] transition-colors shadow-sm"
+              title="View December-January Campaign Strategy & Content Calendar"
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Dec–Jan Strategy</span>
             </button>
             <div className="h-5 w-px bg-black/10 hidden sm:block" />
             <div className="flex items-center gap-2">
@@ -142,7 +194,7 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
               }`}
             >
               <Columns3 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">All {INSTAGRAM_GRIDS_DATA.length} Directions</span>
+              <span className="hidden sm:inline">All {visibleGrids.length} Directions</span>
             </button>
           </div>
         </div>
@@ -162,55 +214,80 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
                 </h2>
               </div>
               
-              {/* Prev / Next arrows */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setActiveGridIndex((prev) => (prev - 1 + INSTAGRAM_GRIDS_DATA.length) % INSTAGRAM_GRIDS_DATA.length)}
-                  className="p-1.5 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="font-mono text-xs font-bold">
-                  0{activeGridIndex + 1} / 0{INSTAGRAM_GRIDS_DATA.length}
-                </span>
-                <button
-                  onClick={() => setActiveGridIndex((prev) => (prev + 1) % INSTAGRAM_GRIDS_DATA.length)}
-                  className="p-1.5 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+              {/* Prev / Next arrows & Restore */}
+              <div className="flex items-center gap-3">
+                {deletedGridIds.length > 0 && (
+                  <button
+                    onClick={handleRestoreAll}
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-red-50 text-red-600 border border-red-200 rounded-lg text-xs font-mono font-bold hover:bg-red-100 transition-colors"
+                    title="Restore deleted campaign grids"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Restore ({deletedGridIds.length})</span>
+                  </button>
+                )}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setActiveGridIndex((prev) => (prev - 1 + visibleGrids.length) % (visibleGrids.length || 1))}
+                    className="p-1.5 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="font-mono text-xs font-bold">
+                    0{activeGridIndex + 1} / 0{visibleGrids.length}
+                  </span>
+                  <button
+                    onClick={() => setActiveGridIndex((prev) => (prev + 1) % (visibleGrids.length || 1))}
+                    className="p-1.5 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* Grid Tabs */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              {INSTAGRAM_GRIDS_DATA.map((grid, idx) => {
+              {visibleGrids.map((grid, idx) => {
                 const isActive = idx === activeGridIndex;
                 const isSelected = selectedGridId === grid.id;
-                const isAnniversary = grid.id === 'grid-anniversary-x';
+                const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary');
                 return (
-                  <button
+                  <div
                     key={grid.id}
                     onClick={() => setActiveGridIndex(idx)}
-                    className={`text-left p-3 rounded-xl border transition-all relative ${
+                    className={`group text-left p-3 rounded-xl border transition-all relative cursor-pointer ${
                       isActive
                         ? 'border-[#D1211E] bg-[#FAF9F6] shadow-md ring-1 ring-[#D1211E]'
                         : 'border-black/10 bg-white hover:border-black/30'
                     }`}
                   >
+                    {/* Delete button on tab */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setGridToDelete(grid);
+                      }}
+                      className="opacity-0 group-hover:opacity-100 p-1 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded transition-all absolute top-2 right-1.5 z-20"
+                      title="Delete this campaign grid"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                    </button>
+
                     {isSelected && (
-                      <span className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 bg-[#10B981] text-white rounded text-[9px] font-mono font-bold z-10">
+                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#10B981] text-white rounded text-[9px] font-mono font-bold z-10">
                         <Check className="w-2.5 h-2.5" />
                         Selected
                       </span>
                     )}
                     {isAnniversary && !isSelected && (
-                      <span className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
+                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
                         ★ 10Y
                       </span>
                     )}
                     <span className="font-mono text-[10px] font-bold text-[#4076E6] block mb-1">
-                      {isAnniversary ? 'SPECIAL 10Y' : `DIRECTION ${grid.number}`}
+                      {isAnniversary ? 'ANNIVERSARY 10Y' : `DIRECTION ${grid.number}`}
                     </span>
                     <h3 className="font-bold text-xs uppercase leading-snug line-clamp-1 text-[#000000]">
                       {grid.shortName || grid.name}
@@ -218,7 +295,7 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
                     <p className="text-[10px] text-gray-500 line-clamp-1 mt-0.5">
                       {grid.vibe}
                     </p>
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -388,6 +465,16 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
                       className="w-full text-xs p-2.5 rounded-lg border border-black/15 bg-[#FAF9F6] focus:outline-none focus:ring-1 focus:ring-[#4076E6] resize-none"
                     />
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setGridToDelete(activeGrid)}
+                    className="w-full py-2 rounded-xl font-mono text-[11px] font-bold text-red-600 hover:bg-red-50 border border-red-200 transition-colors flex items-center justify-center gap-1.5"
+                    title="Delete active grid direction"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Delete "{activeGrid.shortName || activeGrid.name}"</span>
+                  </button>
                 </div>
               </div>
 
@@ -993,6 +1080,31 @@ export default function InstagramGridShowroom({ onBackToWebsite }) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal for Grids */}
+      <DeleteConfirmModal
+        isOpen={Boolean(gridToDelete)}
+        onClose={() => setGridToDelete(null)}
+        onConfirm={handleDeleteConfirm}
+        itemTitle={gridToDelete ? gridToDelete.name : ''}
+        itemType="grid"
+      />
+
+      {/* Undo Notification Toast */}
+      {undoDeletedGrid && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#000000] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/20 flex items-center gap-4 animate-in fade-in slide-in-from-bottom-5">
+          <span className="text-xs font-mono">
+            Removed <strong>{undoDeletedGrid.shortName || undoDeletedGrid.name}</strong> from showroom
+          </span>
+          <button
+            type="button"
+            onClick={handleUndoDelete}
+            className="px-3 py-1 rounded-lg bg-[#4076E6] hover:bg-[#2565db] text-xs font-bold font-mono uppercase text-white transition-colors"
+          >
+            Undo
+          </button>
         </div>
       )}
     </div>

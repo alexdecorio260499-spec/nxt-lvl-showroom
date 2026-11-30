@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Check, Star, MessageSquare } from 'lucide-react';
+import { ArrowRight, Check, Star, MessageSquare, Trash2 } from 'lucide-react';
 import { WavyArmDivider, RadiatingSpikesBurst, ConcentricEyeTarget, EditorialStamp } from '../brand/BrandMotifs.jsx';
 
 export default function ConceptCard({
@@ -7,6 +7,7 @@ export default function ConceptCard({
   isSelected,
   onSelect,
   onExplore,
+  onDelete,
   hasNote
 }) {
   return (
@@ -23,14 +24,14 @@ export default function ConceptCard({
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-neutral-100 border border-black/10 text-neutral-800">
-              {concept.number} / 10
+              {concept.number}
             </span>
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#4076E6] font-bold">
               {concept.category}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {hasNote && (
               <span className="p-1 rounded bg-[#4076E6]/10 text-[#4076E6]" title="Has client feedback notes">
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -60,6 +61,20 @@ export default function ConceptCard({
                 </>
               )}
             </button>
+
+            {onDelete && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDelete(concept);
+                }}
+                className="p-1.5 rounded-full text-neutral-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                title="Delete this concept"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
