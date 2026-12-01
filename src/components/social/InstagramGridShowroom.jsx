@@ -66,9 +66,13 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
     return 0;
   });
   const [viewMode, setViewMode] = useState(validModes.includes(initialMode) ? initialMode : 'phone'); // 'phone' | 'grid' | 'comparison' | 'campaign-compare'
-  const [comparisonFilter, setComparisonFilter] = useState(initialParams?.get('igFilter') === 'image-led-v2' ? 'image-led-v2' : 'all'); // 'all' | 'image-led-v2'
+  const initFilterParam = initialParams?.get('igFilter');
+  const [comparisonFilter, setComparisonFilter] = useState(
+    initFilterParam === 'logo-series' || initFilterParam === 'image-led-v2' ? initFilterParam : 'all'
+  ); // 'all' | 'logo-series' | 'image-led-v2'
   const [selectedPost, setSelectedPost] = useState(null);
-  const [showBoardModal, setShowBoardModal] = useState(false);
+  const [showBoardModal, setShowBoardModal] = useState(initialParams?.get('igBoard') === 'master');
+  const [showPresentationModal, setShowPresentationModal] = useState(initialParams?.get('igBoard') === 'presentation');
   const [copiedCaption, setCopiedCaption] = useState(false);
   const [useExactSlideCrops, setUseExactSlideCrops] = useState(true);
 
@@ -267,8 +271,9 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               {visibleGrids.map((grid, idx) => {
                 const isActive = idx === activeGridIndex;
                 const isSelected = selectedGridId === grid.id;
+                const isLogoSeries = Boolean(grid.isLogoSeries);
                 const isImageLedV2 = Boolean(grid.isImageLedV2);
-                const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2;
+                const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2 || isLogoSeries;
                 return (
                   <div
                     key={grid.id}
@@ -276,6 +281,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     className={`group text-left p-3 rounded-xl border transition-all relative cursor-pointer ${
                       isActive
                         ? 'border-[#D1211E] bg-[#FAF9F6] shadow-md ring-1 ring-[#D1211E]'
+                        : isLogoSeries
+                        ? 'border-[#D1211E]/35 bg-red-50/25 hover:border-[#D1211E]'
                         : isImageLedV2
                         ? 'border-[#4076E6]/30 bg-blue-50/30 hover:border-[#4076E6]'
                         : 'border-black/10 bg-white hover:border-black/30'
@@ -300,18 +307,23 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         Selected
                       </span>
                     )}
+                    {isLogoSeries && !isSelected && (
+                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
+                        LOGO 10Y
+                      </span>
+                    )}
                     {isImageLedV2 && !isSelected && (
                       <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#4076E6] text-white rounded text-[8px] font-mono font-bold">
                         IMG-LED 10Y
                       </span>
                     )}
-                    {isAnniversary && !isImageLedV2 && !isSelected && (
+                    {isAnniversary && !isImageLedV2 && !isLogoSeries && !isSelected && (
                       <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
                         ★ 10Y
                       </span>
                     )}
                     <span className="font-mono text-[10px] font-bold text-[#4076E6] block mb-1">
-                      {isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? 'ANNIVERSARY 10Y' : `DIRECTION ${grid.number}`}
+                      {isLogoSeries ? `★ ${grid.number}` : isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? 'ANNIVERSARY 10Y' : `DIRECTION ${grid.number}`}
                     </span>
                     <h3 className="font-bold text-xs uppercase leading-snug line-clamp-1 text-[#000000]">
                       {grid.shortName || grid.name}
@@ -340,7 +352,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     DIRECTION {activeGrid.number} OF {visibleGrids.length}
                   </span>
                   <span className="text-xs font-mono text-gray-500">
-                    {activeGrid.isImageLedV2 ? 'Image-Led 10Y Series' : 'Ref: Slides 22 & 23'}
+                    {activeGrid.isLogoSeries ? 'Official Logo 10Y Series' : activeGrid.isImageLedV2 ? 'Image-Led 10Y Series' : 'Ref: Slides 22 & 23'}
                   </span>
                 </div>
 
@@ -387,26 +399,38 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                   </div>
                 )}
 
-                {/* Image-Led 1080x1080 Master Board Callout */}
-                {activeGrid.boardImage && (
+                {/* Master Board & Concept Presentation Board Callout */}
+                {(activeGrid.boardImage || activeGrid.presentationBoard) && (
                   <div className="p-3.5 bg-blue-50/80 rounded-xl border border-[#4076E6]/30 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#4076E6] block">
-                          SINGLE-SOURCE 3240×3240 MASTER BOARD
-                        </span>
-                        <span className="text-[11px] text-gray-700">
-                          9× authoritative 1080×1080 PNG tiles · Temporary documentary placeholders flagged in UI metadata
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setShowBoardModal(true)}
-                        className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4076E6] text-white font-mono text-[11px] font-bold hover:bg-[#D1211E] transition-colors shadow-sm"
-                      >
-                        <LayoutGrid className="w-3.5 h-3.5" />
-                        <span>Full 3×3 Board</span>
-                      </button>
+                    <div>
+                      <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#4076E6] block">
+                        SINGLE-SOURCE 3240×3240 MASTER ASSETS
+                      </span>
+                      <span className="text-[11px] text-gray-700">
+                        9× authoritative 1080×1080 PNG tiles · Temporary documentary placeholders flagged cleanly in metadata
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {activeGrid.boardImage && (
+                        <button
+                          type="button"
+                          onClick={() => setShowBoardModal(true)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4076E6] text-white font-mono text-[11px] font-bold hover:bg-[#D1211E] transition-colors shadow-sm"
+                        >
+                          <LayoutGrid className="w-3.5 h-3.5" />
+                          <span>Full 3×3 Board</span>
+                        </button>
+                      )}
+                      {activeGrid.presentationBoard && (
+                        <button
+                          type="button"
+                          onClick={() => setShowPresentationModal(true)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D1211E] text-white font-mono text-[11px] font-bold hover:bg-black transition-colors shadow-sm"
+                        >
+                          <Layers className="w-3.5 h-3.5" />
+                          <span>Presentation Board</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
@@ -703,7 +727,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                   DIRECTION {activeGrid.number} / {visibleGrids.length} COMPLETE BOARD
                 </span>
                 <h3 className="text-2xl font-black uppercase text-[#000000] font-sans">
-                  {activeGrid.name} — {activeGrid.posts.length}-Post Feed ({activeGrid.posts.length === 9 ? "3×3 Roman 'X' Layout" : '3×4 Layout'})
+                  {activeGrid.name} — {activeGrid.posts.length}-Post Feed ({activeGrid.id === 'grid-logo-01-mosaic' || activeGrid.id === 'grid-logo-02-living' ? '3×3 Official Logo Composition' : activeGrid.isLogoSeries ? '3×3 Logo-Derived X + Eye Layout' : activeGrid.posts.length === 9 ? "3×3 Roman 'X' Layout" : '3×4 Layout'})
                 </h3>
                 <p className="text-xs text-gray-600 mt-1">
                   Click any post card to inspect high-resolution artwork, strategic pillar alignment, placeholder metadata, and simulated copy.
@@ -711,6 +735,16 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                {activeGrid.presentationBoard && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPresentationModal(true)}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase bg-[#D1211E] text-white hover:bg-black transition-all shadow-sm"
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    <span>Presentation Board</span>
+                  </button>
+                )}
                 {activeGrid.boardImage && (
                   <button
                     type="button"
@@ -778,8 +812,11 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
 
         {/* VIEW MODE 3: COMPARISON MATRIX */}
         {viewMode === 'comparison' && (() => {
+          const logoCount = visibleGrids.filter(g => g.isLogoSeries).length;
           const imageLedCount = visibleGrids.filter(g => g.isImageLedV2).length;
-          const comparisonGrids = comparisonFilter === 'image-led-v2'
+          const comparisonGrids = comparisonFilter === 'logo-series'
+            ? visibleGrids.filter(g => g.isLogoSeries)
+            : comparisonFilter === 'image-led-v2'
             ? visibleGrids.filter(g => g.isImageLedV2)
             : visibleGrids;
           return (
@@ -810,6 +847,18 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                   </button>
                   <button
                     type="button"
+                    onClick={() => setComparisonFilter('logo-series')}
+                    className={`px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5 ${
+                      comparisonFilter === 'logo-series'
+                        ? 'bg-[#D1211E] text-white shadow-sm'
+                        : 'bg-red-50 text-[#D1211E] border border-[#D1211E]/30 hover:bg-[#D1211E] hover:text-white'
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{logoCount} New Logo Campaigns</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setComparisonFilter('image-led-v2')}
                     className={`px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5 ${
                       comparisonFilter === 'image-led-v2'
@@ -818,7 +867,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{imageLedCount} New Image-Led X Campaigns</span>
+                    <span>{imageLedCount} Image-Led X Campaigns</span>
                   </button>
                 </div>
               </div>
@@ -826,15 +875,18 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
                 {comparisonGrids.map((grid, idx) => {
                   const isSelected = selectedGridId === grid.id;
+                  const isLogoSeries = Boolean(grid.isLogoSeries);
                   const isImageLedV2 = Boolean(grid.isImageLedV2);
-                  const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2;
+                  const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2 || isLogoSeries;
                   const trueIdx = visibleGrids.findIndex(g => g.id === grid.id);
                   return (
                     <div
                       key={grid.id}
-                      className={`bg-white rounded-2xl p-5 border transition-all ${
+                      className={`group bg-white rounded-2xl p-5 border transition-all ${
                         isSelected
                           ? 'border-[#10B981] shadow-xl ring-2 ring-[#10B981]'
+                          : isLogoSeries
+                          ? 'border-[#D1211E]/45 shadow-md hover:border-[#D1211E]'
                           : isImageLedV2
                           ? 'border-[#4076E6]/45 shadow-md hover:border-[#4076E6]'
                           : isAnniversary
@@ -844,16 +896,21 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     >
                       <div className="mb-3 space-y-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-mono font-bold text-[#4076E6]">
-                            {isImageLedV2 ? `★ ${grid.number} // IMAGE-LED` : isAnniversary ? '★ 10Y SPECIAL' : `DIRECTION ${grid.number}`}
+                          <span className={`text-[10px] font-mono font-bold ${isLogoSeries ? 'text-[#D1211E]' : 'text-[#4076E6]'}`}>
+                            {isLogoSeries ? `★ ${grid.number} // OFFICIAL LOGO` : isImageLedV2 ? `★ ${grid.number} // IMAGE-LED` : isAnniversary ? '★ 10Y SPECIAL' : `DIRECTION ${grid.number}`}
                           </span>
                           <div className="flex items-center gap-1.5">
+                            {isLogoSeries && (
+                              <span className="px-1.5 py-0.5 bg-[#D1211E] text-white text-[9px] font-mono font-bold rounded">
+                                LOGO 1080px
+                              </span>
+                            )}
                             {isImageLedV2 && (
                               <span className="px-1.5 py-0.5 bg-[#4076E6] text-white text-[9px] font-mono font-bold rounded">
                                 1080px MASTER
                               </span>
                             )}
-                            {isAnniversary && !isImageLedV2 && !isSelected && (
+                            {isAnniversary && !isImageLedV2 && !isLogoSeries && !isSelected && (
                               <span className="px-1.5 py-0.5 bg-[#D1211E] text-white text-[9px] font-mono font-bold rounded">
                                 3×3 'X'
                               </span>
@@ -861,6 +918,14 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                             {isSelected && (
                               <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
                             )}
+                            <button
+                              type="button"
+                              onClick={() => setGridToDelete(grid)}
+                              className="opacity-70 hover:opacity-100 p-1 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                              title={`Delete ${grid.shortName || grid.name}`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
                           </div>
                         </div>
                         <h4 className="font-bold text-base uppercase text-[#000000] leading-tight">
@@ -889,16 +954,29 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         {grid.rationale}
                       </p>
 
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         <button
                           onClick={() => {
                             setActiveGridIndex(trueIdx >= 0 ? trueIdx : idx);
                             setViewMode('phone');
                           }}
-                          className="flex-1 py-2 rounded-lg border border-black/20 font-mono text-[10px] font-bold uppercase hover:bg-black hover:text-white transition-all"
+                          className="flex-1 min-w-[90px] py-2 rounded-lg border border-black/20 font-mono text-[10px] font-bold uppercase hover:bg-black hover:text-white transition-all"
                         >
                           Inspect Phone
                         </button>
+                        {grid.presentationBoard && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveGridIndex(trueIdx >= 0 ? trueIdx : idx);
+                              setShowPresentationModal(true);
+                            }}
+                            className="px-2.5 py-2 rounded-lg border border-[#D1211E]/35 text-[#D1211E] font-mono text-[10px] font-bold uppercase hover:bg-[#D1211E] hover:text-white transition-all"
+                            title="Open Concept Presentation Board"
+                          >
+                            Deck
+                          </button>
+                        )}
                         {grid.boardImage && (
                           <button
                             type="button"
@@ -906,7 +984,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                               setActiveGridIndex(trueIdx >= 0 ? trueIdx : idx);
                               setShowBoardModal(true);
                             }}
-                            className="px-3 py-2 rounded-lg border border-[#4076E6]/35 text-[#4076E6] font-mono text-[10px] font-bold uppercase hover:bg-[#4076E6] hover:text-white transition-all"
+                            className="px-2.5 py-2 rounded-lg border border-[#4076E6]/35 text-[#4076E6] font-mono text-[10px] font-bold uppercase hover:bg-[#4076E6] hover:text-white transition-all"
                             title="View 3240x3240 Master 3x3 Board"
                           >
                             Board
@@ -914,7 +992,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         )}
                         <button
                           onClick={() => handleSelectGrid(grid.id)}
-                          className={`flex-1 py-2 rounded-lg font-mono text-[10px] font-bold uppercase transition-all ${
+                          className={`flex-1 min-w-[78px] py-2 rounded-lg font-mono text-[10px] font-bold uppercase transition-all ${
                             isSelected
                               ? 'bg-[#10B981] text-white'
                               : 'bg-black text-white hover:bg-[#D1211E]'
@@ -1233,7 +1311,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                 <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
                   <strong>Strategic Pillar Alignment:</strong>
                   <p>
-                    This post activates the <strong>{selectedPost.pillar}</strong> dimension{modalGrid.isImageLedV2 ? ' inside the 10-Year Anniversary Image-Led X series' : ' from Slides 22 & 23 of the brand deck'}, balancing authentic community memories with structured creative direction.
+                    This post activates the <strong>{selectedPost.pillar}</strong> dimension{modalGrid.isLogoSeries ? ' inside the Official NXT LVL Logo-Derived 10-Year Anniversary campaign' : modalGrid.isImageLedV2 ? ' inside the 10-Year Anniversary Image-Led X series' : ' from Slides 22 & 23 of the brand deck'}, balancing authentic community memories with structured creative direction.
                   </p>
                 </div>
               </div>
@@ -1297,6 +1375,57 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               />
               <p className="text-xs font-mono text-gray-600 text-center">
                 Master 3×3 composition sliced cleanly into nine 1080×1080 PNG tiles · Documentary placeholders flagged per post in Flat Board &amp; Inspector views.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Concept Presentation Board Modal */}
+      {showPresentationModal && activeGrid?.presentationBoard && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowPresentationModal(false)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-6xl w-full overflow-hidden shadow-2xl border border-white/20 flex flex-col max-h-[94vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
+              <div>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#D1211E] block">
+                  {activeGrid.number} // CONCEPT PRESENTATION BOARD
+                </span>
+                <h4 className="font-sans font-black text-lg uppercase text-black">
+                  {activeGrid.name}
+                </h4>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={activeGrid.presentationBoard}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-[#D1211E] text-white text-xs font-mono font-bold hover:bg-black transition-colors"
+                >
+                  Open 2400×1440 PNG
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowPresentationModal(false)}
+                  className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="p-4 sm:p-6 overflow-y-auto bg-[#FAF9F6] flex flex-col items-center gap-3">
+              <img
+                src={activeGrid.presentationBoard}
+                alt={`${activeGrid.name} Presentation Board`}
+                className="w-full max-w-[1060px] object-contain rounded-xl shadow-xl border border-black/15 bg-white"
+              />
+              <p className="text-xs font-mono text-gray-600 text-center">
+                Concept presentation sheet pairing the NXT LVL official logo translation strategy, 9-post storytelling narrative, and full 3×3 grid preview.
               </p>
             </div>
           </div>
