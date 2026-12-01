@@ -45,7 +45,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
 
         {/* Circular photo bubble */}
         {image && (
-          <div className="absolute top-4 right-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
+          <div className="absolute top-4 right-4 w-32 h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -61,7 +61,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
           <RadiatingSpikesBurst size={isMini ? 40 : 80} />
         </div>
         {image && (
-          <div className="absolute left-4 top-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#D1211E] shadow-sm">
+          <div className="absolute left-4 top-8 w-28 h-28 rounded-full overflow-hidden border-2 border-[#D1211E] shadow-sm">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -105,7 +105,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
 
         {/* Circular photo bubble */}
         {image && (
-          <div className="absolute top-4 left-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
+          <div className="absolute top-4 left-4 w-32 h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -118,7 +118,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
     return (
       <div className="absolute inset-0 bg-[#FFFFFF] overflow-hidden p-4">
         {image && (
-          <div className="absolute right-4 top-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-[#4076E6]/30 shadow-md">
+          <div className="absolute right-4 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full overflow-hidden border-4 border-[#4076E6]/30 shadow-md">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -186,7 +186,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
             <ConcentricEyeTarget size={isMini ? 22 : 36} />
           </div>
           <div className="bg-white/95 px-3 py-1 rounded-full border border-black/10 shadow-md">
-            <span className="font-condensed font-black text-black text-xs sm:text-sm tracking-tight uppercase block leading-none">
+            <span className="font-condensed font-black text-black text-sm tracking-tight uppercase block leading-none">
               10 YEARS IN MOTION
             </span>
           </div>
@@ -200,7 +200,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
     return (
       <div className="absolute inset-0 bg-[#FFFFFF] overflow-hidden p-4">
         {image && (
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-[#D1211E]/30 shadow-md">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full overflow-hidden border-4 border-[#D1211E]/30 shadow-md">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -245,7 +245,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
         </svg>
 
         {image && (
-          <div className="absolute bottom-4 right-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
+          <div className="absolute bottom-4 right-4 w-32 h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -261,7 +261,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
           <RadiatingSpikesBurst size={isMini ? 40 : 80} />
         </div>
         {image && (
-          <div className="absolute right-4 top-8 w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#4076E6] shadow-sm">
+          <div className="absolute right-4 top-8 w-28 h-28 rounded-full overflow-hidden border-2 border-[#4076E6] shadow-sm">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -304,7 +304,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
         </svg>
 
         {image && (
-          <div className="absolute bottom-4 left-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
+          <div className="absolute bottom-4 left-4 w-32 h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md">
             <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
           </div>
         )}
@@ -361,7 +361,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
 
             {/* Circular photo bubble */}
             {image && (
-              <div className={`absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-3 border-white shadow-lg ${
+              <div className={`absolute w-32 h-32 rounded-full overflow-hidden border-3 border-white shadow-lg ${
                 isTL ? 'top-4 right-4' : isTR ? 'top-4 left-4' : isBL ? 'bottom-4 right-4' : 'bottom-4 left-4'
               }`}>
                 <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
@@ -373,7 +373,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
         {!isCenter && !isTL && !isTR && !isBL && !isBR && (
           <div className="absolute inset-0 p-4 flex flex-col justify-between">
             {image && (
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-neutral-200 shadow-sm mx-auto my-auto">
+              <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-neutral-200 shadow-sm mx-auto my-auto">
                 <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
               </div>
             )}
@@ -416,7 +416,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
 
             <div className="relative z-10 text-center">
               <div className="bg-white px-3 py-1 rounded-full border-2 border-black shadow-md">
-                <span className="font-condensed font-black text-black text-xs sm:text-sm tracking-tight uppercase block leading-none">
+                <span className="font-condensed font-black text-black text-sm tracking-tight uppercase block leading-none">
                   10 YEARS IN MOTION
                 </span>
               </div>
@@ -455,7 +455,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
             </svg>
 
             {image && (
-              <div className={`absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md ${
+              <div className={`absolute w-32 h-32 rounded-full overflow-hidden border-2 border-black/20 shadow-md ${
                 isTL ? 'top-4 left-4' : isTR ? 'top-4 right-4' : isBL ? 'bottom-4 left-4' : 'bottom-4 right-4'
               }`}>
                 <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
@@ -467,7 +467,7 @@ export default function NewXTileMotif({ cropShape, image, isMini = false, post }
         {!isCenter && !isTL && !isTR && !isBL && !isBR && (
           <div className="absolute inset-0 p-4 flex flex-col justify-between">
             {image && (
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-[#4076E6]/40 shadow-sm mx-auto my-auto">
+              <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-[#4076E6]/40 shadow-sm mx-auto my-auto">
                 <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
               </div>
             )}

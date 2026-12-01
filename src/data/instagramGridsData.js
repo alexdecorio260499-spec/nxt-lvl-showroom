@@ -37,10 +37,14 @@ export const INSTAGRAM_PROFILE_DATA = {
   ]
 };
 
+import { IMAGE_LED_X_CAMPAIGNS_DATA } from './imageLedXCampaignsData.js';
 import { NEW_X_CAMPAIGNS_DATA } from './newXCampaignGridsData.js';
 
 export const INSTAGRAM_GRIDS_DATA = [
-  // 3 NEW 10-YEAR ANNIVERSARY X CAMPAIGN CONCEPTS (DECEMBER 10 YEARS IN MOTION)
+  // 3 NEW IMAGE-LED 10-YEAR ANNIVERSARY X CAMPAIGNS (V2)
+  ...IMAGE_LED_X_CAMPAIGNS_DATA,
+
+  // PRIOR 10-YEAR ANNIVERSARY X CAMPAIGN CONCEPTS (KEPT UNTOUCHED)
   ...NEW_X_CAMPAIGNS_DATA,
 
   // =========================================================================

@@ -3,7 +3,7 @@ import {
   INSTAGRAM_GRIDS_DATA, 
   INSTAGRAM_PROFILE_DATA 
 } from '../../data/instagramGridsData.js';
-import InstagramPostTile from './InstagramPostTile.jsx';
+import InstagramPostTile, { resolvePostArtwork } from './InstagramPostTile.jsx';
 import { 
   Smartphone, 
   LayoutGrid, 
@@ -40,13 +40,10 @@ import {
 } from '../brand/BrandMotifs.jsx';
 
 export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy }) {
-  const [activeGridIndex, setActiveGridIndex] = useState(0);
-  const [viewMode, setViewMode] = useState('phone'); // 'phone' | 'grid' | 'comparison'
-  const [selectedPost, setSelectedPost] = useState(null);
-  const [copiedCaption, setCopiedCaption] = useState(false);
-  const [useExactSlideCrops, setUseExactSlideCrops] = useState(true);
+  const initialParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const initialMode = initialParams?.get('igMode');
+  const validModes = ['phone', 'grid', 'campaign-compare', 'comparison'];
 
-  // Persistent grid deletions
   const [deletedGridIds, setDeletedGridIds] = useState(() => {
     try {
       const saved = localStorage.getItem('nxt_lvl_deleted_grids');
@@ -55,10 +52,29 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
       return [];
     }
   });
+
+  const visibleGrids = INSTAGRAM_GRIDS_DATA.filter(g => !deletedGridIds.includes(g.id));
+
+  const [activeGridIndex, setActiveGridIndex] = useState(() => {
+    const paramGrid = initialParams?.get('igGrid');
+    if (paramGrid) {
+      const byId = visibleGrids.findIndex(g => g.id === paramGrid || g.number === paramGrid);
+      if (byId >= 0) return byId;
+      const numeric = parseInt(paramGrid, 10);
+      if (!Number.isNaN(numeric) && numeric >= 0 && numeric < visibleGrids.length) return numeric;
+    }
+    return 0;
+  });
+  const [viewMode, setViewMode] = useState(validModes.includes(initialMode) ? initialMode : 'phone'); // 'phone' | 'grid' | 'comparison' | 'campaign-compare'
+  const [comparisonFilter, setComparisonFilter] = useState(initialParams?.get('igFilter') === 'image-led-v2' ? 'image-led-v2' : 'all'); // 'all' | 'image-led-v2'
+  const [selectedPost, setSelectedPost] = useState(null);
+  const [showBoardModal, setShowBoardModal] = useState(false);
+  const [copiedCaption, setCopiedCaption] = useState(false);
+  const [useExactSlideCrops, setUseExactSlideCrops] = useState(true);
+
   const [gridToDelete, setGridToDelete] = useState(null);
   const [undoDeletedGrid, setUndoDeletedGrid] = useState(null);
 
-  const visibleGrids = INSTAGRAM_GRIDS_DATA.filter(g => !deletedGridIds.includes(g.id));
   const activeGrid = visibleGrids[activeGridIndex] || visibleGrids[0] || INSTAGRAM_GRIDS_DATA[0];
 
   const handleDeleteConfirm = () => {
@@ -234,7 +250,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <span className="font-mono text-xs font-bold">
-                    0{activeGridIndex + 1} / 0{visibleGrids.length}
+                    {String(activeGridIndex + 1).padStart(2, '0')} / {String(visibleGrids.length).padStart(2, '0')}
                   </span>
                   <button
                     onClick={() => setActiveGridIndex((prev) => (prev + 1) % (visibleGrids.length || 1))}
@@ -251,7 +267,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               {visibleGrids.map((grid, idx) => {
                 const isActive = idx === activeGridIndex;
                 const isSelected = selectedGridId === grid.id;
-                const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary');
+                const isImageLedV2 = Boolean(grid.isImageLedV2);
+                const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2;
                 return (
                   <div
                     key={grid.id}
@@ -259,6 +276,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     className={`group text-left p-3 rounded-xl border transition-all relative cursor-pointer ${
                       isActive
                         ? 'border-[#D1211E] bg-[#FAF9F6] shadow-md ring-1 ring-[#D1211E]'
+                        : isImageLedV2
+                        ? 'border-[#4076E6]/30 bg-blue-50/30 hover:border-[#4076E6]'
                         : 'border-black/10 bg-white hover:border-black/30'
                     }`}
                   >
@@ -281,13 +300,18 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         Selected
                       </span>
                     )}
-                    {isAnniversary && !isSelected && (
+                    {isImageLedV2 && !isSelected && (
+                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#4076E6] text-white rounded text-[8px] font-mono font-bold">
+                        IMG-LED 10Y
+                      </span>
+                    )}
+                    {isAnniversary && !isImageLedV2 && !isSelected && (
                       <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
                         ★ 10Y
                       </span>
                     )}
                     <span className="font-mono text-[10px] font-bold text-[#4076E6] block mb-1">
-                      {isAnniversary ? 'ANNIVERSARY 10Y' : `DIRECTION ${grid.number}`}
+                      {isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? 'ANNIVERSARY 10Y' : `DIRECTION ${grid.number}`}
                     </span>
                     <h3 className="font-bold text-xs uppercase leading-snug line-clamp-1 text-[#000000]">
                       {grid.shortName || grid.name}
@@ -313,10 +337,10 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               <div className="bg-white p-6 rounded-2xl border border-black/10 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="px-2.5 py-1 bg-[#4076E6]/10 text-[#4076E6] font-mono text-xs font-bold rounded">
-                    DIRECTION {activeGrid.number} OF {INSTAGRAM_GRIDS_DATA.length}
+                    DIRECTION {activeGrid.number} OF {visibleGrids.length}
                   </span>
                   <span className="text-xs font-mono text-gray-500">
-                    Ref: Slides 22 & 23
+                    {activeGrid.isImageLedV2 ? 'Image-Led 10Y Series' : 'Ref: Slides 22 & 23'}
                   </span>
                 </div>
 
@@ -360,6 +384,30 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     <p className="text-[11px] text-gray-700 leading-snug">
                       <strong>Visual Rhythm:</strong> The 5 Poppy Red diagonal tiles (01, 03, 05, 07, 09) intersect through color blocking and 45° angular geometry, while the 4 supporting tiles (02, 04, 06, 08) create high-contrast negative space with B&W brand deck pillars.
                     </p>
+                  </div>
+                )}
+
+                {/* Image-Led 1080x1080 Master Board Callout */}
+                {activeGrid.boardImage && (
+                  <div className="p-3.5 bg-blue-50/80 rounded-xl border border-[#4076E6]/30 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#4076E6] block">
+                          SINGLE-SOURCE 3240×3240 MASTER BOARD
+                        </span>
+                        <span className="text-[11px] text-gray-700">
+                          9× authoritative 1080×1080 PNG tiles · Temporary documentary placeholders flagged in UI metadata
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowBoardModal(true)}
+                        className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4076E6] text-white font-mono text-[11px] font-bold hover:bg-[#D1211E] transition-colors shadow-sm"
+                      >
+                        <LayoutGrid className="w-3.5 h-3.5" />
+                        <span>Full 3×3 Board</span>
+                      </button>
+                    </div>
                   </div>
                 )}
 
@@ -447,7 +495,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       </>
                     ) : (
                       <>
-                        <span>Select Direction 0{activeGridIndex + 1}</span>
+                        <span>Select Direction {String(activeGridIndex + 1).padStart(2, '0')}</span>
                       </>
                     )}
                   </button>
@@ -620,18 +668,15 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       </button>
                     </div>
 
-                    {/* 4. THE 12-POST (3x4) INSTAGRAM FEED GRID */}
+                    {/* 4. THE INSTAGRAM FEED GRID */}
                     <div className="grid grid-cols-3 gap-0.5 bg-gray-300">
                       {activeGrid.posts.map((post) => {
-                        const tileData = {
-                          ...post,
-                          tileImage: ((activeGrid.number === '01' || activeGrid.number === '03') && useExactSlideCrops) ? post.tileImage : null
-                        };
+                        const tileData = resolvePostArtwork(post, activeGrid, { useExactSlideCrops });
                         return (
                           <InstagramPostTile
                             key={post.id}
                             post={tileData}
-                            onClick={() => setSelectedPost(post)}
+                            onClick={() => setSelectedPost({ ...post, _grid: activeGrid })}
                             isSelected={selectedPost?.id === post.id}
                           />
                         );
@@ -649,23 +694,33 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
           </div>
         )}
 
-        {/* VIEW MODE 2: FLAT BOARD SPREAD (12 Posts Expanded) */}
+        {/* VIEW MODE 2: FLAT BOARD SPREAD (9 or 12 Posts Expanded) */}
         {viewMode === 'grid' && (
           <div className="space-y-8">
             <div className="bg-white p-6 rounded-2xl border border-black/10 flex flex-wrap items-center justify-between gap-4 shadow-sm">
               <div>
                 <span className="text-xs font-mono font-bold text-[#D1211E]">
-                  DIRECTION {activeGrid.number} / {INSTAGRAM_GRIDS_DATA.length} COMPLETE BOARD
+                  DIRECTION {activeGrid.number} / {visibleGrids.length} COMPLETE BOARD
                 </span>
                 <h3 className="text-2xl font-black uppercase text-[#000000] font-sans">
                   {activeGrid.name} — {activeGrid.posts.length}-Post Feed ({activeGrid.posts.length === 9 ? "3×3 Roman 'X' Layout" : '3×4 Layout'})
                 </h3>
                 <p className="text-xs text-gray-600 mt-1">
-                  Click any post card to inspect high-resolution imagery, strategic pillar alignment, and simulated copy.
+                  Click any post card to inspect high-resolution artwork, strategic pillar alignment, placeholder metadata, and simulated copy.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                {activeGrid.boardImage && (
+                  <button
+                    type="button"
+                    onClick={() => setShowBoardModal(true)}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase bg-[#4076E6] text-white hover:bg-[#D1211E] transition-all shadow-sm"
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                    <span>View Complete 3×3 Master Board</span>
+                  </button>
+                )}
                 <button
                   onClick={() => handleSelectGrid(activeGrid.id)}
                   className={`px-4 py-2 rounded-lg font-mono text-xs font-bold uppercase transition-all ${
@@ -682,29 +737,34 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
             {/* Posts in Wide Board Spread (9 or 12 posts) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {activeGrid.posts.map((post) => {
-                const tileData = {
-                  ...post,
-                  tileImage: ((activeGrid.number === '01' || activeGrid.number === '03') && useExactSlideCrops) ? post.tileImage : null
-                };
+                const tileData = resolvePostArtwork(post, activeGrid, { useExactSlideCrops });
                 return (
                   <div
                     key={post.id}
-                    onClick={() => setSelectedPost(post)}
+                    onClick={() => setSelectedPost({ ...post, _grid: activeGrid })}
                     className="bg-white rounded-2xl overflow-hidden border border-black/10 shadow-sm hover:shadow-md transition-all cursor-pointer group"
                   >
                     <div className="aspect-square">
                       <InstagramPostTile post={tileData} />
                     </div>
                     <div className="p-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-gray-100" style={{ color: post.pillarColor }}>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-gray-100 truncate" style={{ color: post.pillarColor }}>
                           {post.pillar}
                         </span>
-                        <span className="text-[10px] font-mono text-gray-400">Post {post.gridPosition < 10 ? `0${post.gridPosition}` : post.gridPosition} / {activeGrid.posts.length}</span>
+                        <span className="text-[10px] font-mono text-gray-400 shrink-0">
+                          Post {String(post.gridPosition).padStart(2, '0')} / {activeGrid.posts.length}
+                        </span>
                       </div>
                       <h4 className="font-condensed font-black text-lg uppercase text-[#000000] group-hover:text-[#4076E6] transition-colors">
                         {post.headline}
                       </h4>
+                      {post.isPlaceholder && post.placeholderTag && (
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200/80 rounded px-2 py-1">
+                          <Camera className="w-3 h-3 text-amber-700 shrink-0" />
+                          <span className="truncate font-semibold">{post.placeholderTag}</span>
+                        </div>
+                      )}
                       <p className="text-xs text-gray-600 line-clamp-2">
                         {post.caption}
                       </p>
@@ -717,101 +777,159 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
         )}
 
         {/* VIEW MODE 3: COMPARISON MATRIX */}
-        {viewMode === 'comparison' && (
-          <div className="space-y-8">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-mono font-bold text-[#D1211E] uppercase tracking-wider">
-                EXECUTIVE SELECTION
-              </span>
-              <h3 className="text-3xl font-black uppercase text-[#000000] font-sans">
-                Compare All {INSTAGRAM_GRIDS_DATA.length} Creative Directions
-              </h3>
-              <p className="text-sm text-gray-700">
-                Explore how the character mascot, wavy arms, radiating spikes, and 4 pillars translate across all {INSTAGRAM_GRIDS_DATA.length} social media identities, including the flagship 10-Year Anniversary 3×3 Roman 'X' campaign.
-              </p>
-            </div>
+        {viewMode === 'comparison' && (() => {
+          const imageLedCount = visibleGrids.filter(g => g.isImageLedV2).length;
+          const comparisonGrids = comparisonFilter === 'image-led-v2'
+            ? visibleGrids.filter(g => g.isImageLedV2)
+            : visibleGrids;
+          return (
+            <div className="space-y-8">
+              <div className="text-center max-w-3xl mx-auto space-y-3">
+                <span className="text-xs font-mono font-bold text-[#D1211E] uppercase tracking-wider">
+                  EXECUTIVE SELECTION · SINGLE-SOURCE ARTWORK PARITY
+                </span>
+                <h3 className="text-3xl font-black uppercase text-[#000000] font-sans">
+                  Compare All {visibleGrids.length} Creative Directions
+                </h3>
+                <p className="text-sm text-gray-700">
+                  Every thumbnail renders the exact same authoritative artwork as the phone mockup, flat grid spread, and inspector modal. Click any individual tile to inspect it full-screen.
+                </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-start">
-              {INSTAGRAM_GRIDS_DATA.map((grid, idx) => {
-                const isSelected = selectedGridId === grid.id;
-                const isAnniversary = grid.id === 'grid-anniversary-x';
-                return (
-                  <div
-                    key={grid.id}
-                    className={`bg-white rounded-2xl p-4 border transition-all ${
-                      isSelected
-                        ? 'border-[#10B981] shadow-xl ring-2 ring-[#10B981]'
-                        : isAnniversary
-                        ? 'border-[#D1211E]/40 shadow-sm hover:border-[#D1211E]'
-                        : 'border-black/10 shadow-sm hover:border-black/30'
+                {/* Filter Bar */}
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setComparisonFilter('all')}
+                    className={`px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-all ${
+                      comparisonFilter === 'all'
+                        ? 'bg-[#000000] text-white shadow-sm'
+                        : 'bg-white text-gray-700 border border-black/15 hover:border-black'
                     }`}
                   >
-                    <div className="mb-3 space-y-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-[#4076E6]">
-                          {isAnniversary ? '★ 10Y SPECIAL' : `DIRECTION ${grid.number}`}
-                        </span>
-                        {isSelected && (
-                          <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-                        )}
-                        {isAnniversary && !isSelected && (
-                          <span className="px-1.5 py-0.5 bg-[#D1211E] text-white text-[8px] font-mono font-bold rounded">
-                            3×3 'X'
+                    All {visibleGrids.length} Directions
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setComparisonFilter('image-led-v2')}
+                    className={`px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5 ${
+                      comparisonFilter === 'image-led-v2'
+                        ? 'bg-[#4076E6] text-white shadow-sm'
+                        : 'bg-blue-50 text-[#4076E6] border border-[#4076E6]/30 hover:bg-[#4076E6] hover:text-white'
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{imageLedCount} New Image-Led X Campaigns</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                {comparisonGrids.map((grid, idx) => {
+                  const isSelected = selectedGridId === grid.id;
+                  const isImageLedV2 = Boolean(grid.isImageLedV2);
+                  const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2;
+                  const trueIdx = visibleGrids.findIndex(g => g.id === grid.id);
+                  return (
+                    <div
+                      key={grid.id}
+                      className={`bg-white rounded-2xl p-5 border transition-all ${
+                        isSelected
+                          ? 'border-[#10B981] shadow-xl ring-2 ring-[#10B981]'
+                          : isImageLedV2
+                          ? 'border-[#4076E6]/45 shadow-md hover:border-[#4076E6]'
+                          : isAnniversary
+                          ? 'border-[#D1211E]/40 shadow-sm hover:border-[#D1211E]'
+                          : 'border-black/10 shadow-sm hover:border-black/30'
+                      }`}
+                    >
+                      <div className="mb-3 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-mono font-bold text-[#4076E6]">
+                            {isImageLedV2 ? `★ ${grid.number} // IMAGE-LED` : isAnniversary ? '★ 10Y SPECIAL' : `DIRECTION ${grid.number}`}
                           </span>
-                        )}
-                      </div>
-                      <h4 className="font-bold text-sm uppercase text-[#000000] leading-tight">
-                        {grid.shortName || grid.name}
-                      </h4>
-                      <p className="text-[10px] text-gray-500 line-clamp-1">{grid.vibe}</p>
-                    </div>
-
-                    {/* Miniature Grid (3x3 or 3x4) */}
-                    <div className={`grid grid-cols-3 gap-0.5 bg-gray-300 rounded-lg overflow-hidden mb-3 ${grid.posts.length === 9 ? 'aspect-square' : 'aspect-[3/4]'}`}>
-                      {grid.posts.map((p) => {
-                        const tileData = {
-                          ...p,
-                          tileImage: ((grid.number === '01' || grid.number === '03') && p.tileImage) ? p.tileImage : null
-                        };
-                        return (
-                          <div key={p.id} className="aspect-square relative overflow-hidden">
-                            <InstagramPostTile post={tileData} isMini={true} />
+                          <div className="flex items-center gap-1.5">
+                            {isImageLedV2 && (
+                              <span className="px-1.5 py-0.5 bg-[#4076E6] text-white text-[9px] font-mono font-bold rounded">
+                                1080px MASTER
+                              </span>
+                            )}
+                            {isAnniversary && !isImageLedV2 && !isSelected && (
+                              <span className="px-1.5 py-0.5 bg-[#D1211E] text-white text-[9px] font-mono font-bold rounded">
+                                3×3 'X'
+                              </span>
+                            )}
+                            {isSelected && (
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
+                            )}
                           </div>
-                        );
-                      })}
-                    </div>
+                        </div>
+                        <h4 className="font-bold text-base uppercase text-[#000000] leading-tight">
+                          {grid.shortName || grid.name}
+                        </h4>
+                        <p className="text-[11px] text-gray-500 line-clamp-1">{grid.vibe}</p>
+                      </div>
 
-                    <p className="text-[11px] text-gray-600 line-clamp-3 mb-3 leading-relaxed">
-                      {grid.rationale}
-                    </p>
+                      {/* Spacious Interactive Comparison Grid (3x3 or 3x4) */}
+                      <div className={`grid grid-cols-3 gap-0.5 bg-gray-300 rounded-xl overflow-hidden mb-3.5 ${grid.posts.length === 9 ? 'aspect-square' : 'aspect-[3/4]'}`}>
+                        {grid.posts.map((p) => {
+                          const tileData = resolvePostArtwork(p, grid, { useExactSlideCrops });
+                          return (
+                            <div key={p.id} className="aspect-square relative overflow-hidden">
+                              <InstagramPostTile
+                                post={tileData}
+                                isMini={true}
+                                onClick={() => setSelectedPost({ ...p, _grid: grid })}
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
 
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => {
-                          setActiveGridIndex(idx);
-                          setViewMode('phone');
-                        }}
-                        className="flex-1 py-1.5 rounded-lg border border-black/20 font-mono text-[9px] font-bold uppercase hover:bg-black hover:text-white transition-all"
-                      >
-                        Inspect
-                      </button>
-                      <button
-                        onClick={() => handleSelectGrid(grid.id)}
-                        className={`flex-1 py-1.5 rounded-lg font-mono text-[9px] font-bold uppercase transition-all ${
-                          isSelected
-                            ? 'bg-[#10B981] text-white'
-                            : 'bg-black text-white hover:bg-[#D1211E]'
-                        }`}
-                      >
-                        {isSelected ? '✓ Picked' : 'Select'}
-                      </button>
+                      <p className="text-xs text-gray-600 line-clamp-3 mb-4 leading-relaxed">
+                        {grid.rationale}
+                      </p>
+
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => {
+                            setActiveGridIndex(trueIdx >= 0 ? trueIdx : idx);
+                            setViewMode('phone');
+                          }}
+                          className="flex-1 py-2 rounded-lg border border-black/20 font-mono text-[10px] font-bold uppercase hover:bg-black hover:text-white transition-all"
+                        >
+                          Inspect Phone
+                        </button>
+                        {grid.boardImage && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveGridIndex(trueIdx >= 0 ? trueIdx : idx);
+                              setShowBoardModal(true);
+                            }}
+                            className="px-3 py-2 rounded-lg border border-[#4076E6]/35 text-[#4076E6] font-mono text-[10px] font-bold uppercase hover:bg-[#4076E6] hover:text-white transition-all"
+                            title="View 3240x3240 Master 3x3 Board"
+                          >
+                            Board
+                          </button>
+                        )}
+                        <button
+                          onClick={() => handleSelectGrid(grid.id)}
+                          className={`flex-1 py-2 rounded-lg font-mono text-[10px] font-bold uppercase transition-all ${
+                            isSelected
+                              ? 'bg-[#10B981] text-white'
+                              : 'bg-black text-white hover:bg-[#D1211E]'
+                          }`}
+                        >
+                          {isSelected ? '✓ Picked' : 'Select'}
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* VIEW MODE 4: CAMPAIGN 01 vs CAMPAIGN 02 COMPARISON BOARD */}
         {viewMode === 'campaign-compare' && (
@@ -866,8 +984,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       {c1.posts.map((p) => (
                         <div key={p.id} className="aspect-square relative overflow-hidden rounded">
                           <InstagramPostTile
-                            post={p}
-                            onClick={() => setSelectedPost(p)}
+                            post={resolvePostArtwork(p, c1, { useExactSlideCrops })}
+                            onClick={() => setSelectedPost({ ...p, _grid: c1 })}
                           />
                         </div>
                       ))}
@@ -935,8 +1053,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       {c2.posts.map((p) => (
                         <div key={p.id} className="aspect-square relative overflow-hidden rounded">
                           <InstagramPostTile
-                            post={p}
-                            onClick={() => setSelectedPost(p)}
+                            post={resolvePostArtwork(p, c2, { useExactSlideCrops })}
+                            onClick={() => setSelectedPost({ ...p, _grid: c2 })}
                           />
                         </div>
                       ))}
@@ -1014,70 +1132,172 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
       </main>
 
       {/* 5. POST INSPECTOR MODAL */}
-      {selectedPost && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/20 flex flex-col max-h-[90vh]">
-            {/* Modal Header */}
-            <div className="p-4 border-b border-gray-100 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold" style={{ backgroundColor: `${selectedPost.pillarColor}15`, color: selectedPost.pillarColor }}>
-                  {selectedPost.pillar}
-                </span>
-                <span className="text-xs font-mono text-gray-400">
-                  GRID POSITION 0{selectedPost.gridPosition} / 12
-                </span>
-              </div>
-              <button
-                onClick={() => setSelectedPost(null)}
-                className="p-1 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 overflow-y-auto space-y-6">
-              {/* Preview Box */}
-              <div className="max-w-xs mx-auto rounded-xl overflow-hidden shadow-lg aspect-square">
-                <InstagramPostTile post={selectedPost} />
-              </div>
-
-              {/* Caption Section */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-gray-400">
-                    SIMULATED INSTAGRAM CAPTION
+      {selectedPost && (() => {
+        const modalGrid = selectedPost._grid || activeGrid;
+        const resolvedModalPost = resolvePostArtwork(selectedPost, modalGrid, { useExactSlideCrops });
+        return (
+          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSelectedPost(null)}>
+            <div
+              className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-white/20 flex flex-col max-h-[90vh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold" style={{ backgroundColor: `${selectedPost.pillarColor}15`, color: selectedPost.pillarColor }}>
+                    {selectedPost.pillar}
                   </span>
-                  <button
-                    onClick={() => handleCopyCaption(selectedPost.caption)}
-                    className="flex items-center gap-1 text-xs font-mono font-bold text-[#4076E6] hover:underline"
-                  >
-                    {copiedCaption ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedCaption ? 'Copied' : 'Copy Caption'}</span>
-                  </button>
+                  <span className="text-xs font-mono text-gray-500">
+                    {modalGrid.shortName || modalGrid.name} · POSITION {String(selectedPost.gridPosition).padStart(2, '0')} / {String(modalGrid.posts.length).padStart(2, '0')}
+                  </span>
                 </div>
-                <div className="p-4 rounded-xl bg-[#FAF9F6] border border-black/10 font-sans text-xs text-gray-800 whitespace-pre-line leading-relaxed">
-                  {selectedPost.caption}
+                <button
+                  onClick={() => setSelectedPost(null)}
+                  className="p-1 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 overflow-y-auto space-y-5">
+                {/* Preview Box (Uses Single Source of Truth) */}
+                <div className="max-w-sm w-full mx-auto rounded-xl overflow-hidden shadow-lg aspect-square border border-black/10">
+                  <InstagramPostTile post={resolvedModalPost} />
+                </div>
+
+                {/* Master Asset Metadata Bar */}
+                {resolvedModalPost.tileImage && (
+                  <div className="p-3 rounded-xl bg-neutral-50 border border-black/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-gray-400 block">
+                        SINGLE-SOURCE 1080×1080 MASTER ASSET
+                      </span>
+                      <span className="text-[11px] font-bold text-black break-all">
+                        {resolvedModalPost.tileImage}
+                      </span>
+                    </div>
+                    <a
+                      href={resolvedModalPost.tileImage}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-[#4076E6] text-white text-[11px] font-bold uppercase hover:bg-[#D1211E] transition-colors shrink-0"
+                    >
+                      Open 1080px PNG
+                    </a>
+                  </div>
+                )}
+
+                {/* Replaceable Placeholder Photography Flag (Metadata only — never stamped over artwork) */}
+                {selectedPost.isPlaceholder && (
+                  <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300/80 text-xs text-amber-950 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-black uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                        <Camera className="w-3.5 h-3.5" />
+                        Replaceable Placeholder Photography
+                      </span>
+                      {selectedPost.placeholderTag && (
+                        <span className="px-2 py-0.5 rounded bg-amber-200/70 text-amber-950 font-mono text-[10px] font-bold">
+                          {selectedPost.placeholderTag}
+                        </span>
+                      )}
+                    </div>
+                    {selectedPost.placeholderDesc && (
+                      <p className="text-xs text-amber-900/90 leading-relaxed">
+                        {selectedPost.placeholderDesc}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {/* Caption Section */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-gray-400">
+                      SIMULATED INSTAGRAM CAPTION
+                    </span>
+                    <button
+                      onClick={() => handleCopyCaption(selectedPost.caption)}
+                      className="flex items-center gap-1 text-xs font-mono font-bold text-[#4076E6] hover:underline"
+                    >
+                      {copiedCaption ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedCaption ? 'Copied' : 'Copy Caption'}</span>
+                    </button>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#FAF9F6] border border-black/10 font-sans text-xs text-gray-800 whitespace-pre-line leading-relaxed">
+                    {selectedPost.caption}
+                  </div>
+                </div>
+
+                {/* Strategic Alignment Note */}
+                <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
+                  <strong>Strategic Pillar Alignment:</strong>
+                  <p>
+                    This post activates the <strong>{selectedPost.pillar}</strong> dimension{modalGrid.isImageLedV2 ? ' inside the 10-Year Anniversary Image-Led X series' : ' from Slides 22 & 23 of the brand deck'}, balancing authentic community memories with structured creative direction.
+                  </p>
                 </div>
               </div>
 
-              {/* Strategic Alignment Note */}
-              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 space-y-1">
-                <strong>Strategic Pillar Alignment:</strong>
-                <p>
-                  This post activates the <strong>{selectedPost.pillar}</strong> dimension from Slides 22 & 23 of the brand deck, balancing high-energy community experiences with structured operational mastery.
-                </p>
+              {/* Modal Footer */}
+              <div className="p-4 border-t border-gray-100 bg-gray-50 flex justify-end">
+                <button
+                  onClick={() => setSelectedPost(null)}
+                  className="px-4 py-2 bg-black text-white rounded-lg text-xs font-mono font-bold hover:bg-[#D1211E] transition-colors"
+                >
+                  Close Inspector
+                </button>
               </div>
             </div>
+          </div>
+        );
+      })()}
 
-            {/* Modal Footer */}
-            <div className="p-4 border-t border-gray-100 bg-gray-50 flex justify-end">
-              <button
-                onClick={() => setSelectedPost(null)}
-                className="px-4 py-2 bg-black text-white rounded-lg text-xs font-mono font-bold hover:bg-[#D1211E] transition-colors"
-              >
-                Close Inspector
-              </button>
+      {/* Full 3x3 Master Board Lightbox Modal */}
+      {showBoardModal && activeGrid?.boardImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowBoardModal(false)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-white/20 flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
+              <div>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#4076E6] block">
+                  {activeGrid.number} // FULL 3×3 MASTER COMPOSITION
+                </span>
+                <h4 className="font-sans font-black text-lg uppercase text-black">
+                  {activeGrid.name}
+                </h4>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={activeGrid.boardImage.replace('board_preview.png', 'board_3240.png')}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-[#4076E6] text-white text-xs font-mono font-bold hover:bg-[#D1211E] transition-colors"
+                >
+                  Open 3240×3240 PNG
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowBoardModal(false)}
+                  className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="p-4 sm:p-6 overflow-y-auto bg-[#FAF9F6] flex flex-col items-center gap-3">
+              <img
+                src={activeGrid.boardImage}
+                alt={`${activeGrid.name} Complete 3x3 Master Board`}
+                className="w-full max-w-[680px] aspect-square object-contain rounded-xl shadow-xl border border-black/15 bg-white"
+              />
+              <p className="text-xs font-mono text-gray-600 text-center">
+                Master 3×3 composition sliced cleanly into nine 1080×1080 PNG tiles · Documentary placeholders flagged per post in Flat Board &amp; Inspector views.
+              </p>
             </div>
           </div>
         </div>

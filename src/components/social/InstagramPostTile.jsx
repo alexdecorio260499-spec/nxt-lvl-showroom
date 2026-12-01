@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState, useLayoutEffect } from 'react';
 import { 
   Heart, 
   MessageCircle, 
@@ -20,6 +20,26 @@ import {
 } from '../brand/BrandMotifs.jsx';
 import NewXTileMotif from './NewXTileMotifs.jsx';
 
+/**
+ * Single source of truth resolver for every Instagram post artwork.
+ * Guarantees that Comparison view, Phone Preview, Flat Board, and Expanded Modal
+ * always reference the exact same underlying visual asset and cropping mode.
+ */
+export function resolvePostArtwork(post, grid, { useExactSlideCrops = true } = {}) {
+  if (!post) return null;
+  const isToggleableDeckGrid = grid?.number === '01' || grid?.number === '03';
+  if (isToggleableDeckGrid) {
+    return {
+      ...post,
+      tileImage: useExactSlideCrops ? (post.tileImage || null) : null
+    };
+  }
+  return {
+    ...post,
+    tileImage: post.tileImage || null
+  };
+}
+
 export default function InstagramPostTile({ post, onClick, isSelected, isMini = false }) {
   const {
     id,
@@ -33,36 +53,63 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
     motif,
     image,
     cropShape,
-    tileImage, // Direct slide crop preview if available
+    tileImage, // Authoritative single-source artwork PNG when available
     likes = '2.8K',
     gridPosition,
     arrow = true
   } = post;
 
+  const tileRef = useRef(null);
+  const [tileWidth, setTileWidth] = useState(320);
+
+  useLayoutEffect(() => {
+    if (tileImage) return;
+    const el = tileRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) setTileWidth(w);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [tileImage]);
+
   const isLightBg = bg === '#FFFFFF' || bg === '#F4F4F4';
+  const scale = tileWidth / 320;
 
   return (
     <div
+      ref={tileRef}
       onClick={onClick}
       className={`relative aspect-square overflow-hidden cursor-pointer group select-none transition-all duration-300 ${
         isSelected ? 'ring-4 ring-[#D1211E] scale-[0.98]' : 'hover:scale-[0.99] hover:shadow-lg'
       }`}
       style={{ backgroundColor: bg }}
     >
-      {/* CASE A: DIRECT SLIDE CROP PREVIEW (100% Fidelity to Slide 22/23) */}
+      {/* CASE A: AUTHORITATIVE 1080x1080 ARTWORK ASSET (Single Source of Truth across ALL views) */}
       {tileImage ? (
         <div className="absolute inset-0">
           <img 
             src={tileImage} 
             alt={headline || 'NXT LVL Post'} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            className={`w-full h-full object-cover ${!isMini ? 'group-hover:scale-105 transition-transform duration-500' : ''}`}
           />
         </div>
       ) : (
-        /* CASE B: GENERATIVE INTERACTIVE GRAPHIC TILES BASED ON SLIDES 22 & 23 */
-        <>
+        /* CASE B: INVARIANT 320x320 ARTBOARD SCALED PROPORTIONALLY (Zero divergence in Comparison vs Full views) */
+        <div
+          className="absolute top-0 left-0 origin-top-left overflow-hidden pointer-events-none"
+          style={{
+            width: 320,
+            height: 320,
+            transform: `scale(${scale})`,
+            backgroundColor: bg
+          }}
+        >
           {/* 1. BACKGROUND PHOTOGRAPHY & SHAPE MASKS */}
-          <NewXTileMotif cropShape={cropShape} image={image} isMini={isMini} post={post} />
+          <NewXTileMotif cropShape={cropShape} image={image} isMini={false} post={post} />
 
           {/* Style 1: Stacked TALENT (poppy red background + B&W portrait + massive white letters) */}
           {cropShape === 'stacked-talent' && (
@@ -80,10 +127,10 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               )}
               {/* Massive stacked TALENT typography */}
               <div className="absolute inset-0 flex flex-col justify-center px-3 z-10 pointer-events-none">
-                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 ${isMini ? 'text-2xl' : 'text-5xl sm:text-6xl'}`}>
+                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 text-6xl`}>
                   TAL
                 </span>
-                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 ${isMini ? 'text-2xl' : 'text-5xl sm:text-6xl'}`}>
+                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 text-6xl`}>
                   ENT
                 </span>
               </div>
@@ -95,7 +142,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
             <div className="absolute inset-0 bg-white overflow-hidden">
               {/* Red Crescent shape */}
               <div 
-                className="absolute -top-12 -right-12 w-48 h-48 sm:w-56 sm:h-56 rounded-full"
+                className="absolute -top-12 -right-12 w-56 h-56 rounded-full"
                 style={{ backgroundColor: motif === 'blue-crescent' ? BRAND_COLORS.blue : BRAND_COLORS.red }}
               />
               {/* Circular B&W Photo Cutout */}
@@ -257,7 +304,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </div>
               {/* Giant 10 watermarked in background */}
               <div className="absolute bottom-2 right-2 pointer-events-none select-none">
-                <span className="font-condensed font-black text-7xl sm:text-8xl text-black/[0.07] leading-none">
+                <span className="font-condensed font-black text-8xl text-black/[0.07] leading-none">
                   10
                 </span>
               </div>
@@ -269,7 +316,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
             <div className="absolute inset-0 bg-white overflow-hidden">
               {/* Large blue/red circular shape cutting post */}
               <div 
-                className="absolute -top-16 -left-16 w-48 h-48 sm:w-56 sm:h-56 rounded-full"
+                className="absolute -top-16 -left-16 w-56 h-56 rounded-full"
                 style={{ backgroundColor: motif === 'blue-moon' ? BRAND_COLORS.blue : BRAND_COLORS.red }}
               />
               {/* Overlapping secondary circle */}
@@ -298,7 +345,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </svg>
               {/* Circular photo bubble */}
               {image && (
-                <div className="absolute top-4 right-4 w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white shadow-xl">
+                <div className="absolute top-4 right-4 w-32 h-32 rounded-full overflow-hidden border-2 border-white shadow-xl">
                   <img src={image} alt="" className="w-full h-full object-cover filter grayscale contrast-125" />
                 </div>
               )}
@@ -315,10 +362,10 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 </div>
               )}
               <div className="absolute inset-0 flex flex-col justify-center px-3 z-10 pointer-events-none">
-                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 ${isMini ? 'text-2xl' : 'text-5xl sm:text-6xl'}`}>
+                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 text-6xl`}>
                   {post.splitTop || 'TAL'}
                 </span>
-                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 ${isMini ? 'text-2xl' : 'text-5xl sm:text-6xl'}`}>
+                <span className={`font-condensed font-black text-white tracking-tighter leading-none select-none opacity-95 text-6xl`}>
                   {post.splitBottom || 'ENT'}
                 </span>
               </div>
@@ -353,8 +400,8 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </div>
               {/* Electric Cobalt Accent Border Lines */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <line x1="0" y1="30" x2="70" y2="100" stroke="#4076E6" strokeWidth={isMini ? "2" : "3.5"} strokeLinecap="square" />
-                <line x1="30" y1="0" x2="100" y2="70" stroke="#FFFFFF" strokeWidth={isMini ? "1" : "1.5"} opacity="0.75" strokeDasharray="4 2" />
+                <line x1="0" y1="30" x2="70" y2="100" stroke="#4076E6" strokeWidth="3.5" strokeLinecap="square" />
+                <line x1="30" y1="0" x2="100" y2="70" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" strokeDasharray="4 2" />
               </svg>
               {/* Subtle Direction Arrow */}
               <div className="absolute bottom-2 right-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -391,8 +438,8 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </div>
               {/* Electric Cobalt Accent Border Lines */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <line x1="70" y1="0" x2="0" y2="70" stroke="#4076E6" strokeWidth={isMini ? "2" : "3.5"} strokeLinecap="square" />
-                <line x1="100" y1="30" x2="30" y2="100" stroke="#FFFFFF" strokeWidth={isMini ? "1" : "1.5"} opacity="0.75" strokeDasharray="4 2" />
+                <line x1="70" y1="0" x2="0" y2="70" stroke="#4076E6" strokeWidth="3.5" strokeLinecap="square" />
+                <line x1="100" y1="30" x2="30" y2="100" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" strokeDasharray="4 2" />
               </svg>
               {/* Subtle Direction Arrow */}
               <div className="absolute bottom-2 left-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -443,30 +490,30 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               {/* Accent strokes outlining the X arms and center intersection */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
                 {/* Cobalt crossing borders */}
-                <line x1="0" y1="30" x2="70" y2="100" stroke="#4076E6" strokeWidth={isMini ? "1.5" : "3"} />
-                <line x1="30" y1="0" x2="100" y2="70" stroke="#4076E6" strokeWidth={isMini ? "1.5" : "3"} />
-                <line x1="70" y1="0" x2="0" y2="70" stroke="#4076E6" strokeWidth={isMini ? "1.5" : "3"} />
-                <line x1="100" y1="30" x2="30" y2="100" stroke="#4076E6" strokeWidth={isMini ? "1.5" : "3"} />
+                <line x1="0" y1="30" x2="70" y2="100" stroke="#4076E6" strokeWidth="3" />
+                <line x1="30" y1="0" x2="100" y2="70" stroke="#4076E6" strokeWidth="3" />
+                <line x1="70" y1="0" x2="0" y2="70" stroke="#4076E6" strokeWidth="3" />
+                <line x1="100" y1="30" x2="30" y2="100" stroke="#4076E6" strokeWidth="3" />
                 {/* Center diamond white accent */}
-                <polygon points="50,30 70,50 50,70 30,50" fill="none" stroke="#FFFFFF" strokeWidth={isMini ? "1" : "2"} opacity="0.9" />
+                <polygon points="50,30 70,50 50,70 30,50" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.9" />
               </svg>
 
               {/* Top Notch Spikes Crown */}
               <div className="absolute top-1 inset-x-0 flex justify-center z-10 pointer-events-none">
-                <div className={`transform ${isMini ? 'scale-50' : 'scale-90'}`}>
-                  <RadiatingSpikesBurst size={isMini ? 24 : 38} />
+                <div className={`transform scale-90`}>
+                  <RadiatingSpikesBurst size={38} />
                 </div>
               </div>
 
               {/* Centerpiece: Concentric Eye + Giant Roman 'X' + 10 Years Badge */}
               <div className="relative z-10 flex flex-col items-center justify-center pointer-events-none select-none">
                 <div className="flex flex-col items-center">
-                  <span className={`font-condensed font-black text-white tracking-tighter leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] ${isMini ? 'text-3xl' : 'text-6xl sm:text-7xl'}`}>
+                  <span className={`font-condensed font-black text-white tracking-tighter leading-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] text-7xl`}>
                     X
                   </span>
-                  <div className={`flex items-center gap-1.5 bg-black/90 px-2.5 py-0.5 rounded-full border border-white/40 shadow-lg ${isMini ? 'mt-0.5 scale-75' : 'mt-1'}`}>
+                  <div className={`flex items-center gap-1.5 bg-black/90 px-2.5 py-0.5 rounded-full border border-white/40 shadow-lg mt-1`}>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4076E6] animate-pulse" />
-                    <span className="font-extended text-[7px] sm:text-[9px] font-black text-white tracking-widest uppercase">
+                    <span className="font-extended text-[9px] font-black text-white tracking-widest uppercase">
                       10 YEARS
                     </span>
                   </div>
@@ -503,8 +550,8 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </div>
               {/* Electric Cobalt Accent Border Lines */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <line x1="70" y1="0" x2="0" y2="70" stroke="#FFFFFF" strokeWidth={isMini ? "1" : "1.5"} opacity="0.75" strokeDasharray="4 2" />
-                <line x1="100" y1="30" x2="30" y2="100" stroke="#4076E6" strokeWidth={isMini ? "2" : "3.5"} strokeLinecap="square" />
+                <line x1="70" y1="0" x2="0" y2="70" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" strokeDasharray="4 2" />
+                <line x1="100" y1="30" x2="30" y2="100" stroke="#4076E6" strokeWidth="3.5" strokeLinecap="square" />
               </svg>
               {/* Subtle Direction Arrow */}
               <div className="absolute top-2 right-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -541,8 +588,8 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </div>
               {/* Electric Cobalt Accent Border Lines */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <line x1="0" y1="30" x2="70" y2="100" stroke="#FFFFFF" strokeWidth={isMini ? "1" : "1.5"} opacity="0.75" strokeDasharray="4 2" />
-                <line x1="30" y1="0" x2="100" y2="70" stroke="#4076E6" strokeWidth={isMini ? "2" : "3.5"} strokeLinecap="square" />
+                <line x1="0" y1="30" x2="70" y2="100" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.75" strokeDasharray="4 2" />
+                <line x1="30" y1="0" x2="100" y2="70" stroke="#4076E6" strokeWidth="3.5" strokeLinecap="square" />
               </svg>
               {/* Subtle Direction Arrow */}
               <div className="absolute top-2 left-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -578,7 +625,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
             <div className="absolute inset-0 bg-white overflow-hidden p-3 flex flex-col justify-between">
               {/* Clean circular cutout B&W portrait with thin cobalt ring */}
               {image && (
-                <div className="absolute right-3 top-8 w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-[#4076E6] shadow-xl">
+                <div className="absolute right-3 top-8 w-32 h-32 rounded-full overflow-hidden border-2 border-[#4076E6] shadow-xl">
                   <img 
                     src={image} 
                     alt="" 
@@ -619,7 +666,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
             <div className="absolute inset-0 bg-white overflow-hidden p-3 flex flex-col justify-between">
               {/* B&W Production architecture photo inset */}
               {image && (
-                <div className="absolute right-2 bottom-2 w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-black/15 shadow-md">
+                <div className="absolute right-2 bottom-2 w-44 h-44 rounded-2xl overflow-hidden border border-black/15 shadow-md">
                   <img 
                     src={image} 
                     alt="" 
@@ -658,7 +705,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -5 18 C 30 60, 62 48, 105 106"
                   stroke="#D1211E"
-                  strokeWidth={isMini ? "14" : "26"}
+                  strokeWidth="26"
                   strokeLinecap="round"
                   fill="none"
                   opacity="0.95"
@@ -667,7 +714,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -5 12 C 30 54, 62 42, 105 100"
                   stroke="#4076E6"
-                  strokeWidth={isMini ? "10" : "18"}
+                  strokeWidth="18"
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -675,15 +722,15 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -2 12 C 30 54, 62 42, 102 100"
                   stroke="#FFFFFF"
-                  strokeWidth={isMini ? "1" : "2"}
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeDasharray="4 3"
                   opacity="0.8"
                   fill="none"
                 />
                 {/* Wavy Arm Finger Flares near origin */}
-                <circle cx="8" cy="16" r={isMini ? "2" : "3.5"} fill="#D1211E" />
-                <circle cx="16" cy="22" r={isMini ? "1.5" : "2.5"} fill="#4076E6" />
+                <circle cx="8" cy="16" r="3.5" fill="#D1211E" />
+                <circle cx="16" cy="22" r="2.5" fill="#4076E6" />
               </svg>
               {/* Subtle Direction Indicator */}
               <div className="absolute bottom-2 right-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -705,7 +752,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </svg>
               {/* Red Crescent Framed B&W Community Portrait */}
               {image && (
-                <div className="absolute right-3 top-8 w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                <div className="absolute right-3 top-8 w-36 h-36 rounded-full overflow-hidden border-4 border-white shadow-xl">
                   <img 
                     src={image} 
                     alt="" 
@@ -739,7 +786,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 105 18 C 70 60, 38 48, -5 106"
                   stroke="#D1211E"
-                  strokeWidth={isMini ? "14" : "26"}
+                  strokeWidth="26"
                   strokeLinecap="round"
                   fill="none"
                   opacity="0.95"
@@ -748,7 +795,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 105 12 C 70 54, 38 42, -5 100"
                   stroke="#4076E6"
-                  strokeWidth={isMini ? "10" : "18"}
+                  strokeWidth="18"
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -756,15 +803,15 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 102 12 C 70 54, 38 42, -2 100"
                   stroke="#FFFFFF"
-                  strokeWidth={isMini ? "1" : "2"}
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeDasharray="4 3"
                   opacity="0.8"
                   fill="none"
                 />
                 {/* Wavy Arm Finger Flares near origin */}
-                <circle cx="92" cy="16" r={isMini ? "2" : "3.5"} fill="#D1211E" />
-                <circle cx="84" cy="22" r={isMini ? "1.5" : "2.5"} fill="#4076E6" />
+                <circle cx="92" cy="16" r="3.5" fill="#D1211E" />
+                <circle cx="84" cy="22" r="2.5" fill="#4076E6" />
               </svg>
               {/* Subtle Direction Indicator */}
               <div className="absolute bottom-2 left-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -814,7 +861,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -5 6 C 24 34, 40 48, 50 54 C 60 60, 76 74, 105 106"
                   stroke="#D1211E"
-                  strokeWidth={isMini ? "14" : "26"}
+                  strokeWidth="26"
                   strokeLinecap="round"
                   fill="none"
                   opacity="0.95"
@@ -823,7 +870,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 105 6 C 76 34, 60 48, 50 54 C 40 60, 24 74, -5 106"
                   stroke="#D1211E"
-                  strokeWidth={isMini ? "14" : "26"}
+                  strokeWidth="26"
                   strokeLinecap="round"
                   fill="none"
                   opacity="0.95"
@@ -832,7 +879,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -5 0 C 24 28, 40 42, 50 50 C 60 58, 76 72, 105 100"
                   stroke="#4076E6"
-                  strokeWidth={isMini ? "10" : "18"}
+                  strokeWidth="18"
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -840,44 +887,44 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 105 0 C 76 28, 60 42, 50 50 C 40 58, 24 72, -5 100"
                   stroke="#4076E6"
-                  strokeWidth={isMini ? "10" : "18"}
+                  strokeWidth="18"
                   strokeLinecap="round"
                   fill="none"
                   style={{ mixBlendMode: 'screen' }}
                 />
 
                 {/* White Motion Contour Rings */}
-                <circle cx="50" cy="50" r={isMini ? "16" : "24"} stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.8" fill="none" />
-                <circle cx="50" cy="50" r={isMini ? "24" : "34"} stroke="#D1211E" strokeWidth="1" strokeDasharray="5 3" opacity="0.6" fill="none" />
+                <circle cx="50" cy="50" r="24" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="3 3" opacity="0.8" fill="none" />
+                <circle cx="50" cy="50" r="34" stroke="#D1211E" strokeWidth="1" strokeDasharray="5 3" opacity="0.6" fill="none" />
               </svg>
 
               {/* Top Radiating Spikes Crown Burst */}
               <div className="absolute top-2 inset-x-0 flex justify-center z-20 pointer-events-none">
-                <div className={`transform ${isMini ? 'scale-60' : 'scale-90'}`}>
-                  <RadiatingSpikesBurst size={isMini ? 26 : 42} />
+                <div className={`transform scale-90`}>
+                  <RadiatingSpikesBurst size={42} />
                 </div>
               </div>
 
               {/* Center Focal Point: Concentric Eye Target + Stacked Manifesto */}
               <div className="relative z-30 flex flex-col items-center justify-center text-center pointer-events-none select-none px-2">
                 <div className="mb-1">
-                  <ConcentricEyeTarget size={isMini ? 24 : 38} />
+                  <ConcentricEyeTarget size={38} />
                 </div>
 
                 <div className="flex flex-col items-center">
-                  <span className={`font-condensed font-black text-white tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] ${isMini ? 'text-[11px]' : 'text-base sm:text-lg'}`}>
+                  <span className={`font-condensed font-black text-white tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] text-lg`}>
                     10 YEARS.
                   </span>
-                  <span className={`font-condensed font-black text-[#D1211E] tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] ${isMini ? 'text-[11px]' : 'text-base sm:text-lg'}`}>
+                  <span className={`font-condensed font-black text-[#D1211E] tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] text-lg`}>
                     ONE COMMUNITY.
                   </span>
-                  <span className={`font-condensed font-black text-white tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] ${isMini ? 'text-[11px]' : 'text-base sm:text-lg'}`}>
+                  <span className={`font-condensed font-black text-white tracking-tight leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] text-lg`}>
                     A NEW LEVEL.
                   </span>
 
-                  <div className={`flex items-center gap-1 bg-black/90 px-2 py-0.5 rounded-full border border-white/30 shadow-md ${isMini ? 'mt-1 scale-75' : 'mt-1.5'}`}>
+                  <div className={`flex items-center gap-1 bg-black/90 px-2 py-0.5 rounded-full border border-white/30 shadow-md mt-1.5`}>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4076E6] animate-pulse" />
-                    <span className="font-extended text-[7px] sm:text-[8px] font-black text-white tracking-widest uppercase">
+                    <span className="font-extended text-[8px] font-black text-white tracking-widest uppercase">
                       THE LIVING X
                     </span>
                   </div>
@@ -891,7 +938,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
             <div className="absolute inset-0 bg-[#FFFFFF] overflow-hidden p-3 flex flex-col justify-between">
               {/* Event Crowd B&W photo with circular framing */}
               {image && (
-                <div className="absolute left-3 top-8 w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                <div className="absolute left-3 top-8 w-36 h-36 rounded-full overflow-hidden border-4 border-white shadow-xl">
                   <img 
                     src={image} 
                     alt="" 
@@ -926,7 +973,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 105 -2 C 72 46, 38 56, -5 94"
                   stroke="#D1211E"
-                  strokeWidth={isMini ? "14" : "26"}
+                  strokeWidth="26"
                   strokeLinecap="round"
                   fill="none"
                   opacity="0.95"
@@ -935,7 +982,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 105 -8 C 72 40, 38 50, -5 88"
                   stroke="#4076E6"
-                  strokeWidth={isMini ? "10" : "18"}
+                  strokeWidth="18"
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -943,15 +990,15 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M 102 -8 C 72 40, 38 50, -2 88"
                   stroke="#FFFFFF"
-                  strokeWidth={isMini ? "1" : "2"}
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeDasharray="4 3"
                   opacity="0.8"
                   fill="none"
                 />
                 {/* Wavy Arm Finger Flares near terminal */}
-                <circle cx="8" cy="86" r={isMini ? "2" : "3.5"} fill="#D1211E" />
-                <circle cx="16" cy="80" r={isMini ? "1.5" : "2.5"} fill="#4076E6" />
+                <circle cx="8" cy="86" r="3.5" fill="#D1211E" />
+                <circle cx="16" cy="80" r="2.5" fill="#4076E6" />
               </svg>
               {/* Subtle Direction Indicator */}
               <div className="absolute top-2 right-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -1000,7 +1047,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -5 -2 C 28 46, 62 56, 105 94"
                   stroke="#D1211E"
-                  strokeWidth={isMini ? "14" : "26"}
+                  strokeWidth="26"
                   strokeLinecap="round"
                   fill="none"
                   opacity="0.95"
@@ -1009,7 +1056,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -5 -8 C 28 40, 62 50, 105 88"
                   stroke="#4076E6"
-                  strokeWidth={isMini ? "10" : "18"}
+                  strokeWidth="18"
                   strokeLinecap="round"
                   fill="none"
                 />
@@ -1017,15 +1064,15 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                 <path
                   d="M -2 -8 C 28 40, 62 50, 102 88"
                   stroke="#FFFFFF"
-                  strokeWidth={isMini ? "1" : "2"}
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeDasharray="4 3"
                   opacity="0.8"
                   fill="none"
                 />
                 {/* Wavy Arm Finger Flares near terminal */}
-                <circle cx="92" cy="86" r={isMini ? "2" : "3.5"} fill="#D1211E" />
-                <circle cx="84" cy="80" r={isMini ? "1.5" : "2.5"} fill="#4076E6" />
+                <circle cx="92" cy="86" r="3.5" fill="#D1211E" />
+                <circle cx="84" cy="80" r="2.5" fill="#4076E6" />
               </svg>
               {/* Subtle Direction Indicator */}
               <div className="absolute top-2 left-2 text-white font-mono text-[10px] font-black z-10 pointer-events-none drop-shadow">
@@ -1035,12 +1082,12 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
           )}
 
           {/* 2. OVERLAY TEXT & TYPOGRAPHY HIERARCHY */}
-          <div className={`absolute inset-0 z-20 pointer-events-none flex flex-col justify-between ${isMini ? 'p-1' : 'p-3.5 sm:p-4'}`}>
+          <div className={`absolute inset-0 z-20 pointer-events-none flex flex-col justify-between p-4`}>
             {/* Top Bar: Pillar Tag & Mini Glyph */}
             <div className="flex items-start justify-between gap-1">
-              {pillar && !isMini && (
+              {pillar && (
                 <span
-                  className="font-extended text-[7px] sm:text-[8px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded-sm truncate max-w-[80px] sm:max-w-none"
+                  className="font-extended text-[8px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded-sm truncate max-w-none"
                   style={{
                     backgroundColor: textColor === '#FFFFFF' ? 'rgba(0,0,0,0.7)' : 'rgba(255,255,255,0.9)',
                     color: textColor === '#FFFFFF' ? '#FFFFFF' : '#000000',
@@ -1050,35 +1097,24 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                   {pillar}
                 </span>
               )}
-              {pillar && isMini && (
-                <span
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{ backgroundColor: pillarColor }}
-                />
-              )}
 
               {/* Top-Right Decorative Motif & Placeholder Tag */}
               <div className="flex items-center gap-1">
-                {post.isPlaceholder && !isMini && (
-                  <span className="text-[6.5px] font-mono uppercase px-1.5 py-0.5 rounded bg-black/70 text-neutral-200 font-bold border border-white/20 drop-shadow">
-                    ARCHIVE PLACEHOLDER
-                  </span>
-                )}
-                {motif === 'intertwined-s' && <IntertwinedWavySMark size={isMini ? 12 : 20} />}
-                {motif === 'concentric-eye' && <ConcentricEyeTarget size={isMini ? 10 : 18} />}
-                {motif === 'spikes' && <RadiatingSpikesBurst size={isMini ? 12 : 20} />}
-                {motif === 'anniversary-10' && <AnniversaryTenStamp size={isMini ? 14 : 28} />}
-                {motif === 'arrow-only' && !isMini && <ArrowRight className="w-3.5 h-3.5 text-white" />}
+                {motif === 'intertwined-s' && <IntertwinedWavySMark size={20} />}
+                {motif === 'concentric-eye' && <ConcentricEyeTarget size={18} />}
+                {motif === 'spikes' && <RadiatingSpikesBurst size={20} />}
+                {motif === 'anniversary-10' && <AnniversaryTenStamp size={28} />}
+                {motif === 'arrow-only' && <ArrowRight className="w-3.5 h-3.5 text-white" />}
               </div>
             </div>
 
             {/* Center / Body: Massive Condensed Headline */}
             {cropShape !== 'x-path-center' && cropShape !== 'living-x-p05' ? (
-              <div className={`my-auto ${cropShape === 'process-bars' && !isMini ? 'pl-4' : ''}`}>
+              <div className={`my-auto ${cropShape === 'process-bars' ? 'pl-4' : ''}`}>
                 {headline && (
                   <h4
                     className={`font-condensed font-black uppercase tracking-tight leading-[0.92] drop-shadow-sm select-none ${
-                      isMini ? 'text-[7px] line-clamp-1' : 'text-xl sm:text-2xl'
+                      'text-2xl'
                     }`}
                     style={{ 
                       color: textColor,
@@ -1089,9 +1125,9 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                   </h4>
                 )}
 
-                {!isMini && subheadline && (
+                {subheadline && (
                   <p
-                    className="text-[10px] sm:text-[11px] font-medium mt-1 leading-snug line-clamp-2"
+                    className="text-[11px] font-medium mt-1 leading-snug line-clamp-2"
                     style={{ 
                       color: textColor === '#FFFFFF' ? 'rgba(255,255,255,0.85)' : '#333333',
                       textShadow: isLightBg ? '0 1px 2px rgba(255,255,255,0.9)' : 'none'
@@ -1101,7 +1137,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
                   </p>
                 )}
 
-                {!isMini && bodyText && (
+                {bodyText && (
                   <p
                     className="text-[9px] font-normal mt-1 leading-tight line-clamp-2 opacity-80"
                     style={{ color: textColor }}
@@ -1113,14 +1149,14 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
             ) : cropShape === 'x-path-center' ? (
               /* Dedicated bottom caption bar for Center Roman X Tile */
               <div className="mt-auto mb-1 flex justify-center">
-                <span className={`font-condensed font-bold uppercase tracking-wider text-white/90 drop-shadow select-none ${isMini ? 'text-[6px]' : 'text-xs'}`}>
+                <span className={`font-condensed font-bold uppercase tracking-wider text-white/90 drop-shadow select-none text-xs`}>
                   A DECADE OF EXTRAORDINARY
                 </span>
               </div>
             ) : null}
 
             {/* Bottom Bar: Character Watermark + Arrow */}
-            {!isMini && cropShape !== 'living-x-p05' && (
+            {cropShape !== 'living-x-p05' && (
               <div className="flex items-end justify-between pt-1">
                 <CharacterWatermark variant={textColor === '#FFFFFF' ? 'white' : 'black'} />
                 {arrow && (
@@ -1131,7 +1167,7 @@ export default function InstagramPostTile({ post, onClick, isSelected, isMini = 
               </div>
             )}
           </div>
-        </>
+        </div>
       )}
 
       {/* 3. HOVER OVERLAY (Likes & View Post Action) */}
