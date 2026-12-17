@@ -221,10 +221,10 @@ export default function ShowroomHub({
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-                5 Instagram Grid Mockups & Feed Strategies
+                5 New Social Media Art Directions + 3×3 Instagram Grid Suite
               </h3>
               <p className="text-xs text-gray-300 leading-relaxed">
-                Presenting 5 distinct social media grid directions for the client: <strong>The Core Manifesto</strong>, <strong>The Serpentine Continuum</strong> (continuous wavy puzzle grid), <strong>The Radiating Sunburst</strong>, <strong>The Swiss Monograph Lookbook</strong>, and <strong>The Modular Duotone Matrix</strong>.
+                Presenting 5 bright, editorial social communication systems built exclusively from NXT LVL’s official logo geometry and palette: <strong>The Creative Journal</strong>, <strong>Colour in Motion</strong>, <strong>The Culture Edit</strong>, <strong>The Playground</strong>, and <strong>Human Connections</strong> — complete with 3×3 grids, carousels, Stories, Reels covers, and overview boards.
               </p>
             </div>
             <button
@@ -232,7 +232,7 @@ export default function ShowroomHub({
               className="px-5 py-3 rounded-xl bg-[#D1211E] hover:bg-white hover:text-[#000000] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-2 flex-shrink-0"
             >
               <Smartphone className="w-4 h-4" />
-              <span>Explore 5 Social Grids</span>
+              <span>Open Social Identity Suite</span>
             </button>
           </div>
         </div>

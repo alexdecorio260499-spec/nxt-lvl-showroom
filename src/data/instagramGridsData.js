@@ -37,11 +37,15 @@ export const INSTAGRAM_PROFILE_DATA = {
   ]
 };
 
+import { SOCIAL_DIRECTIONS_DATA } from './socialDirectionsData.js';
 import { LOGO_CAMPAIGNS_DATA } from './logoCampaignsData.js';
 import { IMAGE_LED_X_CAMPAIGNS_DATA } from './imageLedXCampaignsData.js';
 import { NEW_X_CAMPAIGNS_DATA } from './newXCampaignGridsData.js';
 
 export const INSTAGRAM_GRIDS_DATA = [
+  // 5 NEW SOCIAL MEDIA & COMMUNICATION ART DIRECTIONS (SUITE: GRIDS, EXAMPLES, CAROUSELS, STORIES & REELS)
+  ...SOCIAL_DIRECTIONS_DATA,
+
   // 4 NEW LOGO-INSPIRED 10-YEAR ANNIVERSARY 3×3 CAMPAIGNS
   ...LOGO_CAMPAIGNS_DATA,
 
