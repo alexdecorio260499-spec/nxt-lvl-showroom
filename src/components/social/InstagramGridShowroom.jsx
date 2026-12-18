@@ -71,6 +71,9 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
     ['social-suite', 'logo-series', 'image-led-v2', 'all'].includes(initFilterParam) ? initFilterParam : 'all'
   ); // 'all' | 'social-suite' | 'logo-series' | 'image-led-v2'
   const [comparisonFormatView, setComparisonFormatView] = useState('grid'); // 'grid' | 'overview' | 'carousel' | 'stories' | 'reels'
+  const [selectorGroup, setSelectorGroup] = useState('all'); // 'all' | 'social-suite' | 'logo-series' | 'image-led-v2'
+  const [isSelectorExpanded, setIsSelectorExpanded] = useState(true);
+  const [masterBoardFocus, setMasterBoardFocus] = useState('both'); // 'both' | 'overview' | 'grid3x3'
   const [carouselSlideIndices, setCarouselSlideIndices] = useState({});
   const [showSafeCropOverlay, setShowSafeCropOverlay] = useState(true);
   const [selectedPost, setSelectedPost] = useState(null);
@@ -239,136 +242,354 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
         </div>
       </header>
 
-      {/* 2. DIRECTION SELECTOR TABS (for phone & grid modes) */}
-      {viewMode !== 'comparison' && (
-        <section className="bg-white border-b border-black/10 px-4 sm:px-6 py-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between gap-4 mb-3">
-              <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D1211E]">
-                  SLIDE 22 & 23 VISUAL EXPLORATION
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#000000] font-sans">
-                  Select Instagram Grid Direction
-                </h2>
-              </div>
-              
-              {/* Prev / Next arrows & Restore */}
-              <div className="flex items-center gap-3">
-                {deletedGridIds.length > 0 && (
-                  <button
-                    onClick={handleRestoreAll}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-red-50 text-red-600 border border-red-200 rounded-lg text-xs font-mono font-bold hover:bg-red-100 transition-colors"
-                    title="Restore deleted campaign grids"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>Restore ({deletedGridIds.length})</span>
-                  </button>
-                )}
+      {/* 2. DIRECTION SELECTOR BAR (Compact so the Master Board stays first above the fold) */}
+      {viewMode !== 'comparison' && (() => {
+        const selectorGrids = selectorGroup === 'social-suite'
+          ? visibleGrids.filter((g) => g.isSocialSuite)
+          : selectorGroup === 'logo-series'
+          ? visibleGrids.filter((g) => g.isLogoSeries)
+          : selectorGroup === 'image-led-v2'
+          ? visibleGrids.filter((g) => g.isImageLedV2)
+          : visibleGrids;
+        const suiteCount = visibleGrids.filter((g) => g.isSocialSuite).length;
+        const logoCount = visibleGrids.filter((g) => g.isLogoSeries).length;
+        const imgCount = visibleGrids.filter((g) => g.isImageLedV2).length;
+        return (
+          <section className="bg-white border-b border-black/10 px-4 sm:px-6 py-2.5">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <h2 className="text-sm sm:text-base font-black uppercase tracking-tight text-[#000000] font-sans">
+                    Select Instagram Grid Direction
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {[
+                      ['all', `All (${visibleGrids.length})`],
+                      ['social-suite', `★ ${suiteCount} New Suites`],
+                      ['logo-series', `${logoCount} Logo`],
+                      ['image-led-v2', `${imgCount} Img-Led X`]
+                    ].map(([grpKey, grpLabel]) => (
+                      <button
+                        key={grpKey}
+                        type="button"
+                        onClick={() => {
+                          setSelectorGroup(grpKey);
+                          setIsSelectorExpanded(true);
+                        }}
+                        className={`px-2.5 py-1 rounded-full font-mono text-[10px] font-bold transition-colors ${
+                          selectorGroup === grpKey
+                            ? 'bg-[#4076E6] text-white'
+                            : 'bg-neutral-100 text-gray-600 hover:bg-neutral-200 hover:text-black'
+                        }`}
+                      >
+                        {grpLabel}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Prev / Next arrows, Collapse & Restore */}
                 <div className="flex items-center gap-2">
+                  {deletedGridIds.length > 0 && (
+                    <button
+                      onClick={handleRestoreAll}
+                      className="flex items-center gap-1 px-2.5 py-1 bg-red-50 text-red-600 border border-red-200 rounded-lg text-[11px] font-mono font-bold hover:bg-red-100 transition-colors"
+                      title="Restore deleted campaign grids"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>Restore ({deletedGridIds.length})</span>
+                    </button>
+                  )}
                   <button
-                    onClick={() => setActiveGridIndex((prev) => (prev - 1 + visibleGrids.length) % (visibleGrids.length || 1))}
-                    className="p-1.5 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
+                    type="button"
+                    onClick={() => setIsSelectorExpanded((prev) => !prev)}
+                    className="px-2.5 py-1 rounded-lg border border-black/15 text-[10px] font-mono font-bold text-gray-600 hover:bg-black hover:text-white transition-colors"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    {isSelectorExpanded ? 'Compact' : 'Show List'}
                   </button>
-                  <span className="font-mono text-xs font-bold">
-                    {String(activeGridIndex + 1).padStart(2, '0')} / {String(visibleGrids.length).padStart(2, '0')}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => setActiveGridIndex((prev) => (prev - 1 + visibleGrids.length) % (visibleGrids.length || 1))}
+                      className="p-1 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="font-mono text-[11px] font-bold">
+                      {String(activeGridIndex + 1).padStart(2, '0')} / {String(visibleGrids.length).padStart(2, '0')}
+                    </span>
+                    <button
+                      onClick={() => setActiveGridIndex((prev) => (prev + 1) % (visibleGrids.length || 1))}
+                      className="p-1 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Compact Grid Tabs */}
+              {isSelectorExpanded && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 mt-2">
+                  {selectorGrids.map((grid) => {
+                    const idx = visibleGrids.findIndex((g) => g.id === grid.id);
+                    const isActive = idx === activeGridIndex;
+                    const isSelected = selectedGridId === grid.id;
+                    const isSocialSuite = Boolean(grid.isSocialSuite);
+                    const isLogoSeries = Boolean(grid.isLogoSeries);
+                    const isImageLedV2 = Boolean(grid.isImageLedV2);
+                    const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2 || isLogoSeries;
+                    return (
+                      <div
+                        key={grid.id}
+                        onClick={() => setActiveGridIndex(idx >= 0 ? idx : 0)}
+                        className={`group text-left px-2.5 py-2 rounded-lg border transition-all relative cursor-pointer ${
+                          isActive
+                            ? 'border-[#D1211E] bg-[#FAF9F6] shadow-sm ring-1 ring-[#D1211E]'
+                            : isSocialSuite
+                            ? 'border-[#4076E6]/40 bg-blue-50/40 hover:border-[#4076E6]'
+                            : isLogoSeries
+                            ? 'border-[#D1211E]/35 bg-red-50/25 hover:border-[#D1211E]'
+                            : isImageLedV2
+                            ? 'border-[#4076E6]/30 bg-blue-50/30 hover:border-[#4076E6]'
+                            : 'border-black/10 bg-white hover:border-black/30'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setGridToDelete(grid);
+                          }}
+                          className="opacity-0 group-hover:opacity-100 p-0.5 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded transition-all absolute top-1.5 right-1 z-20"
+                          title="Delete this campaign grid"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+
+                        <div className="flex items-center justify-between gap-1 pr-4 mb-0.5">
+                          <span className="font-mono text-[9px] font-bold text-[#4076E6] truncate">
+                            {isSocialSuite ? `★ ${grid.number}` : isLogoSeries ? `★ ${grid.number}` : isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? '★ 10Y' : `DIR ${grid.number}`}
+                          </span>
+                          {isSelected ? (
+                            <span className="px-1 py-0.5 bg-[#10B981] text-white rounded text-[8px] font-mono font-bold leading-none">
+                              ✓
+                            </span>
+                          ) : isSocialSuite ? (
+                            <span className="px-1 py-0.5 bg-[#4076E6] text-white rounded text-[7px] font-mono font-bold leading-none">
+                              SUITE
+                            </span>
+                          ) : null}
+                        </div>
+                        <h3 className="font-bold text-[11px] uppercase leading-tight line-clamp-1 text-[#000000]">
+                          {grid.shortName || grid.name}
+                        </h3>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* 3. MAIN CONTENT AREA */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-10 space-y-8">
+        {/* MASTER BOARD FIRST — Shown immediately at the top when presenting any direction */}
+        {(viewMode === 'suite' || viewMode === 'grid' || viewMode === 'phone') && activeGrid && (() => {
+          const fullConceptBoard = activeGrid.overviewBoard || activeGrid.presentationBoard || null;
+          const masterGridBoard = activeGrid.boardImage || null;
+          const hasBothBoards = Boolean(fullConceptBoard && masterGridBoard);
+          const effectiveFocus = hasBothBoards ? masterBoardFocus : fullConceptBoard ? 'overview' : 'grid3x3';
+
+          return (
+            <section className="bg-white rounded-3xl p-4 sm:p-6 border border-black/10 shadow-sm space-y-4">
+              {/* Compact Presentation Header */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-2.5 py-0.5 bg-[#D1211E] text-white font-mono text-[10px] font-bold rounded uppercase">
+                      MASTER BOARD // {activeGrid.number}
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-[#4076E6] uppercase">
+                      {activeGrid.creativeTerritory || activeGrid.subtitle}
+                    </span>
+                    {activeGrid.isSocialSuite && (
+                      <span className="px-2 py-0.5 bg-amber-100 text-amber-900 font-mono text-[10px] font-bold rounded uppercase inline-flex items-center gap-1">
+                        <Camera className="w-3 h-3" /> Placeholders
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black font-sans mt-1">
+                    {activeGrid.name}
+                  </h2>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {hasBothBoards && (
+                    <div className="inline-flex items-center bg-[#FAF9F6] p-1 rounded-xl border border-black/15">
+                      {[
+                        ['both', 'Master Pair'],
+                        ['overview', 'Concept Board'],
+                        ['grid3x3', '3×3 Grid Board']
+                      ].map(([key, label]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setMasterBoardFocus(key)}
+                          className={`px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold uppercase transition-colors ${
+                            masterBoardFocus === key ? 'bg-[#4076E6] text-white shadow-xs' : 'text-gray-600 hover:text-black'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {activeGrid.isSocialSuite && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setComparisonFilter('social-suite');
+                        setViewMode('comparison');
+                      }}
+                      className="px-3 py-1.5 rounded-xl border border-black/20 hover:bg-black hover:text-white font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5"
+                    >
+                      <Columns3 className="w-3.5 h-3.5" />
+                      <span>Compare 5</span>
+                    </button>
+                  )}
+
                   <button
-                    onClick={() => setActiveGridIndex((prev) => (prev + 1) % (visibleGrids.length || 1))}
-                    className="p-1.5 rounded-full border border-black/20 hover:bg-black hover:text-white transition-colors"
+                    type="button"
+                    onClick={() => handleSelectGrid(activeGrid.id)}
+                    className={`px-3.5 py-1.5 rounded-xl font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5 ${
+                      selectedGridId === activeGrid.id
+                        ? 'bg-[#10B981] text-white shadow-md'
+                        : 'bg-[#000000] text-white hover:bg-[#D1211E]'
+                    }`}
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>{selectedGridId === activeGrid.id ? 'Selected' : 'Select'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setGridToDelete(activeGrid)}
+                    className="p-1.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 transition-colors"
+                    title={`Delete ${activeGrid.shortName || activeGrid.name}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-            </div>
 
-            {/* Grid Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-              {visibleGrids.map((grid, idx) => {
-                const isActive = idx === activeGridIndex;
-                const isSelected = selectedGridId === grid.id;
-                const isSocialSuite = Boolean(grid.isSocialSuite);
-                const isLogoSeries = Boolean(grid.isLogoSeries);
-                const isImageLedV2 = Boolean(grid.isImageLedV2);
-                const isAnniversary = grid.id.includes('x') || grid.id.includes('anniversary') || isImageLedV2 || isLogoSeries;
-                return (
+              {/* HERO MASTER BOARD DISPLAY (Unobstructed — labels sit cleanly above artworks) */}
+              {hasBothBoards && effectiveFocus === 'both' ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  {/* Left: Full Concept Overview / Presentation Board (shows the entire idea at once) */}
                   <div
-                    key={grid.id}
-                    onClick={() => setActiveGridIndex(idx)}
-                    className={`group text-left p-3 rounded-xl border transition-all relative cursor-pointer ${
-                      isActive
-                        ? 'border-[#D1211E] bg-[#FAF9F6] shadow-md ring-1 ring-[#D1211E]'
-                        : isSocialSuite
-                        ? 'border-[#4076E6]/45 bg-blue-50/40 hover:border-[#4076E6]'
-                        : isLogoSeries
-                        ? 'border-[#D1211E]/35 bg-red-50/25 hover:border-[#D1211E]'
-                        : isImageLedV2
-                        ? 'border-[#4076E6]/30 bg-blue-50/30 hover:border-[#4076E6]'
-                        : 'border-black/10 bg-white hover:border-black/30'
-                    }`}
+                    onClick={() => setShowPresentationModal(true)}
+                    className="lg:col-span-7 group rounded-2xl overflow-hidden border border-black/15 shadow-lg cursor-pointer bg-[#FAF9F6] flex flex-col"
+                    title="Click to inspect full-resolution Concept Overview Master Board"
                   >
-                    {/* Delete button on tab */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setGridToDelete(grid);
-                      }}
-                      className="opacity-0 group-hover:opacity-100 p-1 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded transition-all absolute top-2 right-1.5 z-20"
-                      title="Delete this campaign grid"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </button>
-
-                    {isSelected && (
-                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#10B981] text-white rounded text-[9px] font-mono font-bold z-10">
-                        <Check className="w-2.5 h-2.5" />
-                        Selected
+                    <div className="px-3.5 py-2 bg-[#FAF9F6] border-b border-black/10 flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-black uppercase text-black tracking-wider">
+                        COMPLETE CONCEPT MASTER BOARD
                       </span>
-                    )}
-                    {isSocialSuite && !isSelected && (
-                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#4076E6] text-white rounded text-[8px] font-mono font-bold">
-                        SUITE 5D
+                      <span className="font-mono text-[10px] font-bold uppercase text-[#4076E6] group-hover:text-[#D1211E] transition-colors">
+                        Expand Full Board ↗
                       </span>
-                    )}
-                    {isLogoSeries && !isSelected && (
-                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
-                        LOGO 10Y
-                      </span>
-                    )}
-                    {isImageLedV2 && !isSelected && (
-                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#4076E6] text-white rounded text-[8px] font-mono font-bold">
-                        IMG-LED 10Y
-                      </span>
-                    )}
-                    {isAnniversary && !isSocialSuite && !isImageLedV2 && !isLogoSeries && !isSelected && (
-                      <span className="absolute top-2 right-6 flex items-center gap-1 px-1.5 py-0.5 bg-[#D1211E] text-white rounded text-[8px] font-mono font-bold">
-                        ★ 10Y
-                      </span>
-                    )}
-                    <span className="font-mono text-[10px] font-bold text-[#4076E6] block mb-1">
-                      {isSocialSuite ? `★ ${grid.number}` : isLogoSeries ? `★ ${grid.number}` : isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? 'ANNIVERSARY 10Y' : `DIRECTION ${grid.number}`}
-                    </span>
-                    <h3 className="font-bold text-xs uppercase leading-snug line-clamp-1 text-[#000000]">
-                      {grid.shortName || grid.name}
-                    </h3>
-                    <p className="text-[10px] text-gray-500 line-clamp-1 mt-0.5">
-                      {grid.vibe}
-                    </p>
+                    </div>
+                    <img
+                      src={fullConceptBoard}
+                      alt={`${activeGrid.name} Full Concept Master Board`}
+                      className="w-full h-auto block group-hover:scale-[1.008] transition-transform duration-300"
+                    />
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
 
-      {/* 3. MAIN CONTENT AREA */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        {/* VIEW MODE 0: FULL ART DIRECTION SUITE (Overview Board, 3×3 Grid, 6 Feed Examples w/ Carousel, Stories & Safe-Crop Reels) */}
+                  {/* Right: 3x3 Master Grid Artwork Board */}
+                  <div
+                    onClick={() => setShowBoardModal(true)}
+                    className="lg:col-span-5 group rounded-2xl overflow-hidden border border-black/15 shadow-lg cursor-pointer bg-white flex flex-col"
+                    title="Click to inspect full-resolution 3×3 Master Grid Board"
+                  >
+                    <div className="px-3.5 py-2 bg-[#FAF9F6] border-b border-black/10 flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-black uppercase text-[#D1211E] tracking-wider">
+                        3×3 MASTER GRID BOARD
+                      </span>
+                      <span className="font-mono text-[10px] font-bold uppercase text-black group-hover:text-[#4076E6] transition-colors">
+                        Zoom 3×3 Board ↗
+                      </span>
+                    </div>
+                    <img
+                      src={masterGridBoard}
+                      alt={`${activeGrid.name} 3×3 Master Grid Board`}
+                      className="w-full aspect-square object-cover block group-hover:scale-[1.008] transition-transform duration-300"
+                    />
+                  </div>
+                </div>
+              ) : fullConceptBoard && effectiveFocus === 'overview' ? (
+                <div
+                  onClick={() => setShowPresentationModal(true)}
+                  className="group rounded-2xl overflow-hidden border border-black/15 shadow-lg cursor-pointer bg-[#FAF9F6] flex flex-col"
+                  title="Click to inspect full-resolution Concept Overview Master Board"
+                >
+                  <div className="px-4 py-2 bg-[#FAF9F6] border-b border-black/10 flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-black uppercase text-black tracking-wider">
+                      COMPLETE CONCEPT MASTER BOARD
+                    </span>
+                    <span className="font-mono text-[10px] font-bold uppercase text-[#4076E6] group-hover:text-[#D1211E] transition-colors">
+                      Open Lightbox ↗
+                    </span>
+                  </div>
+                  <img
+                    src={fullConceptBoard}
+                    alt={`${activeGrid.name} Full Concept Master Board`}
+                    className="w-full h-auto block"
+                  />
+                </div>
+              ) : masterGridBoard ? (
+                <div
+                  onClick={() => setShowBoardModal(true)}
+                  className="max-w-3xl mx-auto group rounded-2xl overflow-hidden border border-black/15 shadow-lg cursor-pointer bg-white flex flex-col"
+                  title="Click to inspect full-resolution 3×3 Master Board"
+                >
+                  <div className="px-4 py-2 bg-[#FAF9F6] border-b border-black/10 flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-black uppercase text-[#D1211E] tracking-wider">
+                      3×3 MASTER GRID BOARD
+                    </span>
+                    <span className="font-mono text-[10px] font-bold uppercase text-black group-hover:text-[#4076E6] transition-colors">
+                      Open 3×3 Master Board ↗
+                    </span>
+                  </div>
+                  <img
+                    src={masterGridBoard}
+                    alt={`${activeGrid.name} Complete 3×3 Master Board`}
+                    className="w-full h-auto block"
+                  />
+                </div>
+              ) : (
+                /* Live seamless Master Board fallback for code-composed legacy grids */
+                <div className="max-w-2xl mx-auto space-y-2">
+                  <div className={`grid grid-cols-3 gap-0.5 bg-neutral-200 p-1 rounded-2xl border border-black/10 shadow-lg overflow-hidden ${activeGrid.posts.length === 9 ? 'aspect-square' : 'aspect-[3/4]'}`}>
+                    {activeGrid.posts.map((post) => (
+                      <div key={post.id} className="aspect-square relative overflow-hidden">
+                        <InstagramPostTile
+                          post={resolvePostArtwork(post, activeGrid, { useExactSlideCrops })}
+                          onClick={() => setSelectedPost({ ...post, _grid: activeGrid })}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          );
+        })()}
+
+        {/* VIEW MODE 0: FULL ART DIRECTION SUITE (Strategy Specs + 3×3 Explorer, 6 Feed Examples w/ Carousel, Stories & Safe-Crop Reels) */}
         {viewMode === 'suite' && (() => {
           const suiteGrids = visibleGrids.filter((g) => g.isSocialSuite);
           if (!activeGrid?.isSocialSuite) {
@@ -383,7 +604,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       "{activeGrid.shortName || activeGrid.name}" Is a 3×3 Grid-Only Campaign
                     </h3>
                     <p className="text-xs text-gray-700 max-w-2xl">
-                      The full multi-format suite (Overview Boards, 6 Individual Format Examples, Interactive Carousels, 9:16 Stories &amp; Safe-Cropped Reels) belongs to the 5 New Social Art Directions below. Jump directly or switch to Feed Grid / Phone Feed.
+                      The full multi-format suite (Overview Boards, 6 Individual Format Examples, Interactive Carousels, 9:16 Stories &amp; Safe-Cropped Reels) belongs to the 5 New Social Art Directions below. Jump directly or inspect individual posts below.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -420,139 +641,75 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
           }
 
           return (
-            <div className="space-y-10">
-              {/* Executive Art Direction Header + 5 Quick-Switch Pills */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2.5 py-1 bg-[#4076E6] text-white font-mono text-[10px] font-bold rounded uppercase">
-                        {activeGrid.number} // {activeGrid.creativeTerritory}
-                      </span>
-                      <span className="px-2.5 py-1 bg-amber-100 text-amber-900 font-mono text-[10px] font-bold rounded uppercase flex items-center gap-1">
-                        <Camera className="w-3 h-3" /> Replaceable Placeholder Photography
-                      </span>
-                    </div>
-                    <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-black font-sans pt-1">
-                      {activeGrid.name}
-                    </h2>
-                    <p className="text-xs sm:text-sm font-mono font-bold text-[#D1211E]">
-                      {activeGrid.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setComparisonFilter('social-suite');
-                        setViewMode('comparison');
-                      }}
-                      className="px-3.5 py-2 rounded-xl border border-black/20 hover:bg-black hover:text-white font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5"
-                    >
-                      <Columns3 className="w-3.5 h-3.5" />
-                      <span>Compare All {suiteGrids.length} Directions</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectGrid(activeGrid.id)}
-                      className={`px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5 ${
-                        selectedGridId === activeGrid.id
-                          ? 'bg-[#10B981] text-white shadow-md'
-                          : 'bg-[#000000] text-white hover:bg-[#D1211E]'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{selectedGridId === activeGrid.id ? 'Selected' : 'Select Direction'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setGridToDelete(activeGrid)}
-                      className="p-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 transition-colors"
-                      title={`Delete ${activeGrid.shortName || activeGrid.name}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+            <div className="space-y-8">
+              {/* Strategic Identity Breakdown & Pillars */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-sm space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#4076E6]">
+                    DIRECTION ARCHITECTURE &amp; IDENTITY SPEC
+                  </span>
+                  <span className="text-xs font-mono text-gray-500">
+                    {activeGrid.subtitle}
+                  </span>
                 </div>
 
                 <div className="w-full">
                   <WavyArmDivider color="#4076E6" shadowColor="#D1211E" strokeWidth={2.5} withShadow={true} />
                 </div>
 
-                {/* Overview Board Hero Preview + Spec Columns */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                  <div className="lg:col-span-7 space-y-2">
-                    <div
-                      onClick={() => setShowPresentationModal(true)}
-                      className="group relative rounded-2xl overflow-hidden border border-black/15 shadow-lg cursor-pointer bg-[#FAF9F6]"
-                      title="Click to inspect full-size 2400×1500 Concept Overview Board"
-                    >
-                      <img
-                        src={activeGrid.overviewBoard}
-                        alt={`${activeGrid.name} Overview Board`}
-                        className="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300"
-                      />
-                      <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/85 text-white font-mono text-[10px] font-bold uppercase opacity-90 group-hover:bg-[#D1211E] transition-colors">
-                        Expand 2400×1500 Overview Board ↗
-                      </div>
+                <p className="text-sm text-gray-800 leading-relaxed font-sans max-w-4xl">
+                  {activeGrid.rationale}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-xl bg-blue-50/70 border border-[#4076E6]/25">
+                    <span className="text-[10px] font-mono font-black uppercase text-[#4076E6] block mb-1">
+                      COLOUR BALANCE REFERENCE
+                    </span>
+                    <p className="text-xs text-gray-800 leading-snug mb-2.5">{activeGrid.colourBalanceSpec}</p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {activeGrid.palette.map((c, ci) => (
+                        <span key={ci} className="inline-flex items-center gap-1 text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-black/10">
+                          <span className="w-2.5 h-2.5 rounded-full border border-black/20" style={{ backgroundColor: c }} />
+                          {c}
+                        </span>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 space-y-4">
-                    <p className="text-sm text-gray-800 leading-relaxed font-sans">
-                      {activeGrid.rationale}
-                    </p>
+                  <div className="p-4 rounded-xl bg-red-50/70 border border-[#D1211E]/25">
+                    <span className="text-[10px] font-mono font-black uppercase text-[#D1211E] block mb-1">
+                      TYPOGRAPHY &amp; GRAPHIC LANGUAGE
+                    </span>
+                    <p className="text-xs font-mono font-bold text-black mb-1">{activeGrid.typographyStyle}</p>
+                    <p className="text-xs text-gray-700 leading-snug">{activeGrid.graphicLanguage}</p>
+                  </div>
 
-                    <div className="grid grid-cols-1 gap-2.5">
-                      <div className="p-3 rounded-xl bg-blue-50/70 border border-[#4076E6]/25">
-                        <span className="text-[10px] font-mono font-black uppercase text-[#4076E6] block mb-1">
-                          COLOUR BALANCE REFERENCE
-                        </span>
-                        <p className="text-xs text-gray-800 leading-snug mb-2">{activeGrid.colourBalanceSpec}</p>
-                        <div className="flex flex-wrap items-center gap-2">
-                          {activeGrid.palette.map((c, ci) => (
-                            <span key={ci} className="inline-flex items-center gap-1 text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-black/10">
-                              <span className="w-2.5 h-2.5 rounded-full border border-black/20" style={{ backgroundColor: c }} />
-                              {c}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+                  <div className="p-4 rounded-xl bg-neutral-50 border border-black/10">
+                    <span className="text-[10px] font-mono font-black uppercase text-gray-600 block mb-1">
+                      PHOTOGRAPHY TREATMENT
+                    </span>
+                    <p className="text-xs text-gray-800 leading-snug">{activeGrid.photographyTreatment}</p>
+                  </div>
+                </div>
 
-                      <div className="p-3 rounded-xl bg-red-50/70 border border-[#D1211E]/25">
-                        <span className="text-[10px] font-mono font-black uppercase text-[#D1211E] block mb-1">
-                          TYPOGRAPHY & GRAPHIC LANGUAGE
-                        </span>
-                        <p className="text-xs font-mono font-bold text-black mb-1">{activeGrid.typographyStyle}</p>
-                        <p className="text-xs text-gray-700 leading-snug">{activeGrid.graphicLanguage}</p>
+                {/* 4 Editorial Pillars + 3 Journeys */}
+                <div className="p-4 rounded-xl bg-[#FAF9F6] border border-black/15 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono font-black uppercase tracking-wider text-black">
+                      4 EDITORIAL PILLARS &amp; 3 CONVERSION JOURNEYS
+                    </span>
+                    <span className="text-[11px] font-mono text-gray-600">
+                      Journeys: ① Organise an Event · ② Need a Service · ③ Offer My Services
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                    {activeGrid.pillarsCoverage?.map((pl) => (
+                      <div key={pl.code} className="bg-white px-3 py-2 rounded-lg border border-black/10">
+                        <span className="font-mono text-[10px] font-bold text-[#4076E6] block">{pl.code}</span>
+                        <span className="text-[11px] text-gray-700 leading-tight block">{pl.detail}</span>
                       </div>
-
-                      <div className="p-3 rounded-xl bg-neutral-50 border border-black/10">
-                        <span className="text-[10px] font-mono font-black uppercase text-gray-600 block mb-1">
-                          PHOTOGRAPHY TREATMENT
-                        </span>
-                        <p className="text-xs text-gray-800 leading-snug">{activeGrid.photographyTreatment}</p>
-                      </div>
-                    </div>
-
-                    {/* 4 Editorial Pillars + 3 Journeys */}
-                    <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-black/15 space-y-2">
-                      <span className="text-[10px] font-mono font-black uppercase tracking-wider text-black block">
-                        4 EDITORIAL PILLARS &amp; 3 CONVERSION JOURNEYS
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                        {activeGrid.pillarsCoverage?.map((pl) => (
-                          <div key={pl.code} className="bg-white px-2.5 py-2 rounded-lg border border-black/10">
-                            <span className="font-mono text-[10px] font-bold text-[#4076E6] block">{pl.code}</span>
-                            <span className="text-[11px] text-gray-700 leading-tight block">{pl.detail}</span>
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-[11px] font-mono text-gray-600 pt-1">
-                        Journeys: ① Organise an Event · ② Need a Service · ③ Offer My Services
-                      </p>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
