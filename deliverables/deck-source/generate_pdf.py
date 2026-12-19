@@ -180,29 +180,27 @@ def build_slides():
     # SLIDE 02 — EXECUTIVE SUMMARY
     # -------------------------------------------------------------------------
     cards_02 = [
-        ("CAMPAIGN WINDOW", "21–31 DECEMBER 2026", "Ten-year anniversary campaign across Instagram & Facebook spanning 11 days at the close of 2026.", BLUE),
         ("NINE PUBLICATIONS", "3-ACT STORYTELLING", "Monday 21 Dec through Thursday 31 Dec (skipping Fri 25 & Tue 29 Dec to pace the retrospective cleanly).", RED),
         ("FOUR PILLARS", "UNIFIED BRAND VOICE", "The Ecosystem · The Talent · The Experience · The Next Level Way woven cleanly into one human milestone story.", BLUE),
-        ("TRANSITIONAL ART", "75–85% PHOTO FIRST", "Keep NXT LVL's raw, sunlit boat/beach/music photography as hero while seeding subtle Wave, Eye & Spike hints ahead of Jan 2027.", RED),
     ]
     grid_02 = "".join(
-        f'''<div class="card" style="padding:24px;border-top:6px solid {col};background:#FFFFFF;">
+        f'''<div class="card" style="padding:28px 32px;border-top:6px solid {col};background:#FFFFFF;flex:1;display:flex;flex-direction:column;justify-content:center;">
           <div class="h-ext" style="font-size:11px;color:{col};margin-bottom:8px;">{ey}</div>
-          <div class="h-cond" style="font-size:40px;color:#000000;margin-bottom:10px;">{hd}</div>
-          <p style="font-size:16px;color:#374151;line-height:1.48;">{bd}</p>
+          <div class="h-cond" style="font-size:48px;color:#000000;margin-bottom:10px;">{hd}</div>
+          <p style="font-size:17.5px;color:#374151;line-height:1.5;">{bd}</p>
         </div>'''
         for ey, hd, bd, col in cards_02
     )
     s02 = f'''<div class="pad-slide">
       {slide_header("02", "EXECUTIVE OVERVIEW", "CAMPAIGN SNAPSHOT & STRATEGIC DIRECTION", "Public retrospective building genuine community momentum ahead of the January 2027 rebrand reveal.")}
       <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;height:755px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start;">
+        <div style="display:flex;flex-direction:column;gap:22px;height:100%;">
           {grid_02}
-          <div style="grid-column:span 2;background:{SKY_TINT};border:1.5px solid #D1DFFA;border-radius:18px;padding:22px 26px;display:flex;gap:22px;align-items:center;">
-            {svg_eye(52)}
+          <div style="background:{SKY_TINT};border:1.5px solid #D1DFFA;border-radius:18px;padding:28px 32px;display:flex;gap:24px;align-items:center;flex:1;">
+            {svg_eye(56)}
             <div>
-              <div class="h-ext" style="font-size:11px;color:{BLUE};margin-bottom:6px;">EXPECTED AUDIENCE EXPERIENCE &amp; BOUNDARY</div>
-              <p style="font-size:16px;color:#111;line-height:1.45;">
+              <div class="h-ext" style="font-size:11px;color:{BLUE};margin-bottom:8px;">EXPECTED AUDIENCE EXPERIENCE &amp; BOUNDARY</div>
+              <p style="font-size:17px;color:#111;line-height:1.5;">
                 Followers feel warmth, pride and belonging—not a cold corporate rebrand or promotional flyer blast.
                 <strong>Strict Private Event Rule:</strong> No venue, lineup, DJ names, pricing, public invitations or countdowns for the private New Year celebration appear publicly.
               </p>

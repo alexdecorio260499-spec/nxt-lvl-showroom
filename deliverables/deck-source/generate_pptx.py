@@ -259,26 +259,23 @@ def build_pptx():
     add_brand_header_footer(sl, "02", "EXECUTIVE OVERVIEW", "CAMPAIGN SNAPSHOT & STRATEGIC DIRECTION",
                             "Public retrospective building genuine community momentum ahead of January 2027.")
     cards_02 = [
-        ("CAMPAIGN WINDOW", "21–31 DECEMBER 2026", "11-day anniversary series across Instagram & Facebook, structured clearly for team review.", C_BLUE),
         ("NINE PUBLICATIONS", "3-ACT STORYTELLING", "Monday 21 Dec through Thursday 31 Dec (skipping Fri 25 & Tue 29 Dec cleanly for balanced pacing).", C_RED),
         ("FOUR PILLARS", "UNIFIED BRAND VOICE", "The Ecosystem, The Talent, The Experience & The Next Level Way woven smoothly into one narrative.", C_BLUE),
-        ("TRANSITIONAL ART", "75–85% PHOTO FIRST", "Protect sunlit island, boat & crowd photography while seeding Wave, Eye & Spike hints cleanly.", C_RED),
     ]
     for i, (ey, hd, bd, col) in enumerate(cards_02):
-        cx = 0.48 + (i % 2) * 3.85
-        cy = 1.46 + (i // 2) * 2.05
-        add_rect(sl, cx, cy, 3.68, 1.88, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, cx, cy, 3.68, 0.08, fill=col)
-        add_textbox(sl, cx + 0.18, cy + 0.16, 3.3, 0.22, ey, font=F_CAPS, size=8.5, bold=True, color=col)
-        add_textbox(sl, cx + 0.18, cy + 0.40, 3.3, 0.42, hd, font=F_COND, size=23, bold=True, color=C_BLACK)
-        add_textbox(sl, cx + 0.18, cy + 0.86, 3.3, 0.90, bd, font=F_BODY, size=10.5, color=C_DARK)
+        cy = 1.46 + i * 1.86
+        add_rect(sl, 0.48, cy, 7.53, 1.68, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 0.48, cy, 7.53, 0.08, fill=col)
+        add_textbox(sl, 0.70, cy + 0.18, 7.1, 0.22, ey, font=F_CAPS, size=8.5, bold=True, color=col)
+        add_textbox(sl, 0.70, cy + 0.44, 7.1, 0.46, hd, font=F_COND, size=27, bold=True, color=C_BLACK)
+        add_textbox(sl, 0.70, cy + 0.96, 7.1, 0.60, bd, font=F_BODY, size=11.5, color=C_DARK)
 
-    add_rect(sl, 0.48, 5.58, 7.53, 1.28, fill=C_SKY, line_color=C_BLUE, line_pt=1.2, rounded=True)
-    sl.shapes.add_picture(eye_png, Inches(0.68), Inches(5.90), Inches(0.54), Inches(0.54))
-    add_rich_lines(sl, 1.35, 5.68, 6.5, 1.10, [
+    add_rect(sl, 0.48, 5.18, 7.53, 1.68, fill=C_SKY, line_color=C_BLUE, line_pt=1.2, rounded=True)
+    sl.shapes.add_picture(eye_png, Inches(0.70), Inches(5.72), Inches(0.58), Inches(0.58))
+    add_rich_lines(sl, 1.42, 5.42, 6.42, 1.24, [
         ("AUDIENCE EXPERIENCE & PRIVATE EVENT BOUNDARY:",
          "Followers experience pride and closeness—not an abrupt corporate rebrand. Zero public mention of venue, DJs, lineup, prices or countdowns for the private NYE anniversary celebration.", C_BLUE)
-    ], default_size=10.5)
+    ], default_size=11.2)
 
     add_rect(sl, 8.20, 1.46, 4.65, 5.40, fill=C_WHITE, line_color=C_BORDER, rounded=True)
     add_textbox(sl, 8.38, 1.62, 4.3, 0.24, "RECOMMENDED FEED PREVIEW (EDITORIAL LAYER)", font=F_CAPS, size=8.5, bold=True, color=C_RED)
