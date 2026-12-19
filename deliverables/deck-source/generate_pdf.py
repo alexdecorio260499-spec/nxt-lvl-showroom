@@ -464,38 +464,31 @@ def build_slides():
               </div>
             </div>
 
-            <!-- MIDDLE: IDEA / GOAL + OBJECTIVE & MAIN MESSAGE + REAL IMAGE BRIEF -->
-            <div style="display:flex;flex-direction:column;gap:16px;">
-              <div class="card" style="padding:24px;background:#FFFFFF;border-top:6px solid {BLUE};display:flex;flex-direction:column;gap:14px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="h-ext" style="font-size:10.5px;color:{BLUE};">IDEA, GOAL &amp; STRATEGIC MESSAGE</span>
-                  <span class="badge" style="background:{SKY_TINT};color:{BLUE};padding:4px 10px;font-size:10px;">{esc(pub['phase'])}</span>
-                </div>
-                <div style="background:{SKY_TINT};border-left:5px solid {BLUE};border-radius:10px;padding:14px 16px;">
-                  <div class="h-ext" style="font-size:9.5px;color:{BLUE};margin-bottom:5px;">IDEA / GOAL OF THIS POST</div>
-                  <p style="font-size:14.8px;color:#111111;font-weight:600;line-height:1.46;">{esc(pub['post_idea_goal'])}</p>
-                </div>
-                <div>
-                  <div class="h-ext" style="font-size:9.5px;color:#6B7280;margin-bottom:4px;">OBJECTIVE</div>
-                  <p style="font-size:14.5px;color:#111111;line-height:1.46;">{esc(pub['objective'])}</p>
-                </div>
-                <div style="padding-top:10px;border-top:1px solid #E5E7EB;">
-                  <div class="h-ext" style="font-size:9.5px;color:#6B7280;margin-bottom:4px;">MAIN MESSAGE</div>
-                  <p style="font-size:14.8px;color:#000000;font-weight:700;line-height:1.45;">“{esc(pub['main_message'])}”</p>
-                </div>
+            <!-- MIDDLE: IDEA / GOAL + OBJECTIVE & MAIN MESSAGE -->
+            <div class="card" style="padding:26px;background:#FFFFFF;border-top:6px solid {BLUE};display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="h-ext" style="font-size:10.5px;color:{BLUE};">IDEA, GOAL &amp; STRATEGIC MESSAGE</span>
+                <span class="badge" style="background:{SKY_TINT};color:{BLUE};padding:5px 12px;font-size:10px;">{esc(pub['phase'])}</span>
               </div>
 
-              <div class="card" style="padding:24px;background:#FFFFFF;border-top:6px solid {RED};flex:1;display:flex;flex-direction:column;justify-content:space-between;">
-                <div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <span class="h-ext" style="font-size:10.5px;color:{RED};">ACTUAL PHOTO / VIDEO WE WILL USE</span>
-                    <span style="font-size:10px;font-weight:800;color:#92400E;background:#FEF3C7;padding:4px 10px;border-radius:99px;">REPLACING PLACEHOLDER</span>
-                  </div>
-                  <p style="font-size:15px;color:#111111;line-height:1.52;font-weight:500;">{esc(pub['real_image_brief'])}</p>
-                </div>
-                <div style="margin-top:14px;background:{BLUSH_TINT};border:1px solid #FECACA;border-radius:12px;padding:12px 16px;font-size:13px;color:#7F1D1D;line-height:1.42;">
-                  <strong>Recommended Archive Source:</strong> Swap temporary placeholder with real NXT LVL material for “{esc(pub['theme'])}” ({esc(pub['format'])}).
-                </div>
+              <div style="background:{SKY_TINT};border-left:6px solid {BLUE};border-radius:14px;padding:22px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+                <div class="h-ext" style="font-size:10px;color:{BLUE};margin-bottom:8px;">IDEA / GOAL OF THIS POST</div>
+                <p style="font-size:17.2px;color:#111111;font-weight:600;line-height:1.54;">{esc(pub['post_idea_goal'])}</p>
+              </div>
+
+              <div style="background:{IVORY};border:1px solid #E5E7EB;border-left:6px solid #000000;border-radius:14px;padding:20px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+                <div class="h-ext" style="font-size:10px;color:#000000;margin-bottom:8px;">OBJECTIVE</div>
+                <p style="font-size:16.8px;color:#111111;line-height:1.54;">{esc(pub['objective'])}</p>
+              </div>
+
+              <div style="background:{BLUSH_TINT};border-left:6px solid {RED};border-radius:14px;padding:20px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+                <div class="h-ext" style="font-size:10px;color:{RED};margin-bottom:8px;">MAIN MESSAGE</div>
+                <p style="font-size:18px;color:#000000;font-weight:700;line-height:1.48;">“{esc(pub['main_message'])}”</p>
+              </div>
+
+              <div style="background:{IVORY};border:1px solid #E5E7EB;border-radius:12px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#374151;gap:12px;">
+                <span>PILLAR: {esc(pub['pillar']).upper()}</span>
+                <span style="color:{BLUE};text-align:right;">{esc(pub['format']).upper()}</span>
               </div>
             </div>
 

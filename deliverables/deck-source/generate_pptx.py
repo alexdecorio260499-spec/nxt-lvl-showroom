@@ -442,29 +442,29 @@ def build_pptx():
         add_textbox(sl, 0.62, 6.60, 2.35, 0.26, f"SLOT: {pub['date'].upper()}", font=F_BODY, size=8.0, bold=True, color=C_BLACK)
         add_textbox(sl, 2.95, 6.60, 1.44, 0.26, pub["time"].upper(), font=F_BODY, size=8.0, bold=True, color=C_BLUE, align=PP_ALIGN.RIGHT)
 
-        # Middle column: Idea/Goal + Objective & Main Message (Top) | Actual Photo/Video To Use (Bottom)
-        add_rect(sl, 4.68, 1.38, 4.05, 3.00, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, 4.68, 1.38, 4.05, 0.07, fill=C_BLUE)
-        add_textbox(sl, 4.82, 1.50, 3.76, 0.22, "IDEA, GOAL, OBJECTIVE & MAIN MESSAGE", font=F_CAPS, size=8.0, bold=True, color=C_BLUE)
-        add_rect(sl, 4.82, 1.76, 3.76, 1.06, fill=C_SKY, rounded=True)
-        add_rect(sl, 4.82, 1.76, 0.07, 1.06, fill=C_BLUE)
-        add_rich_lines(sl, 4.96, 1.82, 3.54, 0.94, [
-            ("IDEA / GOAL:", pub["post_idea_goal"], C_BLUE),
-        ], default_size=8.7)
-        add_rich_lines(sl, 4.82, 2.90, 3.76, 1.42, [
-            ("OBJECTIVE:", pub["objective"], C_DARK),
-            ("MAIN MESSAGE:", f"“{pub['main_message']}”", C_BLACK),
-        ], default_size=8.8, gap_pt=5)
+        # Middle column: Idea/Goal + Objective & Main Message (full height matching Left & Right columns)
+        add_rect(sl, 4.68, 1.38, 4.05, 5.60, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 4.68, 1.38, 4.05, 0.08, fill=C_BLUE)
+        add_textbox(sl, 4.86, 1.54, 2.75, 0.24, "IDEA, GOAL & STRATEGIC MESSAGE", font=F_CAPS, size=8.0, bold=True, color=C_BLUE)
+        add_pill(sl, 7.62, 1.52, 0.96, 0.24, pub["phase"], bg=C_SKY, fg=C_BLUE, size=6.6)
 
-        add_rect(sl, 4.68, 4.50, 4.05, 2.48, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, 4.68, 4.50, 4.05, 0.07, fill=C_RED)
-        add_textbox(sl, 4.82, 4.62, 2.45, 0.22, "REAL IMAGE WE WILL USE", font=F_CAPS, size=8.0, bold=True, color=C_RED)
-        add_pill(sl, 7.28, 4.60, 1.30, 0.22, "REPLACES MOCKUP", bg=C_AMBER_BG, fg=C_AMBER_FG, size=6.5)
-        add_textbox(sl, 4.82, 4.92, 3.76, 1.34, pub["real_image_brief"], font=F_BODY, size=9.1, color=C_DARK, line_spacing=1.22)
-        add_rect(sl, 4.82, 6.34, 3.76, 0.52, fill=C_BLUSH, rounded=True)
-        add_rich_lines(sl, 4.92, 6.40, 3.56, 0.42, [
-            ("ARCHIVE FIT:", f"Swap temporary placeholder with real NXT LVL material for “{pub['theme']}” ({pub['format']}).", C_RED),
-        ], default_size=7.9)
+        add_rect(sl, 4.86, 1.88, 3.69, 1.54, fill=C_SKY, rounded=True)
+        add_rect(sl, 4.86, 1.88, 0.08, 1.54, fill=C_BLUE)
+        add_textbox(sl, 5.04, 1.98, 3.40, 0.20, "IDEA / GOAL OF THIS POST", font=F_CAPS, size=7.6, bold=True, color=C_BLUE)
+        add_textbox(sl, 5.04, 2.22, 3.40, 1.14, pub["post_idea_goal"], font=F_BODY, size=10.2, bold=True, color=C_BLACK, line_spacing=1.22)
+
+        add_rect(sl, 4.86, 3.54, 3.69, 1.34, fill=C_IVORY, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 4.86, 3.54, 0.08, 1.34, fill=C_BLACK)
+        add_textbox(sl, 5.04, 3.64, 3.40, 0.20, "OBJECTIVE", font=F_CAPS, size=7.6, bold=True, color=C_BLACK)
+        add_textbox(sl, 5.04, 3.88, 3.40, 0.94, pub["objective"], font=F_BODY, size=10.2, color=C_DARK, line_spacing=1.22)
+
+        add_rect(sl, 4.86, 5.00, 3.69, 1.24, fill=C_BLUSH, rounded=True)
+        add_rect(sl, 4.86, 5.00, 0.08, 1.24, fill=C_RED)
+        add_textbox(sl, 5.04, 5.10, 3.40, 0.20, "MAIN MESSAGE", font=F_CAPS, size=7.6, bold=True, color=C_RED)
+        add_textbox(sl, 5.04, 5.34, 3.40, 0.84, f"“{pub['main_message']}”", font=F_BODY, size=10.6, bold=True, color=C_BLACK, line_spacing=1.22)
+
+        add_rect(sl, 4.86, 6.38, 3.69, 0.44, fill=C_IVORY, line_color=C_BORDER, rounded=True)
+        add_textbox(sl, 4.98, 6.48, 3.45, 0.24, f"{pub['pillar'].upper()} · {pub['format'].upper()}", font=F_BODY, size=7.8, bold=True, color=C_MUTED)
 
         # Right column: Complete Ready-To-Publish Caption & Hashtags
         add_rect(sl, 8.88, 1.38, 3.97, 5.60, fill=C_WHITE, line_color=C_BORDER, rounded=True)
