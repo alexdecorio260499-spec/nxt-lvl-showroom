@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates a 100% natively editable 24-slide 16:9 PowerPoint presentation (.pptx)
+Generates a 100% natively editable 19-slide 16:9 PowerPoint presentation (.pptx)
 for NXT LVL — 10 YEARS IN MOTION (December 2026 Communication Strategy), driven
 by the exact same single-source data in deck_data.py.
 """
@@ -22,7 +22,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from deck_data import (
     ROOT, BRAND_ASSETS, TRANS_DIR, TRANS_DIR_ORG, TRANS_DIR_SIG,
     BLUE, RED, BLACK, WHITE, IVORY, SKY_TINT, BLUSH_TINT, BORDER,
-    DECK_META, PILLARS, PHASES, PUBLICATIONS, STORIES_DAILY_PLAN, REELS_DETAIL,
+    DECK_META, PILLARS, PHASES, PUBLICATIONS, TYPOGRAPHY_SYSTEM, REELS_DETAIL,
     ph, art
 )
 
@@ -189,7 +189,7 @@ def add_brand_header_footer(slide, num_str, eyebrow, title, subtitle="", accent=
     add_rect(slide, 0.48, 7.08, 12.37, 0.015, fill=C_BORDER)
     add_textbox(slide, 0.48, 7.13, 8.2, 0.25, "NXT LVL — ESCAPE THE ORDINARY · DECEMBER 2026 COMMUNICATION STRATEGY",
                 font=F_BODY, size=8, bold=True, color=C_MUTED)
-    add_textbox(slide, 8.8, 7.13, 4.05, 0.25, f"{note}  |  {num_str} / 24",
+    add_textbox(slide, 8.8, 7.13, 4.05, 0.25, f"{note}  |  {num_str} / 19",
                 font=F_BODY, size=8, bold=True, color=C_MUTED, align=PP_ALIGN.RIGHT)
 
 
@@ -239,7 +239,7 @@ def build_pptx():
     add_textbox(sl, 0.55, 5.22, 6.1, 0.42, "“One journey. Countless connections. A new chapter ahead.”", font=F_BODY, size=14, color=C_MUTED)
     add_rect(sl, 0.55, 5.95, 6.1, 0.92, fill=C_SKY, line_color=C_BLUE, line_pt=1.5, rounded=True)
     add_rich_lines(sl, 0.72, 6.07, 5.1, 0.72, [
-        ("APPROVAL DOCUMENT:", "11-Day Rapid Sprint · 9 Feed Publications · Daily Stories · 3 Reels · Jan 2027 Bridge", C_BLUE)
+        ("APPROVAL DOCUMENT:", "11-Day Rapid Sprint · 9 Feed Publications · 3 Hero Reels · Art & Typography System", C_BLUE)
     ], default_size=11)
     sl.shapes.add_picture(eye_png, Inches(6.02), Inches(6.14), Inches(0.48), Inches(0.48))
 
@@ -260,7 +260,7 @@ def build_pptx():
                             "Public retrospective building genuine community momentum ahead of January 2027.")
     cards_02 = [
         ("CAMPAIGN WINDOW", "11 DAYS RAPID SPRINT", "21–31 December 2026 across Instagram & Facebook, structured for two fast approval waves.", C_BLUE),
-        ("NINE PUBLICATIONS", "3-ACT STORYTELLING", "Monday 21 Dec through Thursday 31 Dec (Fri 25 & Tue 29 Dec bridged via Stories only).", C_RED),
+        ("NINE PUBLICATIONS", "3-ACT STORYTELLING", "Monday 21 Dec through Thursday 31 Dec (skipping Fri 25 & Tue 29 Dec cleanly for balanced pacing).", C_RED),
         ("FOUR PILLARS", "UNIFIED BRAND VOICE", "The Ecosystem, The Talent, The Experience & The Next Level Way woven smoothly into one narrative.", C_BLUE),
         ("TRANSITIONAL ART", "75–85% PHOTO FIRST", "Protect sunlit island, boat & crowd photography while seeding Wave, Eye & Spike hints cleanly.", C_RED),
     ]
@@ -461,11 +461,11 @@ def build_pptx():
     ], default_size=9.5)
     add_rect(sl, 7.58, 6.12, 5.27, 0.78, fill=C_BLUSH, line_color=C_RED, line_pt=1.0, rounded=True)
     add_rich_lines(sl, 7.74, 6.20, 4.95, 0.64, [
-        ("Cadence Note:", "Fri 25 Dec & Tue 29 Dec carry Stories-only community bridging frames to avoid feed fatigue & allow Reel finalisation.", C_RED)
+        ("Cadence Note:", "Fri 25 Dec & Tue 29 Dec are purposefully paused on the Feed grid to prevent fatigue & allow clean Reel preparation.", C_RED)
     ], default_size=9.5)
 
     # =========================================================================
-    # SLIDES 09–17 — THE NINE PUBLICATIONS (17 REQUIRED ELEMENTS EACH)
+    # SLIDES 09–17 — THE NINE PUBLICATIONS (CAPTION · IDEA/GOAL · REAL IMAGE)
     # =========================================================================
     for idx, pub in enumerate(PUBLICATIONS):
         sl = prs.slides.add_slide(blank)
@@ -476,91 +476,61 @@ def build_pptx():
                                 f"{pub['date']} · {pub['time']}  |  Pillar: {pub['pillar']}  |  Format: {pub['format']}",
                                 accent=pc, note=f"POST 0{pub['pos']} BRIEF")
 
-        # Left column: Square Single-Source Artwork + Visual Design Spec (1-12)
-        add_rect(sl, 0.48, 1.38, 3.60, 3.92, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_image_cover(sl, pub["artwork"], 0.58, 1.46, 3.40, 3.40)
-        add_rect(sl, 0.58, 4.90, 3.40, 0.34, fill=C_AMBER_BG, rounded=True)
-        add_textbox(sl, 0.64, 4.92, 3.28, 0.30, pub["placeholder_note"], font=F_BODY, size=7.2, bold=True, color=C_AMBER_FG)
+        # Left column: Large Square Single-Source Artwork Mockup + Placeholder Warning
+        add_rect(sl, 0.48, 1.38, 4.05, 5.04, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_pill(sl, 0.62, 1.48, 1.85, 0.22, "TEMPORARY PLACEHOLDER MOCKUP", bg=C_AMBER_BG, fg=C_AMBER_FG, size=6.8)
+        add_image_cover(sl, pub["artwork"], 0.62, 1.76, 3.77, 3.77)
+        add_rect(sl, 0.62, 5.62, 3.77, 0.68, fill=C_AMBER_BG, rounded=True)
+        add_textbox(sl, 0.70, 5.68, 3.61, 0.56, pub["placeholder_note"], font=F_BODY, size=7.8, bold=True, color=C_AMBER_FG)
 
-        add_rect(sl, 0.48, 5.38, 3.60, 1.62, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rich_lines(sl, 0.58, 5.44, 3.40, 1.50, [
-            ("8–9. Headline & Sub:", f"“{pub['headline']}” — {pub['subtext']}", pc),
-            ("10. Typography:", pub["typo_spec"], C_RED),
-            ("11. Graphics:", pub["graphics_spec"], C_BLACK),
-            ("12. Colours:", pub["colour_usage"], C_BLUE),
-        ], default_size=8.0, gap_pt=2)
+        add_rect(sl, 0.48, 6.50, 4.05, 0.48, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_textbox(sl, 0.62, 6.60, 2.35, 0.26, f"SLOT: {pub['date'].upper()}", font=F_BODY, size=8.0, bold=True, color=C_BLACK)
+        add_textbox(sl, 2.95, 6.60, 1.44, 0.26, pub["time"].upper(), font=F_BODY, size=8.0, bold=True, color=C_BLUE, align=PP_ALIGN.RIGHT)
 
-        # Middle column: Objectives, Photography Brief, Cross-Channel (1-7 & 15-17)
-        add_rect(sl, 4.24, 1.38, 4.24, 1.72, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, 4.24, 1.38, 4.24, 0.06, fill=C_BLUE)
-        add_rich_lines(sl, 4.36, 1.48, 4.00, 1.58, [
-            ("1–2. Slot & Pillar:", f"{pub['date']} ({pub['time']}) · {pub['pillar']}", C_BLUE),
-            ("3. Objective:", pub["objective"], C_DARK),
-            ("4. Main Message:", pub["main_message"], C_BLACK),
-            ("5. Format:", pub["format"], C_RED),
-        ], default_size=8.6, gap_pt=3)
+        # Middle column: Idea/Goal + Objective & Main Message (Top) | Actual Photo/Video To Use (Bottom)
+        add_rect(sl, 4.68, 1.38, 4.05, 3.00, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 4.68, 1.38, 4.05, 0.07, fill=C_BLUE)
+        add_textbox(sl, 4.82, 1.50, 3.76, 0.22, "IDEA, GOAL, OBJECTIVE & MAIN MESSAGE", font=F_CAPS, size=8.0, bold=True, color=C_BLUE)
+        add_rect(sl, 4.82, 1.76, 3.76, 1.06, fill=C_SKY, rounded=True)
+        add_rect(sl, 4.82, 1.76, 0.07, 1.06, fill=C_BLUE)
+        add_rich_lines(sl, 4.96, 1.82, 3.54, 0.94, [
+            ("IDEA / GOAL:", pub["post_idea_goal"], C_BLUE),
+        ], default_size=8.7)
+        add_rich_lines(sl, 4.82, 2.90, 3.76, 1.42, [
+            ("OBJECTIVE:", pub["objective"], C_DARK),
+            ("MAIN MESSAGE:", f"“{pub['main_message']}”", C_BLACK),
+        ], default_size=8.8, gap_pt=5)
 
-        add_rect(sl, 4.24, 3.20, 4.24, 1.80, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, 4.24, 3.20, 4.24, 0.06, fill=C_RED)
-        add_rich_lines(sl, 4.36, 3.30, 4.00, 1.65, [
-            ("6. Visual Concept:", pub["visual_concept"], C_RED),
-            ("7. Photo / Video Req:", pub["photo_req"], C_BLUE),
-        ], default_size=8.8, gap_pt=4)
+        add_rect(sl, 4.68, 4.50, 4.05, 2.48, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 4.68, 4.50, 4.05, 0.07, fill=C_RED)
+        add_textbox(sl, 4.82, 4.62, 2.45, 0.22, "REAL IMAGE WE WILL USE", font=F_CAPS, size=8.0, bold=True, color=C_RED)
+        add_pill(sl, 7.28, 4.60, 1.30, 0.22, "REPLACES MOCKUP", bg=C_AMBER_BG, fg=C_AMBER_FG, size=6.5)
+        add_textbox(sl, 4.82, 4.92, 3.76, 1.34, pub["real_image_brief"], font=F_BODY, size=9.1, color=C_DARK, line_spacing=1.22)
+        add_rect(sl, 4.82, 6.34, 3.76, 0.52, fill=C_BLUSH, rounded=True)
+        add_rich_lines(sl, 4.92, 6.40, 3.56, 0.42, [
+            ("ARCHIVE FIT:", f"Swap temporary placeholder with real NXT LVL material for “{pub['theme']}” ({pub['format']}).", C_RED),
+        ], default_size=7.9)
 
-        add_rect(sl, 4.24, 5.10, 4.24, 1.90, fill=C_SKY, line_color=C_BLUE, line_pt=1.0, rounded=True)
-        add_rich_lines(sl, 4.36, 5.18, 4.00, 1.76, [
-            ("15. Call To Action:", pub["cta"], C_BLUE),
-            ("16. Facebook Adapt:", pub["fb_adapt"], C_BLACK),
-            ("17. Story Amplify:", pub["story_amp"], C_RED),
-        ], default_size=8.6, gap_pt=4)
-
-        # Right column: Complete Ready-To-Publish Caption & Hashtags (13-14)
-        add_rect(sl, 8.64, 1.38, 4.21, 5.62, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, 8.64, 1.38, 0.10, 5.62, fill=pc)
-        add_textbox(sl, 8.84, 1.48, 3.40, 0.24, "13. COMPLETE INSTAGRAM CAPTION (PUBLISH READY)", font=F_CAPS, size=8.5, bold=True, color=pc)
+        # Right column: Complete Ready-To-Publish Caption & Hashtags
+        add_rect(sl, 8.88, 1.38, 3.97, 5.60, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 8.88, 1.38, 0.10, 5.60, fill=pc)
+        add_textbox(sl, 9.08, 1.48, 3.20, 0.24, "INSTAGRAM CAPTION (PUBLISH READY)", font=F_CAPS, size=8.2, bold=True, color=pc)
         sl.shapes.add_picture(eye_png, Inches(12.38), Inches(1.44), Inches(0.32), Inches(0.32))
 
-        add_rect(sl, 8.84, 1.80, 3.86, 3.92, fill=C_IVORY, line_color=C_BORDER, rounded=True)
-        add_textbox(sl, 8.96, 1.90, 3.62, 3.74, pub["caption"], font=F_BODY, size=9.8, color=C_BLACK, line_spacing=1.24)
+        add_rect(sl, 9.08, 1.80, 3.62, 3.92, fill=C_IVORY, line_color=C_BORDER, rounded=True)
+        add_textbox(sl, 9.20, 1.90, 3.38, 3.74, pub["caption"], font=F_BODY, size=10.1, color=C_BLACK, line_spacing=1.26)
 
-        add_rect(sl, 8.84, 5.82, 3.86, 0.78, fill=C_BLUSH, line_color=C_RED, line_pt=0.8, rounded=True)
-        add_rich_lines(sl, 8.94, 5.88, 3.66, 0.68, [
-            ("14. HASHTAGS:", pub["hashtags"], C_RED)
-        ], default_size=8.5)
-        add_textbox(sl, 8.84, 6.68, 3.86, 0.24, "COMPLIANCE: ZERO PRIVATE EVENT PROMO · VERIFIED COPY", font=F_BODY, size=7.8, bold=True, color=C_MUTED)
-
-    # =========================================================================
-    # SLIDE 18 — STORIES STRATEGY (DAILY 21–31 DEC NATIVE TABLE)
-    # =========================================================================
-    sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "18", "VERTICAL CONVERSATION PLAN", "DAILY INSTAGRAM STORIES STRATEGY (21–31 DEC)",
-                            "11 continuous days uniting interactive polls, Q&As, audience memory reposts & Feed post amplification.")
-    st_tbl_shp = sl.shapes.add_table(12, 7, Inches(0.48), Inches(1.42), Inches(9.72), Inches(5.52))
-    st_tbl = st_tbl_shp.table
-    for ci, w_in in enumerate([1.08, 1.38, 0.78, 2.75, 1.15, 1.40, 1.18]):
-        st_tbl.columns[ci].width = Inches(w_in)
-    st_hdrs = ["Date", "Story Theme", "Frames", "Suggested Flow / Copy", "Format", "Interactive", "Feed Link"]
-    for ci, h in enumerate(st_hdrs):
-        style_cell(st_tbl.cell(0, ci), h, bg=C_BLACK, fg=C_WHITE, size=8, bold=True, font=F_CAPS)
-    for ri, row in enumerate(STORIES_DAILY_PLAN, start=1):
-        bg_r = C_WHITE if ri % 2 == 1 else C_IVORY
-        for ci, val in enumerate(row):
-            fg = C_RED if ci == 5 else (C_BLUE if ci == 0 else C_DARK)
-            style_cell(st_tbl.cell(ri, ci), val, bg=bg_r, fg=fg, size=7.8, bold=(ci in (0, 1, 5)))
-
-    add_rect(sl, 10.36, 1.42, 2.49, 5.52, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_textbox(sl, 10.48, 1.54, 2.25, 0.22, "STORY MOCKUP (1080×1920)", font=F_CAPS, size=8, bold=True, color=C_RED)
-    add_image_cover(sl, art(TRANS_DIR, "story_01_poll.jpg"), 10.48, 1.82, 2.25, 4.00)
-    add_rect(sl, 10.48, 5.92, 2.25, 0.90, fill=C_SKY, rounded=True)
-    add_rich_lines(sl, 10.56, 5.98, 2.10, 0.78, [
-        ("Community Tip:", "Share follower throwback tags only with polite DM permission & bright brand stickers.", C_BLUE)
-    ], default_size=8.2)
+        add_rect(sl, 9.08, 5.82, 3.62, 0.78, fill=C_BLUSH, line_color=C_RED, line_pt=0.8, rounded=True)
+        add_rich_lines(sl, 9.18, 5.88, 3.42, 0.68, [
+            ("HASHTAGS:", pub["hashtags"], C_RED)
+        ], default_size=8.4)
+        add_textbox(sl, 9.08, 6.68, 3.62, 0.24, "COMPLIANCE: ZERO PRIVATE NYE PROMO · COPY READY", font=F_BODY, size=7.8, bold=True, color=C_MUTED)
 
     # =========================================================================
-    # SLIDE 19 — REELS AND VIDEO STRATEGY
+    # SLIDE 18 — REELS AND VIDEO STRATEGY
     # =========================================================================
     sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "19", "MOTION & FORMAT MIX", "REELS AND VIDEO STRATEGY (9-POST ALLOCATION)",
+    add_brand_header_footer(sl, "18", "MOTION & FORMAT MIX", "REELS AND VIDEO STRATEGY (9-POST ALLOCATION)",
                             "Practical production mix: 3 Flagship Reels (Posts 05, 06, 08) · 3 Carousels (Posts 03, 04, 07) · 3 Static Anchors (Posts 01, 02, 09).")
     for idx, r in enumerate(REELS_DETAIL):
         rx = 0.48 + idx * 4.18
@@ -584,210 +554,75 @@ def build_pptx():
         ], default_size=8.2, gap_pt=2)
 
     # =========================================================================
-    # SLIDE 20 — VISUAL ART DIRECTION
+    # SLIDE 19 — VISUAL ART DIRECTION & TYPOGRAPHY SYSTEM
     # =========================================================================
     sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "20", "TRANSITIONAL DESIGN SYSTEM", "VISUAL ART DIRECTION — IMAGE FIRST, IDENTITY SECOND",
-                            "Gentle signature evolution integrating Logo shapes across photography without giving away January 2027.")
-    add_rect(sl, 0.48, 1.44, 6.45, 2.18, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 0.48, 1.44, 6.45, 0.07, fill=C_BLUE)
-    add_textbox(sl, 0.66, 1.58, 6.1, 0.24, "SUBTLE FUTURE BRAND CUES DEPLOYED", font=F_CAPS, size=8.5, bold=True, color=C_BLUE)
-    add_rich_lines(sl, 0.66, 1.88, 2.95, 1.68, [
-        ("1. Wavy Arms:", "Delicate Blue & Red edge contours framing movement without covering subjects.", C_BLUE),
-        ("2. Eye Motif:", "Discreet 40px concentric Eye watermarks recurring in selected tile corners.", C_RED),
-    ], default_size=9.5, gap_pt=6)
-    add_rich_lines(sl, 3.74, 1.88, 3.00, 1.68, [
-        ("3. Crown Spikes:", "Tiny Red/White rays punctuating milestone statements or ocean twilight shots.", C_RED),
-        ("4. 75–85% Photo:", "Photography dominates luminance & hue; never dark nightclub flyers.", C_BLACK),
-    ], default_size=9.5, gap_pt=6)
+    add_brand_header_footer(sl, "19", "TRANSITIONAL DESIGN SYSTEM", "VISUAL ART DIRECTION & TYPOGRAPHY SYSTEM",
+                            "Gentle signature evolution & typographic hierarchy across photography-led layouts ahead of January 2027.",
+                            note="READY FOR APPROVAL")
+    # Left column: 4 Identity Cues + 3 Approved Directions + Colours
+    add_rect(sl, 0.48, 1.42, 5.90, 2.12, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+    add_rect(sl, 0.48, 1.42, 5.90, 0.07, fill=C_BLUE)
+    add_textbox(sl, 0.64, 1.54, 5.5, 0.22, "SUBTLE FUTURE BRAND CUES DEPLOYED", font=F_CAPS, size=8.0, bold=True, color=C_BLUE)
+    add_rich_lines(sl, 0.64, 1.82, 2.72, 1.62, [
+        ("1. Wavy Arms:", "Thin Blue & Red edge contours framing movement cleanly.", C_BLUE),
+        ("2. Eye Motif:", "Discreet 40px Eye marks recurring gently in corners.", C_RED),
+    ], default_size=8.8, gap_pt=5)
+    add_rich_lines(sl, 3.48, 1.82, 2.74, 1.62, [
+        ("3. Crown Spikes:", "Minimal Red/White rays accenting key headlines.", C_RED),
+        ("4. 75–85% Photo:", "Natural sunlight imagery dominates; zero club templates.", C_BLACK),
+    ], default_size=8.8, gap_pt=5)
 
-    add_rect(sl, 0.48, 3.76, 6.45, 3.16, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_textbox(sl, 0.66, 3.88, 6.1, 0.24, "THREE SHOWROOM TRANSITIONAL APPROACHES", font=F_CAPS, size=8.5, bold=True, color=C_RED)
-    specs_20 = [
+    add_rect(sl, 0.48, 3.66, 5.90, 3.26, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+    add_rect(sl, 0.48, 3.66, 5.90, 0.07, fill=C_RED)
+    add_textbox(sl, 0.64, 3.78, 5.5, 0.22, "THREE APPROVED TRANSITIONAL DIRECTIONS & COLOURS", font=F_CAPS, size=8.0, bold=True, color=C_RED)
+    specs_19 = [
         (art(TRANS_DIR, "grid_p06.jpg"), "01 Editorial Layer", "Full-bleed + edge waves"),
         (art(TRANS_DIR_ORG, "grid_p06.jpg"), "02 Organic Frame", "Curved mask + Eye seal"),
         (art(TRANS_DIR_SIG, "grid_p09.jpg"), "03 Visual Signature", "93% pure + micro rays"),
     ]
-    for i, (im_p, ttl, sub) in enumerate(specs_20):
-        ix = 0.66 + i * 2.08
-        add_image_cover(sl, im_p, ix, 4.18, 1.90, 1.90)
-        add_textbox(sl, ix, 6.14, 1.90, 0.24, ttl, font=F_BODY, size=9.5, bold=True, color=C_BLACK)
-        add_textbox(sl, ix, 6.38, 1.90, 0.24, sub, font=F_BODY, size=8.5, color=C_MUTED)
-    add_textbox(sl, 0.66, 6.66, 6.1, 0.24, "Type System: Made Tommy Condensed · Monument Extended · Suisse Int'l Regular",
-                font=F_BODY, size=8.5, bold=True, color=C_BLUE)
-
-    add_rect(sl, 7.12, 1.44, 5.73, 5.48, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_textbox(sl, 7.30, 1.58, 5.3, 0.24, "COMPLETE FORMAT SPECIMEN (GRID · STORY · REEL)", font=F_CAPS, size=8.5, bold=True, color=C_BLACK)
-    add_image_cover(sl, art(TRANS_DIR, "board_preview.jpg"), 7.30, 1.94, 3.00, 3.00)
-    add_image_cover(sl, art(TRANS_DIR, "story_02_teaser.jpg"), 10.42, 1.94, 1.10, 1.96)
-    add_image_cover(sl, art(TRANS_DIR, "reel_01_10years.jpg"), 11.62, 1.94, 1.10, 1.96)
-    sl.shapes.add_picture(eye_png, Inches(10.65), Inches(4.15), Inches(0.62), Inches(0.62))
-    sl.shapes.add_picture(spikes_png, Inches(11.55), Inches(4.18), Inches(0.95), Inches(0.54))
+    for i, (im_p, ttl, sub) in enumerate(specs_19):
+        ix = 0.64 + i * 1.90
+        add_image_cover(sl, im_p, ix, 4.06, 1.74, 1.74)
+        add_textbox(sl, ix, 5.84, 1.74, 0.20, ttl, font=F_BODY, size=8.8, bold=True, color=C_BLACK)
+        add_textbox(sl, ix, 6.02, 1.74, 0.20, sub, font=F_BODY, size=7.8, color=C_MUTED)
 
     swatches = [("BLUE #4076E6", C_BLUE, C_WHITE), ("RED #D1211E", C_RED, C_WHITE), ("WHITE #FFFFFF", C_WHITE, C_BLACK), ("BLACK #000000", C_IVORY, C_BLACK)]
     for i, (st, bg, fg) in enumerate(swatches):
-        sx = 7.30 + i * 1.36
-        add_rect(sl, sx, 5.24, 1.28, 1.40, fill=bg, line_color=C_BLACK if bg == C_WHITE else C_BORDER, rounded=True)
-        add_textbox(sl, sx + 0.08, 5.40, 1.12, 1.10, st + "\n\nAccents & Identity Cues", font=F_BODY, size=8.5, bold=True, color=fg)
+        sx = 0.64 + i * 1.42
+        add_rect(sl, sx, 6.28, 1.34, 0.52, fill=bg, line_color=C_BLACK if bg == C_WHITE else C_BORDER, rounded=True)
+        add_textbox(sl, sx + 0.06, 6.36, 1.22, 0.36, st, font=F_BODY, size=7.8, bold=True, color=fg, align=PP_ALIGN.CENTER)
 
-    # =========================================================================
-    # SLIDE 21 — PRODUCTION & ASSET REQUIREMENTS
-    # =========================================================================
-    sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "21", "CLIENT ARCHIVE HANDOVER", "PRODUCTION & ASSET REQUIREMENTS",
-                            "Separating essential items needed immediately for Day 1 from optional nostalgia extras.")
-    add_rect(sl, 0.48, 1.46, 6.04, 5.42, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 0.48, 1.46, 6.04, 0.09, fill=C_RED)
-    add_pill(sl, 0.68, 1.70, 2.85, 0.28, "ESSENTIAL ASSETS (URGENT IMMEDIATE)", bg=C_RED, size=8)
-    add_rich_lines(sl, 0.68, 2.16, 5.64, 3.80, [
-        ("• Official Logo Masters:", "Clean current SVG / AI vector files and high-res transparent PNG.", C_RED),
-        ("• Early Setup Photos (P01–P03):", "Authentic organiser moments, intimate small DJ booths & festival crowds.", C_RED),
-        ("• Raw Video Footage Clips:", "Portrait or landscape event clips for Reels 01, 02 & 03.", C_RED),
-        ("• Talent, Artists & Crew Portraits:", "Candid group or individual photography for Posts 04 & 07.", C_RED),
-        ("• Verified Names & @Handles:", "Accurate social handles and photo credits cleared for public tagging.", C_RED),
-    ], default_size=10.5, gap_pt=8)
-    add_rect(sl, 0.68, 6.04, 5.64, 0.64, fill=C_BLUSH, rounded=True)
-    add_textbox(sl, 0.82, 6.14, 5.36, 0.44, "Priority Batch 1 (Logos + Posts 01–03 photos) unlocks Monday 21 Dec go-live cleanly.", font=F_BODY, size=10, bold=True, color=C_RED)
+    # Right column: DEDICATED TYPOGRAPHY WE WILL USE & WHY WE USE IT + SPECIMENS
+    add_rect(sl, 6.54, 1.42, 6.31, 3.60, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+    add_rect(sl, 6.54, 1.42, 6.31, 0.07, fill=C_BLACK)
+    add_textbox(sl, 6.72, 1.54, 4.6, 0.22, "TYPOGRAPHY WE WILL USE & WHY WE USE IT", font=F_CAPS, size=8.2, bold=True, color=C_BLACK)
+    sl.shapes.add_picture(wave_png, Inches(11.30), Inches(1.56), Inches(1.36), Inches(0.14))
 
-    add_rect(sl, 6.80, 1.46, 6.04, 5.42, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 6.80, 1.46, 6.04, 0.09, fill=C_BLUE)
-    add_pill(sl, 7.00, 1.70, 2.85, 0.28, "OPTIONAL ARCHIVE BONUS ASSETS", bg=C_BLUE, size=8)
-    add_rich_lines(sl, 7.00, 2.16, 5.64, 3.80, [
-        ("• Vintage Posters & Early Flyers:", "Archived visual flyers for Carousel slides & memory Stories.", C_BLUE),
-        ("• Founder & Team Selfie Clip:", "10–15 sec warm spoken note from team/founder for Dec 26/31 Stories.", C_BLUE),
-        ("• Extended Boat & Lagoon Footage:", "Extra B-roll angles enriching Post 06 experience Reel.", C_BLUE),
-        ("• Verified Historical Anecdotes:", "Owner-confirmed project milestones (included strictly once verified).", C_BLUE),
-        ("• Placeholder Continuity:", "Our transitional photography holds ready cleanly wherever archive gaps remain.", C_BLUE),
-    ], default_size=10.5, gap_pt=8)
-    add_rect(sl, 7.00, 6.04, 5.64, 0.64, fill=C_SKY, rounded=True)
-    add_textbox(sl, 7.14, 6.14, 5.36, 0.44, "Organised cleanly via Shared Drive folder sorted directly into Post 01–09 sub-buckets.", font=F_BODY, size=10, bold=True, color=C_BLUE)
+    for ti, t_item in enumerate(TYPOGRAPHY_SYSTEM):
+        ty = 1.84 + ti * 1.04
+        tc = rgb(t_item["color"])
+        add_rect(sl, 6.72, ty, 5.95, 0.96, fill=C_IVORY, line_color=C_BORDER, rounded=True)
+        add_rect(sl, 6.72, ty, 0.09, 0.96, fill=tc)
+        add_textbox(sl, 6.90, ty + 0.06, 2.75, 0.20, t_item["font_name"], font=F_CAPS, size=7.8, bold=True, color=tc)
+        add_textbox(sl, 9.70, ty + 0.06, 2.85, 0.20, t_item["role"], font=F_BODY, size=7.8, bold=True, color=C_MUTED, align=PP_ALIGN.RIGHT)
+        if "TOMMY" in t_item["font_name"]:
+            add_textbox(sl, 6.90, ty + 0.24, 5.65, 0.28, t_item["specimen"], font=F_COND, size=15.5, bold=True, color=tc)
+        elif "MONUMENT" in t_item["font_name"]:
+            add_textbox(sl, 6.90, ty + 0.25, 5.65, 0.24, t_item["specimen"], font=F_CAPS, size=9.2, bold=True, color=tc)
+        else:
+            add_textbox(sl, 6.90, ty + 0.25, 5.65, 0.24, t_item["specimen"], font=F_BODY, size=9.5, bold=True, color=C_BLACK)
+        add_rich_lines(sl, 6.90, ty + 0.50, 5.65, 0.42, [
+            ("Why we use it:", t_item["why"], C_BLACK),
+        ], default_size=7.6)
 
-    # =========================================================================
-    # SLIDE 22 — EXECUTION & APPROVAL WORKFLOW
-    # =========================================================================
-    sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "22", "11-DAY RAPID PRODUCTION", "EXECUTION & APPROVAL WORKFLOW",
-                            "Focused two-batch sign-off process engineered for immediate Dec 21 execution.")
-    wf = [
-        ("01", "ASSET COLLECTION", "Upload raw archive, videos & handle credits to shared folders.", "Day 1 AM", C_BLUE),
-        ("02", "CONTENT PREP", "Curate strongest non-repeating selects & map Stories assets.", "Day 1 PM", C_BLUE),
-        ("03", "ART & CAPTIONS", "Apply transitional hints & edit Batch 1 (Posts 01–03 first).", "Wave 1", C_RED),
-        ("04", "INTERNAL REVIEW", "Check 75–85% photo dominance & zero private NYE details.", "Same Day", C_BLACK),
-        ("05", "OWNER APPROVAL", "Fast 24h sign-off gate via WhatsApp/Notion (Waves 1 & 2).", "Urgent Gate", C_RED),
-        ("06", "SCHEDULING", "Load Meta Business Suite drafts across MUT time slots.", "24h Buffer", C_BLUE),
-        ("07", "PUBLICATION", "Publish live posts + manual Reel safe-crop verification.", "21–31 Dec", C_BLUE),
-        ("08", "COMMUNITY CARE", "Real-time replies, tags & permitted follower Story reposts.", "Daily Live", C_BLACK),
-    ]
-    for i, (num, t, d, sla, col) in enumerate(wf):
-        cx = 0.48 + (i % 4) * 3.14
-        cy = 1.44 + (i // 4) * 1.92
-        add_rect(sl, cx, cy, 2.96, 1.80, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, cx, cy, 2.96, 0.08, fill=col)
-        add_textbox(sl, cx + 0.16, cy + 0.14, 0.72, 0.42, num, font=F_COND, size=24, bold=True, color=col)
-        add_pill(sl, cx + 1.72, cy + 0.18, 1.08, 0.24, sla, bg=C_IVORY, fg=C_DARK, size=7.5)
-        add_textbox(sl, cx + 0.16, cy + 0.62, 2.64, 0.30, t, font=F_COND, size=18, bold=True, color=C_BLACK)
-        add_textbox(sl, cx + 0.16, cy + 0.96, 2.64, 0.78, d, font=F_BODY, size=9.4, color=C_DARK)
-
-    add_rect(sl, 0.48, 5.28, 6.08, 0.72, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 0.48, 5.28, 0.10, 0.72, fill=C_BLUE)
-    add_rich_lines(sl, 0.68, 5.34, 5.76, 0.60, [
-        ("WAVE 1 SPRINT (PRIORITY LAUNCH):", "Posts 01–03 + Stories Dec 21–23 approved first to lock Mon 21 Dec 18:00 MUT.", C_BLUE)
-    ], default_size=9.2)
-    add_rect(sl, 6.77, 5.28, 6.08, 0.72, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 6.77, 5.28, 0.10, 0.72, fill=C_RED)
-    add_rich_lines(sl, 6.97, 5.34, 5.76, 0.60, [
-        ("WAVE 2 SPRINT (REELS & FINALE):", "Posts 04–09 (Reels #01–#03 & Carousels) + Stories Dec 24–31 edited in parallel.", C_RED)
-    ], default_size=9.2)
-
-    add_rect(sl, 0.48, 6.12, 12.37, 0.76, fill=C_RED, rounded=True)
-    add_textbox(sl, 0.72, 6.28, 10.8, 0.44, "RAPID TURNAROUND MANDATE: Approve Wave 1 (Posts 01–03) within 24h while Wave 2 (Posts 04–09) finalises in parallel.",
-                font=F_BODY, size=11, bold=True, color=C_WHITE)
-    sl.shapes.add_picture(eye_png, Inches(12.22), Inches(6.24), Inches(0.48), Inches(0.48))
-
-    # =========================================================================
-    # SLIDE 23 — COMMUNITY MANAGEMENT & KPIs
-    # =========================================================================
-    sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "23", "ACTIVE STEWARDSHIP & MEASUREMENT", "COMMUNITY MANAGEMENT & KPIs",
-                            "Warm personal responsiveness paired with honest measurement (no invented percentage targets).")
-    add_rect(sl, 0.48, 1.46, 6.04, 5.42, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 0.48, 1.46, 6.04, 0.09, fill=C_BLUE)
-    add_pill(sl, 0.68, 1.66, 2.65, 0.26, "DAILY COMMUNITY PLAYBOOK", bg=C_BLUE, size=8)
-    add_textbox(sl, 0.68, 1.98, 5.6, 0.40, "ACTIVE HUMAN DIALOGUE.", font=F_COND, size=26, bold=True, color=C_BLACK)
-    add_rich_lines(sl, 0.68, 2.44, 5.64, 2.24, [
-        ("• Fast Comment Engagement:", "Reply warmly within 2 hours of every drop in authentic human tone.", C_BLUE),
-        ("• Discreet DM Replies:", "Thank supporters directly; protect private NYE celebration secrecy gracefully.", C_BLUE),
-        ("• Permitted Reposts:", "Reshare nostalgic community Stories after courteous creator permission.", C_BLUE),
-        ("• Collaborator Amplification:", "Use Collaborator tags cleanly with DJs, venues & crew to double organic reach.", C_BLUE),
-    ], default_size=9.6, gap_pt=5)
-    add_rect(sl, 0.68, 4.78, 5.64, 1.12, fill=C_IVORY, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 0.68, 4.78, 0.09, 1.12, fill=C_BLACK)
-    add_rich_lines(sl, 0.86, 4.86, 5.34, 0.96, [
-        ("APPROVED NYE GUARDRAIL SCRIPT:", "If asked publicly about NYE plans, reply graciously: “Thank you for being part of the journey! Keep close to this space—big news drops in January.” Never leak private party details.", C_BLACK)
-    ], default_size=8.8)
-    add_rect(sl, 0.68, 6.02, 5.64, 0.64, fill=C_SKY, rounded=True)
-    add_textbox(sl, 0.82, 6.14, 5.36, 0.42, "Personal, warm replies foster anticipation for January far more effectively than automated templates.", font=F_BODY, size=9.4, bold=True, color=C_BLUE)
-
-    add_rect(sl, 6.80, 1.46, 6.04, 5.42, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 6.80, 1.46, 6.04, 0.09, fill=C_RED)
-    add_pill(sl, 7.00, 1.66, 2.95, 0.26, "METRICS TRACKED (ZERO FAKE GOALS)", bg=C_RED, size=8)
-    add_textbox(sl, 7.00, 1.98, 5.6, 0.40, "WHAT WE MEASURE HONESTLY.", font=F_COND, size=26, bold=True, color=C_BLACK)
-
-    kpi_shp = sl.shapes.add_table(5, 3, Inches(7.00), Inches(2.46), Inches(5.64), Inches(2.22))
-    kt = kpi_shp.table
-    for ci, w in enumerate([1.35, 2.35, 1.94]):
-        kt.columns[ci].width = Inches(w)
-    for ci, h in enumerate(["Category", "Metrics Tracked", "Decision Value"]):
-        style_cell(kt.cell(0, ci), h, bg=C_BLACK, fg=C_WHITE, size=8.2, bold=True, font=F_CAPS)
-    kpi_rows = [
-        ("Awareness", "Reach · Profile Visits · Non-Follower Reach", "Jan discovery growth"),
-        ("Resonance", "Saves · Shares · Comments · Likes", "Top pillar storytelling"),
-        ("Dialogue", "Story Replies · Poll Votes · Questions", "Community sentiment"),
-        ("Video", "3s Hook Hold · Watch Time · Retention", "Jan 2027 Reels pacing"),
-    ]
-    for ri, row in enumerate(kpi_rows, start=1):
-        for ci, v in enumerate(row):
-            style_cell(kt.cell(ri, ci), v, bg=C_WHITE if ri % 2 else C_IVORY, fg=C_BLACK if ci == 0 else C_DARK, size=8.6, bold=(ci == 0))
-
-    add_rect(sl, 7.00, 4.78, 5.64, 1.12, fill=C_IVORY, line_color=C_BORDER, rounded=True)
-    add_rect(sl, 7.00, 4.78, 0.09, 1.12, fill=C_RED)
-    add_rich_lines(sl, 7.18, 4.86, 5.34, 0.96, [
-        ("02 JAN POST-CAMPAIGN REPORT:", "Compile highest-saving photographs, top conversation prompts & Reel watch-time benchmarks directly into the January 2027 rebrand launch plan.", C_RED)
-    ], default_size=8.8)
-    add_rect(sl, 7.00, 6.02, 5.64, 0.64, fill=C_BLUSH, rounded=True)
-    add_textbox(sl, 7.14, 6.14, 5.36, 0.42, "Baseline @nxtlvl Insights gathered during Dec 21–31 calibrate exact targets for January 2027.", font=F_BODY, size=9.4, bold=True, color=C_RED)
-
-    # =========================================================================
-    # SLIDE 24 — NEXT STEPS
-    # =========================================================================
-    sl = prs.slides.add_slide(blank)
-    add_brand_header_footer(sl, "24", "IMMEDIATE ACTION ROADMAP", "NEXT STEPS TO LAUNCH ON 21 DECEMBER",
-                            "Six immediate decisions to unlock Day 1 production today.", note="READY FOR APPROVAL")
-    ns_list = [
-        ("01", "APPROVE CAMPAIGN DIRECTION", "Sign off on '10 Years In Motion', transitional photography-first style & private-event boundary.", C_BLUE),
-        ("02", "SHARE HISTORICAL ARCHIVE", "Deliver official vector logos plus photos/videos sorted into Post 01–09 folders.", C_RED),
-        ("03", "VALIDATE 9 PUBLICATIONS", "Confirm Post 01–09 dates, captions & cleared tag handles.", C_BLUE),
-        ("04", "APPROVE FIRST THREE POSTS", "Fast-track sign-off on Posts 01–03 alongside IG Insights peak hours.", C_RED),
-        ("05", "LAUNCH ON 21 DECEMBER", "Go live with Post 01 ('10 Years In The Making') + Poll Story at 18:00 MUT.", C_BLUE),
-        ("06", "PRODUCE WAVE 2 IN PARALLEL", "Cut Reels 01–03 & lock Dec 24–31 schedule while Wave 1 runs.", C_BLACK),
-    ]
-    for i, (n, t, d, col) in enumerate(ns_list):
-        cx = 0.48 + (i % 2) * 6.28
-        cy = 1.44 + (i // 2) * 1.38
-        add_rect(sl, cx, cy, 6.08, 1.24, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_rect(sl, cx, cy, 0.12, 1.24, fill=col)
-        add_textbox(sl, cx + 0.22, cy + 0.22, 0.56, 0.72, n, font=F_COND, size=32, bold=True, color=col)
-        add_textbox(sl, cx + 0.84, cy + 0.16, 5.08, 0.36, t, font=F_COND, size=20, bold=True, color=C_BLACK)
-        add_textbox(sl, cx + 0.84, cy + 0.54, 5.08, 0.60, d, font=F_BODY, size=10, color=C_DARK)
-
-    add_rect(sl, 0.56, 5.74, 12.29, 1.18, fill=C_BLUE, rounded=True)
-    add_rect(sl, 0.48, 5.66, 12.29, 1.18, fill=C_WHITE, line_color=C_BLACK, line_pt=2.0, rounded=True)
-    add_textbox(sl, 0.74, 5.78, 10.6, 0.56,
-                "“Ten years of bringing people together, creating experiences and building connections. And this is only the beginning.”",
-                font=F_BODY, size=14, bold=True, color=C_BLACK)
-    add_textbox(sl, 0.74, 6.38, 4.2, 0.38, "10 YEARS IN MOTION.", font=F_COND, size=24, bold=True, color=C_RED)
-    sl.shapes.add_picture(wave_png, Inches(3.20), Inches(6.48), Inches(2.2), Inches(0.16))
-    sl.shapes.add_picture(logo_png, Inches(11.75), Inches(5.84), Inches(0.76), Inches(0.64))
+    add_rect(sl, 6.54, 5.14, 6.31, 1.78, fill=C_WHITE, line_color=C_BORDER, rounded=True)
+    add_textbox(sl, 6.72, 5.24, 3.60, 0.22, "FORMAT APPLICATION SPECIMEN", font=F_CAPS, size=8.0, bold=True, color=C_BLUE)
+    add_textbox(sl, 6.72, 5.52, 2.22, 1.18, "Condensed display headings + wide sublabels frame real Mauritian photos cleanly while Suisse Int'l delivers legible mobile captions.",
+                font=F_BODY, size=8.5, color=C_DARK)
+    add_image_cover(sl, art(TRANS_DIR, "board_preview.jpg"), 9.04, 5.26, 1.54, 1.54)
+    add_image_cover(sl, art(TRANS_DIR, "story_02_teaser.jpg"), 10.68, 5.26, 0.96, 1.54)
+    add_image_cover(sl, art(TRANS_DIR, "reel_01_10years.jpg"), 11.74, 5.26, 0.96, 1.54)
 
     os.makedirs(os.path.dirname(OUT_PPTX), exist_ok=True)
     prs.save(OUT_PPTX)
