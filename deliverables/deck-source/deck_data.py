@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Single Source of Truth for the NXT LVL — 10 YEARS IN MOTION (December 2026)
-Marketing Strategy & Social Media Communication Deck (24 Slides).
+Marketing Strategy & Social Media Communication Deck (17 Slides).
 
 Strict Content Guardrails:
-  - Campaign window: 21 December 2026 – 31 December 2026 (11-day sprint)
+  - Campaign window: 21 December 2026 – 31 December 2026 (11-day retrospective)
   - Public anniversary storytelling ONLY — ZERO promotion or hints of any private NYE/NYD celebration
   - ZERO fabricated dates, names, venues, historical stats, or invented KPI numerical targets
   - Official palette: Blue #4076E6, Red #D1211E, White #FFFFFF, Black #000000

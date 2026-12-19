@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the 19-page 16:9 Editorial PDF Strategy Deck for NXT LVL — 10 YEARS IN MOTION
+Builds the 17-page 16:9 Editorial PDF Strategy Deck for NXT LVL — 10 YEARS IN MOTION
 from deck_data.py via headless Google Chrome (--print-to-pdf) with selectable vector text
 and Google Fonts (Barlow Condensed, Syncopate, Plus Jakarta Sans).
 """
@@ -12,7 +12,7 @@ import subprocess
 from deck_data import (
     ROOT, BRAND_ASSETS, PH_DIR, PHOTO_DIR, TRANS_DIR, TRANS_DIR_ORG, TRANS_DIR_SIG,
     BLUE, RED, BLACK, WHITE, IVORY, SKY_TINT, BLUSH_TINT, BORDER,
-    DECK_META, PILLARS, PHASES, PUBLICATIONS, TYPOGRAPHY_SYSTEM, REELS_DETAIL,
+    DECK_META, PILLARS, PHASES, PUBLICATIONS, TYPOGRAPHY_SYSTEM,
     ph, pht, art
 )
 
@@ -109,7 +109,7 @@ def slide_footer(num_str, right_note="CONFIDENTIAL · OWNER & TEAM APPROVAL DECK
     return f'''
     <div style="position:absolute;left:56px;right:56px;bottom:24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #E5E7EB;padding-top:10px;font-size:11px;color:#6B7280;font-weight:600;letter-spacing:0.06em;">
       <span>NXT LVL — ESCAPE THE ORDINARY · DECEMBER 2026 COMMUNICATION STRATEGY</span>
-      <span>{esc(right_note)} &nbsp;|&nbsp; {num_str} / 19</span>
+      <span>{esc(right_note)} &nbsp;|&nbsp; {num_str} / 17</span>
     </div>'''
 
 
@@ -153,8 +153,8 @@ def build_slides():
 
         <div style="background:{SKY_TINT};border:1.5px solid #D1DFFA;border-radius:16px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;">
           <div>
-            <div class="h-ext" style="font-size:10px;color:{BLUE};margin-bottom:4px;">APPROVAL DOCUMENT // 11-DAY EXECUTION SPRINT</div>
-            <div style="font-size:14px;font-weight:700;color:#111;">9 Feed Publications · 3 Hero Reels · Art &amp; Typography System · Jan 2027 Bridge</div>
+            <div class="h-ext" style="font-size:10px;color:{BLUE};margin-bottom:4px;">APPROVAL DOCUMENT // 11-DAY ANNIVERSARY SERIES</div>
+            <div style="font-size:14px;font-weight:700;color:#111;">9 Feed Publications · Concept &amp; Pillars · Art &amp; Typography System · Jan 2027 Bridge</div>
           </div>
           {svg_eye(44)}
         </div>
@@ -180,7 +180,7 @@ def build_slides():
     # SLIDE 02 — EXECUTIVE SUMMARY
     # -------------------------------------------------------------------------
     cards_02 = [
-        ("CAMPAIGN WINDOW", "11 DAYS RAPID SPRINT", "21 December – 31 December 2026 across Instagram & Facebook, structured for immediate batch approval & fast publishing.", BLUE),
+        ("CAMPAIGN WINDOW", "21–31 DECEMBER 2026", "Ten-year anniversary campaign across Instagram & Facebook spanning 11 days at the close of 2026.", BLUE),
         ("NINE PUBLICATIONS", "3-ACT STORYTELLING", "Monday 21 Dec through Thursday 31 Dec (skipping Fri 25 & Tue 29 Dec to pace the retrospective cleanly).", RED),
         ("FOUR PILLARS", "UNIFIED BRAND VOICE", "The Ecosystem · The Talent · The Experience · The Next Level Way woven cleanly into one human milestone story.", BLUE),
         ("TRANSITIONAL ART", "75–85% PHOTO FIRST", "Keep NXT LVL's raw, sunlit boat/beach/music photography as hero while seeding subtle Wave, Eye & Spike hints ahead of Jan 2027.", RED),
@@ -224,61 +224,7 @@ def build_slides():
     slides.append(wrap_slide(s02, IVORY))
 
     # -------------------------------------------------------------------------
-    # SLIDE 03 — WHERE WE ARE TODAY
-    # -------------------------------------------------------------------------
-    s03 = f'''<div class="pad-slide">
-      {slide_header("03", "BRAND AUDIT & TRANSITION RATIONALE", "WHERE WE ARE TODAY", "Honouring what already works on NXT LVL's Instagram while building unmistakable visual recognition.")}
-      <div style="display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:24px;height:755px;align-items:stretch;">
-        <div class="card" style="padding:28px;background:#FFFFFF;border-top:6px solid {BLUE};display:flex;flex-direction:column;justify-content:space-between;">
-          <div>
-            <span class="badge" style="background:{BLUE};color:#FFF;margin-bottom:14px;">EXISTING STRENGTHS TO PROTECT</span>
-            <h2 class="h-cond" style="font-size:44px;margin-bottom:16px;">AUTHENTIC, HUMAN &amp; SPONTANEOUS.</h2>
-            <ul class="clean-list">
-              <li><strong>Real People &amp; Community Energy:</strong> Genuine smiles, dancing crowds, artists and warm interactions build instant authenticity.</li>
-              <li><strong>Unmistakable Island Lifestyle:</strong> Catamarans, beaches, sunlight and outdoor Mauritius settings naturally set NXT LVL apart from dark venues.</li>
-              <li><strong>Spontaneous Visual Pulse:</strong> Unstaged DJ booth frames, rehearsals and behind-the-scenes clips feel alive and unforced.</li>
-            </ul>
-          </div>
-          <div style="background:{SKY_TINT};padding:16px;border-radius:14px;font-size:15px;font-weight:600;color:#1E3A8A;">
-            Core principle: Never replace warm living photography with stiff agency graphics or stock imagery.
-          </div>
-        </div>
-
-        <div class="card" style="padding:28px;background:#FFFFFF;border-top:6px solid {RED};display:flex;flex-direction:column;justify-content:space-between;">
-          <div>
-            <span class="badge" style="background:{RED};color:#FFF;margin-bottom:14px;">CURRENT GAP &amp; STRATEGIC OPPORTUNITY</span>
-            <h2 class="h-cond" style="font-size:44px;margin-bottom:16px;">WHY NOT REVEAL EVERYTHING NOW?</h2>
-            <ul class="clean-list">
-              <li><strong>Missing Visual Signature:</strong> Currently, posts could belong to any energetic lifestyle account without checking the handle name.</li>
-              <li><strong>Premature Rebrand Risk:</strong> Dropping an abrupt January identity overnight breaks trust and creates visual whiplash mid-holiday season.</li>
-              <li><strong>Smart Transitional Bridge:</strong> Introducing gentle #4076E6/#D1211E waves, tiny Eye marks and Spike details trains recognition ahead of January 2027.</li>
-            </ul>
-          </div>
-          <div style="background:{BLUSH_TINT};padding:16px;border-radius:14px;font-size:15px;font-weight:600;color:#7F1D1D;">
-            Outcome: Keep the heart of the current feed—evolve the visual signature step by step.
-          </div>
-        </div>
-
-        <div class="card" style="padding:20px;background:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;">
-          <div>
-            <div class="h-ext" style="font-size:11px;color:#6B7280;margin-bottom:10px;">PHOTOGRAPHIC DNA BENCHMARK</div>
-            <img src="{uri(DECK_META['audit_photo'])}" style="width:100%;height:340px;object-fit:cover;object-position:center 25%;border-radius:14px;margin-bottom:14px;"/>
-            <div class="h-cond" style="font-size:32px;color:#000;margin-bottom:8px;">KEEP THE SOUL. ADD THE THREAD.</div>
-            <p style="font-size:15px;color:#4B5563;line-height:1.45;">
-              Outdoor crowds, sunlight and real closeness stay front-and-centre while delicate NXT LVL visual cues anchor the scroll.
-            </p>
-          </div>
-          <div style="font-size:11px;font-family:'Space Grotesk',sans-serif;color:#92400E;background:#FEF3C7;padding:8px 12px;border-radius:8px;font-weight:700;">
-            PLACEHOLDER PHOTO AUDIT REFERENCE
-          </div>
-        </div>
-      </div>
-      {slide_footer("03")}
-    </div>'''
-    slides.append(wrap_slide(s03, IVORY))
-
-    # -------------------------------------------------------------------------
-    # SLIDE 04 — CAMPAIGN OBJECTIVES
+    # SLIDE 03 — CAMPAIGN OBJECTIVES
     # -------------------------------------------------------------------------
     objs = [
         ("01", "CELEBRATE TEN YEARS", "Honour a decade of movement with warmth, humility and pride without invented claims.", BLUE),
@@ -298,8 +244,8 @@ def build_slides():
         </div>'''
         for num, t, desc, c in objs
     )
-    s04 = f'''<div class="pad-slide">
-      {slide_header("04", "STRATEGIC GOALS", "SIX CAMPAIGN OBJECTIVES", "What 11 days of focused transitional storytelling will achieve before 1 January 2027.")}
+    s03 = f'''<div class="pad-slide">
+      {slide_header("03", "STRATEGIC GOALS", "SIX CAMPAIGN OBJECTIVES", "What 11 days of focused transitional storytelling will achieve before 1 January 2027.")}
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);grid-template-rows:repeat(2, 1fr);gap:22px;height:665px;">
         {obj_html}
       </div>
@@ -307,39 +253,24 @@ def build_slides():
         <span style="font-size:15px;font-weight:700;color:#000;">STRATEGIC FILTER FOR EVERY POST: Does this celebrate 10 years, honour real people, and keep January's full identity under wraps?</span>
         {svg_spikes(76)}
       </div>
-      {slide_footer("04")}
+      {slide_footer("03")}
     </div>'''
-    slides.append(wrap_slide(s04, IVORY))
+    slides.append(wrap_slide(s03, IVORY))
 
     # -------------------------------------------------------------------------
-    # SLIDE 05 — THE CAMPAIGN CONCEPT
+    # SLIDE 04 — THE CAMPAIGN CONCEPT
     # -------------------------------------------------------------------------
-    s05 = f'''<div class="pad-slide">
-      {slide_header("05", "CREATIVE THESIS", "THE CAMPAIGN CONCEPT", "Movement over nostalgia: celebrating ten years as living momentum toward what comes next.")}
+    s04 = f'''<div class="pad-slide">
+      {slide_header("04", "CREATIVE THESIS", "THE CAMPAIGN CONCEPT", "Celebrating ten years as living creative momentum toward what comes next.")}
       <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:34px;height:755px;align-items:center;">
-        <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:8px 0;">
-          <div style="background:#FFFFFF;border:2px solid {BLUE};border-radius:26px;padding:38px;box-shadow:10px 10px 0 {RED};">
-            <div class="h-ext" style="font-size:12px;color:{RED};margin-bottom:12px;">OFFICIAL CAMPAIGN LINE</div>
-            <div class="h-cond" style="font-size:94px;line-height:0.86;color:#000000;">10 YEARS<br/><span style="color:{BLUE};">IN MOTION.</span></div>
-            <div style="margin:18px 0;">{svg_wave(360, 22, 5, 5, 4)}</div>
-            <p style="font-size:24px;font-weight:700;color:#111111;line-height:1.35;">
+        <div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding:8px 0;">
+          <div style="background:#FFFFFF;border:2px solid {BLUE};border-radius:28px;padding:52px 46px;box-shadow:12px 12px 0 {RED};">
+            <div class="h-ext" style="font-size:12px;color:{RED};margin-bottom:14px;">OFFICIAL CAMPAIGN LINE</div>
+            <div class="h-cond" style="font-size:112px;line-height:0.86;color:#000000;">10 YEARS<br/><span style="color:{BLUE};">IN MOTION.</span></div>
+            <div style="margin:24px 0;">{svg_wave(420, 24, 5, 5, 4.2)}</div>
+            <p style="font-size:27px;font-weight:700;color:#111111;line-height:1.35;">
               “One journey. Countless connections. A new chapter ahead.”
             </p>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
-            <div class="card" style="padding:22px;background:#FFFFFF;">
-              <div class="h-ext" style="font-size:11px;color:{BLUE};margin-bottom:8px;">STORYTELLING PHILOSOPHY</div>
-              <p style="font-size:15px;color:#374151;line-height:1.48;">
-                Rather than treating 10 years like a static museum archive, <strong>“In Motion”</strong> frames the brand as active energy—flowing across boats, valleys, sound stages and friendships.
-              </p>
-            </div>
-            <div class="card" style="padding:22px;background:#FFFFFF;">
-              <div class="h-ext" style="font-size:11px;color:{RED};margin-bottom:8px;">EMOTIONAL PROGRESSION</div>
-              <p style="font-size:15px;color:#374151;line-height:1.48;">
-                Moves deliberately from <strong>Intimate Roots</strong> (21–23 Dec) to <strong>Peak Human Celebration</strong> (24–28 Dec) and finally <strong>Calm Horizon Optimism</strong> (30–31 Dec).
-              </p>
-            </div>
           </div>
         </div>
 
@@ -354,9 +285,9 @@ def build_slides():
           </div>
         </div>
       </div>
-      {slide_footer("05")}
+      {slide_footer("04")}
     </div>'''
-    slides.append(wrap_slide(s05, IVORY))
+    slides.append(wrap_slide(s04, IVORY))
 
     # -------------------------------------------------------------------------
     # SLIDE 06 — THE FOUR EDITORIAL PILLARS
@@ -388,17 +319,17 @@ def build_slides():
         </div>'''
         for pl in PILLARS
     )
-    s06 = f'''<div class="pad-slide">
-      {slide_header("06", "CONTENT ARCHITECTURE", "THE FOUR EDITORIAL PILLARS", "Every December post activates one or more core pillars so the 10-year retrospective builds one coherent narrative.")}
+    s05 = f'''<div class="pad-slide">
+      {slide_header("05", "CONTENT ARCHITECTURE", "THE FOUR EDITORIAL PILLARS", "Every December post activates one or more core pillars so the 10-year retrospective builds one coherent narrative.")}
       <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;height:755px;">
         {pillars_html}
       </div>
-      {slide_footer("06")}
+      {slide_footer("05")}
     </div>'''
-    slides.append(wrap_slide(s06, IVORY))
+    slides.append(wrap_slide(s05, IVORY))
 
     # -------------------------------------------------------------------------
-    # SLIDE 07 — STORYTELLING STRUCTURE (3 PHASES)
+    # SLIDE 06 — STORYTELLING STRUCTURE (3 PHASES)
     # -------------------------------------------------------------------------
     phases_html = "".join(
         f'''<div class="card" style="padding:28px;background:#FFFFFF;border-top:8px solid {ph_item['color']};display:flex;flex-direction:column;justify-content:space-between;">
@@ -429,8 +360,8 @@ def build_slides():
         </div>'''
         for pub in PUBLICATIONS
     )
-    s07 = f'''<div class="pad-slide">
-      {slide_header("07", "THREE-ACT CAMPAIGN ARC", "STORYTELLING STRUCTURE (21–31 DECEMBER)", "Progressive narrative pacing across 11 days: Roots -> Celebration -> Horizon Ahead.")}
+    s06 = f'''<div class="pad-slide">
+      {slide_header("06", "THREE-ACT CAMPAIGN ARC", "STORYTELLING STRUCTURE (21–31 DECEMBER)", "Progressive narrative pacing across 11 days: Roots -> Celebration -> Horizon Ahead.")}
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:24px;height:595px;margin-bottom:20px;">
         {phases_html}
       </div>
@@ -440,12 +371,12 @@ def build_slides():
           {timeline_dots}
         </div>
       </div>
-      {slide_footer("07")}
+      {slide_footer("06")}
     </div>'''
-    slides.append(wrap_slide(s07, IVORY))
+    slides.append(wrap_slide(s06, IVORY))
 
     # -------------------------------------------------------------------------
-    # SLIDE 08 — COMPLETE CONTENT CALENDAR
+    # SLIDE 07 — COMPLETE CONTENT CALENDAR
     # -------------------------------------------------------------------------
     cal_rows = "".join(
         f'''<tr style="background:{'#FFFFFF' if idx % 2 == 0 else '#FAF9F6'};">
@@ -459,8 +390,8 @@ def build_slides():
         </tr>'''
         for idx, pub in enumerate(PUBLICATIONS)
     )
-    s08 = f'''<div class="pad-slide">
-      {slide_header("08", "MASTER PUBLISHING SCHEDULE", "COMPLETE CONTENT CALENDAR (21–31 DEC 2026)", "Aligned verbatim with approved December calendar; Mauritius MUT (UTC+4) times clearly marked for Instagram Insights validation.")}
+    s07 = f'''<div class="pad-slide">
+      {slide_header("07", "MASTER PUBLISHING SCHEDULE", "COMPLETE CONTENT CALENDAR (21–31 DEC 2026)", "Aligned verbatim with approved December calendar; Mauritius MUT (UTC+4) times clearly marked for Instagram Insights validation.")}
       <div class="card" style="padding:18px 22px;background:#FFFFFF;">
         <table class="cal-table">
           <thead>
@@ -484,18 +415,18 @@ def build_slides():
           <strong>*Mauritius (MUT / UTC+4) Publishing Window Note:</strong> Proposed evening &amp; weekend afternoon slots (12:30 / 16:00–18:30 MUT) are strategic recommendations to be validated against @nxtlvl's live Instagram Insights peak-activity chart before scheduling.
         </div>
         <div style="background:{BLUSH_TINT};border:1.5px solid #FBC8C7;border-radius:14px;padding:14px 20px;font-size:14px;color:#7F1D1D;">
-          <strong>Cadence Note:</strong> Fri 25 Dec &amp; Tue 29 Dec are purposefully paused on the Feed grid, giving the 11-day retrospective balanced pacing and production breathing room.
+          <strong>Cadence Note:</strong> Fri 25 Dec &amp; Tue 29 Dec are purposefully paused on the Feed grid, giving the 11-day retrospective balanced pacing and breathing room.
         </div>
       </div>
-      {slide_footer("08")}
+      {slide_footer("07")}
     </div>'''
-    slides.append(wrap_slide(s08, IVORY))
+    slides.append(wrap_slide(s07, IVORY))
 
     # -------------------------------------------------------------------------
-    # SLIDES 09–17 — THE NINE PUBLICATIONS (CAPTION · IDEA/GOAL · REAL IMAGE)
+    # SLIDES 08–16 — THE NINE PUBLICATIONS (CAPTION · IDEA/GOAL · REAL IMAGE)
     # -------------------------------------------------------------------------
     for idx, pub in enumerate(PUBLICATIONS):
-        s_num = f"{9 + idx:02d}"
+        s_num = f"{8 + idx:02d}"
         s_pub = f'''<div class="pad-slide" style="padding:36px 48px 56px;">
           <!-- TOP HEADER BAR -->
           <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px solid #E5E7EB;margin-bottom:18px;">
@@ -601,72 +532,31 @@ def build_slides():
         slides.append(wrap_slide(s_pub, IVORY))
 
     # -------------------------------------------------------------------------
-    # SLIDE 18 — REELS AND VIDEO STRATEGY
-    # -------------------------------------------------------------------------
-    reels_cards = "".join(
-        f'''<div class="card" style="padding:20px;background:#FFFFFF;border-top:6px solid {BLUE if idx != 0 else RED};display:flex;flex-direction:column;justify-content:space-between;">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="badge" style="background:{RED if idx==0 else BLUE};color:#FFF;">{esc(r['num'])}</span>
-              <span style="font-size:12px;font-weight:700;color:#4B5563;">{esc(r['duration'])}</span>
-            </div>
-            <div style="font-size:11px;font-weight:700;color:{BLUE};margin-bottom:4px;">{esc(r['post_ref'])}</div>
-            <h3 class="h-cond" style="font-size:28px;color:#000;margin-bottom:10px;">{esc(r['title'])}</h3>
-            <div style="display:grid;grid-template-columns:145px 1fr;gap:14px;margin-bottom:12px;align-items:center;">
-              <img src="{uri(r['cover_img'])}" style="width:145px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid #D1D5DB;"/>
-              <div style="font-size:12.5px;color:#1F2937;line-height:1.4;">
-                <p style="margin-bottom:6px;"><strong>Hook:</strong> {esc(r['hook'])}</p>
-                <p><strong>Shots:</strong> {esc(r['sequence'])}</p>
-              </div>
-            </div>
-            <div style="font-size:12.5px;color:#111;line-height:1.42;display:flex;flex-direction:column;gap:5px;">
-              <div><strong>On-Screen Text:</strong> {esc(r['onscreen_text'])}</div>
-              <div><strong>Music Direction:</strong> {esc(r['music'])}</div>
-              <div><strong>Rhythm:</strong> {esc(r['rhythm'])}</div>
-              <div><strong>Closing Frame:</strong> {esc(r['closing'])}</div>
-            </div>
-          </div>
-          <div style="margin-top:8px;padding-top:6px;border-top:1px solid #E5E7EB;font-size:11px;font-weight:700;color:#047857;">
-            Safe-Zone Ready: All titles inside 1:1 profile grid crop window.
-          </div>
-        </div>'''
-        for idx, r in enumerate(REELS_DETAIL)
-    )
-    s18 = f'''<div class="pad-slide" style="padding:36px 48px 54px;">
-      {slide_header("18", "MOTION & FORMAT MIX", "REELS AND VIDEO STRATEGY (9-POST ALLOCATION)", "Realistic 11-day split: 3 Hero Reels (Posts 05, 06, 08) · 3 Multi-Image Carousels (Posts 03, 04, 07) · 3 Static Photo Anchors (Posts 01, 02, 09).")}
-      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px;height:755px;">
-        {reels_cards}
-      </div>
-      {slide_footer("18")}
-    </div>'''
-    slides.append(wrap_slide(s18, IVORY))
-
-    # -------------------------------------------------------------------------
-    # SLIDE 19 — VISUAL ART DIRECTION & TYPOGRAPHY SYSTEM
+    # SLIDE 17 — VISUAL ART DIRECTION & TYPOGRAPHY SYSTEM
     # -------------------------------------------------------------------------
     typo_rows_html = ""
     for t_item in TYPOGRAPHY_SYSTEM:
         if "TOMMY" in t_item["font_name"]:
             spec_cls = "h-cond"
-            spec_style = f"font-size:28px;color:{BLUE};line-height:0.95;"
+            spec_style = f"font-size:36px;color:{BLUE};line-height:0.95;"
         elif "MONUMENT" in t_item["font_name"]:
             spec_cls = "h-ext"
-            spec_style = f"font-size:13px;color:{RED};line-height:1.25;"
+            spec_style = f"font-size:15px;color:{RED};line-height:1.25;"
         else:
             spec_cls = ""
-            spec_style = "font-size:14.5px;font-weight:600;color:#111111;line-height:1.3;"
+            spec_style = "font-size:16px;font-weight:600;color:#111111;line-height:1.35;"
         typo_rows_html += f'''
-        <div style="background:{IVORY};border:1px solid #E5E7EB;border-left:6px solid {t_item['color']};border-radius:12px;padding:12px 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;gap:10px;">
-            <span class="h-ext" style="font-size:10px;color:{t_item['color']};">{esc(t_item['font_name'])}</span>
-            <span style="font-size:11px;font-weight:700;color:#4B5563;">{esc(t_item['role'])}</span>
+        <div style="background:{IVORY};border:1px solid #E5E7EB;border-left:7px solid {t_item['color']};border-radius:14px;padding:18px 20px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:10px;">
+            <span class="h-ext" style="font-size:11px;color:{t_item['color']};">{esc(t_item['font_name'])}</span>
+            <span style="font-size:12px;font-weight:700;color:#4B5563;">{esc(t_item['role'])}</span>
           </div>
-          <div class="{spec_cls}" style="{spec_style} margin-bottom:5px;">{esc(t_item['specimen'])}</div>
-          <div style="font-size:12.5px;color:#374151;line-height:1.4;"><strong>Why we use it:</strong> {esc(t_item['why'])}</div>
+          <div class="{spec_cls}" style="{spec_style} margin-bottom:8px;">{esc(t_item['specimen'])}</div>
+          <div style="font-size:14px;color:#374151;line-height:1.48;"><strong>Why we use it:</strong> {esc(t_item['why'])}</div>
         </div>'''
 
-    s19 = f'''<div class="pad-slide">
-      {slide_header("19", "TRANSITIONAL DESIGN SYSTEM", "VISUAL ART DIRECTION & TYPOGRAPHY SYSTEM", "Introducing NXT LVL's future graphic & typographic voice gently across photography-led layouts ahead of January 2027.")}
+    s17 = f'''<div class="pad-slide">
+      {slide_header("17", "TRANSITIONAL DESIGN SYSTEM", "VISUAL ART DIRECTION & TYPOGRAPHY SYSTEM", "Introducing NXT LVL's future graphic & typographic voice gently across photography-led layouts ahead of January 2027.")}
       <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:22px;height:755px;">
         <!-- LEFT COLUMN: BRAND HINTS + 3 APPROVED SHOWROOM DIRECTIONS -->
         <div style="display:flex;flex-direction:column;gap:16px;height:100%;">
@@ -682,7 +572,7 @@ def build_slides():
 
           <div class="card" style="padding:18px 20px;background:#FFFFFF;border-top:5px solid {RED};flex:1;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div class="h-ext" style="font-size:10.5px;color:{RED};margin-bottom:10px;">THREE APPROVED TRANSITIONAL DIRECTIONS &amp; SPECIMEN</div>
+              <div class="h-ext" style="font-size:10.5px;color:{RED};margin-bottom:10px;">THREE APPROVED TRANSITIONAL DIRECTIONS</div>
               <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;align-items:start;">
                 <div>
                   <img src="{uri(art(TRANS_DIR, 'grid_p06.jpg'))}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid #D1D5DB;"/>
@@ -710,32 +600,18 @@ def build_slides():
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: DEDICATED TYPOGRAPHY SYSTEM + WHY WE USE IT + GRID/REEL PREVIEW -->
-        <div style="display:flex;flex-direction:column;gap:16px;height:100%;">
-          <div class="card" style="padding:20px;background:#FFFFFF;border-top:5px solid #000000;display:flex;flex-direction:column;gap:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="h-ext" style="font-size:10.5px;color:#000000;">TYPOGRAPHY WE WILL USE &amp; WHY WE USE IT</span>
-              {svg_wave(120, 14, 4, 3.5, 2.8)}
-            </div>
-            {typo_rows_html}
+        <!-- RIGHT COLUMN: FULL-HEIGHT TYPOGRAPHY SYSTEM + WHY WE USE IT -->
+        <div class="card" style="padding:24px;background:#FFFFFF;border-top:5px solid #000000;display:flex;flex-direction:column;gap:14px;height:100%;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="h-ext" style="font-size:11px;color:#000000;">TYPOGRAPHY WE WILL USE &amp; WHY WE USE IT</span>
+            {svg_wave(140, 16, 4, 3.8, 3.0)}
           </div>
-
-          <div class="card" style="padding:16px 18px;background:#FFFFFF;flex:1;display:grid;grid-template-columns:1fr 196px 110px 110px;gap:14px;align-items:center;">
-            <div>
-              <div class="h-ext" style="font-size:9.5px;color:{BLUE};margin-bottom:8px;">COMPLETE FORMAT SPECIMEN</div>
-              <p style="font-size:13px;color:#374151;line-height:1.45;">
-                Condensed display headings + wide sublabels frame real Mauritian photos cleanly while Suisse Int'l carries readable captions across Grid, Stories &amp; Reels.
-              </p>
-            </div>
-            <img src="{uri(art(TRANS_DIR, 'board_preview.jpg'))}" style="width:196px;height:196px;object-fit:cover;border-radius:10px;border:1px solid #D1D5DB;"/>
-            <img src="{uri(art(TRANS_DIR, 'story_02_teaser.jpg'))}" style="width:110px;height:196px;object-fit:cover;border-radius:10px;border:1px solid #D1D5DB;"/>
-            <img src="{uri(art(TRANS_DIR, 'reel_01_10years.jpg'))}" style="width:110px;height:196px;object-fit:cover;border-radius:10px;border:1px solid #D1D5DB;"/>
-          </div>
+          {typo_rows_html}
         </div>
       </div>
-      {slide_footer("19", "READY FOR OWNER APPROVAL · DECEMBER 2026")}
+      {slide_footer("17", "READY FOR OWNER APPROVAL · DECEMBER 2026")}
     </div>'''
-    slides.append(wrap_slide(s19, IVORY))
+    slides.append(wrap_slide(s17, IVORY))
 
     return "\n".join(slides)
 
