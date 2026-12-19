@@ -68,10 +68,10 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
   const [viewMode, setViewMode] = useState(validModes.includes(initialMode) ? initialMode : 'suite'); // 'suite' | 'phone' | 'grid' | 'comparison' | 'campaign-compare'
   const initFilterParam = initialParams?.get('igFilter');
   const [comparisonFilter, setComparisonFilter] = useState(
-    ['social-suite', 'logo-series', 'image-led-v2', 'all'].includes(initFilterParam) ? initFilterParam : 'all'
-  ); // 'all' | 'social-suite' | 'logo-series' | 'image-led-v2'
+    ['transitional-suite', 'social-suite', 'logo-series', 'image-led-v2', 'all'].includes(initFilterParam) ? initFilterParam : 'all'
+  ); // 'all' | 'transitional-suite' | 'social-suite' | 'logo-series' | 'image-led-v2'
   const [comparisonFormatView, setComparisonFormatView] = useState('grid'); // 'grid' | 'overview' | 'carousel' | 'stories' | 'reels'
-  const [selectorGroup, setSelectorGroup] = useState('all'); // 'all' | 'social-suite' | 'logo-series' | 'image-led-v2'
+  const [selectorGroup, setSelectorGroup] = useState('all'); // 'all' | 'transitional-suite' | 'social-suite' | 'logo-series' | 'image-led-v2'
   const [isSelectorExpanded, setIsSelectorExpanded] = useState(true);
   const [masterBoardFocus, setMasterBoardFocus] = useState('both'); // 'both' | 'overview' | 'grid3x3'
   const [carouselSlideIndices, setCarouselSlideIndices] = useState({});
@@ -244,14 +244,17 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
 
       {/* 2. DIRECTION SELECTOR BAR (Compact so the Master Board stays first above the fold) */}
       {viewMode !== 'comparison' && (() => {
-        const selectorGrids = selectorGroup === 'social-suite'
-          ? visibleGrids.filter((g) => g.isSocialSuite)
+        const selectorGrids = selectorGroup === 'transitional-suite'
+          ? visibleGrids.filter((g) => g.isTransitionalSuite)
+          : selectorGroup === 'social-suite'
+          ? visibleGrids.filter((g) => g.isSocialSuite && !g.isTransitionalSuite)
           : selectorGroup === 'logo-series'
           ? visibleGrids.filter((g) => g.isLogoSeries)
           : selectorGroup === 'image-led-v2'
           ? visibleGrids.filter((g) => g.isImageLedV2)
           : visibleGrids;
-        const suiteCount = visibleGrids.filter((g) => g.isSocialSuite).length;
+        const transCount = visibleGrids.filter((g) => g.isTransitionalSuite).length;
+        const suiteCount = visibleGrids.filter((g) => g.isSocialSuite && !g.isTransitionalSuite).length;
         const logoCount = visibleGrids.filter((g) => g.isLogoSeries).length;
         const imgCount = visibleGrids.filter((g) => g.isImageLedV2).length;
         return (
@@ -265,7 +268,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                   <div className="flex flex-wrap items-center gap-1">
                     {[
                       ['all', `All (${visibleGrids.length})`],
-                      ['social-suite', `★ ${suiteCount} New Suites`],
+                      ['transitional-suite', `★ ${transCount} Transitional`],
+                      ['social-suite', `${suiteCount} Suites`],
                       ['logo-series', `${logoCount} Logo`],
                       ['image-led-v2', `${imgCount} Img-Led X`]
                     ].map(([grpKey, grpLabel]) => (
@@ -278,7 +282,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         }}
                         className={`px-2.5 py-1 rounded-full font-mono text-[10px] font-bold transition-colors ${
                           selectorGroup === grpKey
-                            ? 'bg-[#4076E6] text-white'
+                            ? grpKey === 'transitional-suite' ? 'bg-[#D1211E] text-white' : 'bg-[#4076E6] text-white'
                             : 'bg-neutral-100 text-gray-600 hover:bg-neutral-200 hover:text-black'
                         }`}
                       >
@@ -334,6 +338,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     const idx = visibleGrids.findIndex((g) => g.id === grid.id);
                     const isActive = idx === activeGridIndex;
                     const isSelected = selectedGridId === grid.id;
+                    const isTransitional = Boolean(grid.isTransitionalSuite);
                     const isSocialSuite = Boolean(grid.isSocialSuite);
                     const isLogoSeries = Boolean(grid.isLogoSeries);
                     const isImageLedV2 = Boolean(grid.isImageLedV2);
@@ -345,6 +350,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         className={`group text-left px-2.5 py-2 rounded-lg border transition-all relative cursor-pointer ${
                           isActive
                             ? 'border-[#D1211E] bg-[#FAF9F6] shadow-sm ring-1 ring-[#D1211E]'
+                            : isTransitional
+                            ? 'border-[#D1211E]/40 bg-red-50/30 hover:border-[#D1211E]'
                             : isSocialSuite
                             ? 'border-[#4076E6]/40 bg-blue-50/40 hover:border-[#4076E6]'
                             : isLogoSeries
@@ -367,12 +374,16 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         </button>
 
                         <div className="flex items-center justify-between gap-1 pr-4 mb-0.5">
-                          <span className="font-mono text-[9px] font-bold text-[#4076E6] truncate">
-                            {isSocialSuite ? `★ ${grid.number}` : isLogoSeries ? `★ ${grid.number}` : isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? '★ 10Y' : `DIR ${grid.number}`}
+                          <span className={`font-mono text-[9px] font-bold truncate ${isTransitional ? 'text-[#D1211E]' : 'text-[#4076E6]'}`}>
+                            {isTransitional || isSocialSuite || isLogoSeries || isImageLedV2 ? `★ ${grid.number}` : isAnniversary ? '★ 10Y' : `DIR ${grid.number}`}
                           </span>
                           {isSelected ? (
                             <span className="px-1 py-0.5 bg-[#10B981] text-white rounded text-[8px] font-mono font-bold leading-none">
                               ✓
+                            </span>
+                          ) : isTransitional ? (
+                            <span className="px-1 py-0.5 bg-[#D1211E] text-white rounded text-[7px] font-mono font-bold leading-none">
+                              PHOTO 1ST
                             </span>
                           ) : isSocialSuite ? (
                             <span className="px-1 py-0.5 bg-[#4076E6] text-white rounded text-[7px] font-mono font-bold leading-none">
@@ -451,7 +462,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     <button
                       type="button"
                       onClick={() => {
-                        setComparisonFilter('social-suite');
+                        setComparisonFilter(activeGrid.isTransitionalSuite ? 'transitional-suite' : 'social-suite');
                         setViewMode('comparison');
                       }}
                       className="px-3 py-1.5 rounded-xl border border-black/20 hover:bg-black hover:text-white font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5"
@@ -779,7 +790,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                 </div>
               </section>
 
-              {/* B. INDIVIDUAL FEED POST EXAMPLES & INTERACTIVE CAROUSEL */}
+              {/* B. INDIVIDUAL POST MOCKUPS / FORMAT ARCHETYPES (1080 × 1080) */}
+              {activeGrid.feedExamples && activeGrid.feedExamples.length > 0 ? (
               <section className="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-sm space-y-6">
                 <div>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#4076E6]">
@@ -894,6 +906,52 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                   })}
                 </div>
               </section>
+              ) : (
+              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-sm space-y-6">
+                <div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D1211E]">
+                    DELIVERABLE B // ALL 9 INDIVIDUAL PUBLISHABLE POST MOCKUPS (1080 × 1080)
+                  </span>
+                  <h3 className="text-2xl font-black uppercase text-black font-sans">
+                    All 9 Individual Feed Posts at Full Presentation Detail
+                  </h3>
+                  <p className="text-xs text-gray-600 mt-1">
+                    Each post uses the exact same single-source 1080×1080 artwork shown in the 3×3 Master Board above, paired with its non-repeating documentary placeholder tag and caption.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {activeGrid.posts.map((post) => (
+                    <div
+                      key={`${post.id}-full`}
+                      onClick={() => setSelectedPost({ ...post, _grid: activeGrid })}
+                      className="bg-[#FAF9F6] rounded-2xl border border-black/10 overflow-hidden cursor-pointer hover:shadow-md transition-all flex flex-col"
+                    >
+                      <div className="aspect-square bg-white">
+                        <InstagramPostTile post={resolvePostArtwork(post, activeGrid, { useExactSlideCrops })} />
+                      </div>
+                      <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 text-[10px] font-mono mb-1">
+                            <span className="font-bold text-[#4076E6]">{post.pillar}</span>
+                            <span className="text-gray-400">POST 0{post.gridPosition} / 09</span>
+                          </div>
+                          <h4 className="font-condensed font-black text-lg uppercase leading-tight text-black">
+                            {post.headline}
+                          </h4>
+                          <p className="text-xs text-gray-600 mt-1 line-clamp-2">{post.caption}</p>
+                        </div>
+                        {post.isPlaceholder && (
+                          <div className="flex items-center gap-1.5 text-[10px] font-mono text-amber-800 bg-amber-50 border border-amber-200/80 rounded px-2 py-1 mt-2">
+                            <Camera className="w-3 h-3 text-amber-700 shrink-0" />
+                            <span className="truncate font-semibold">{post.placeholderTag}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+              )}
 
               {/* C & D. INSTAGRAM STORIES & REELS COVERS (1080×1920) */}
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
@@ -1497,11 +1555,14 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
 
         {/* VIEW MODE 3: COMPARISON MATRIX */}
         {viewMode === 'comparison' && (() => {
-          const socialSuiteCount = visibleGrids.filter(g => g.isSocialSuite).length;
+          const transCount = visibleGrids.filter(g => g.isTransitionalSuite).length;
+          const socialSuiteCount = visibleGrids.filter(g => g.isSocialSuite && !g.isTransitionalSuite).length;
           const logoCount = visibleGrids.filter(g => g.isLogoSeries).length;
           const imageLedCount = visibleGrids.filter(g => g.isImageLedV2).length;
-          const baseFiltered = comparisonFilter === 'social-suite'
-            ? visibleGrids.filter(g => g.isSocialSuite)
+          const baseFiltered = comparisonFilter === 'transitional-suite'
+            ? visibleGrids.filter(g => g.isTransitionalSuite)
+            : comparisonFilter === 'social-suite'
+            ? visibleGrids.filter(g => g.isSocialSuite && !g.isTransitionalSuite)
             : comparisonFilter === 'logo-series'
             ? visibleGrids.filter(g => g.isLogoSeries)
             : comparisonFilter === 'image-led-v2'
@@ -1517,14 +1578,26 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                   EXECUTIVE SELECTION · SINGLE-SOURCE ARTWORK PARITY
                 </span>
                 <h3 className="text-3xl font-black uppercase text-[#000000] font-sans">
-                  Compare {comparisonFilter === 'social-suite' || comparisonFormatView !== 'grid' ? `${comparisonGrids.length} Social Communication Directions` : `All ${visibleGrids.length} Creative Directions`}
+                  Compare {comparisonFilter === 'transitional-suite' ? `${comparisonGrids.length} Transitional Photo-First Directions` : comparisonFilter === 'social-suite' || comparisonFormatView !== 'grid' ? `${comparisonGrids.length} Social Communication Directions` : `All ${visibleGrids.length} Creative Directions`}
                 </h3>
                 <p className="text-sm text-gray-700">
-                  Every thumbnail displays the exact same single-source file rendered in the Suite Explorer, Phone Mockup, Flat Grid, and Inspector Modal.
+                  Every thumbnail displays the exact same single-source file rendered in the Master Boards, Phone Mockup, Flat Grid, and Inspector Modal.
                 </p>
 
                 {/* Collection Filter Bar */}
                 <div className="inline-flex flex-wrap items-center justify-center gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setComparisonFilter('transitional-suite')}
+                    className={`px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5 ${
+                      comparisonFilter === 'transitional-suite'
+                        ? 'bg-[#D1211E] text-white shadow-sm'
+                        : 'bg-red-50 text-[#D1211E] border border-[#D1211E]/35 hover:bg-[#D1211E] hover:text-white'
+                    }`}
+                  >
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>{transCount} Transitional (Photo-First)</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setComparisonFilter('social-suite')}
@@ -1535,7 +1608,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     }`}
                   >
                     <Compass className="w-3.5 h-3.5" />
-                    <span>{socialSuiteCount} New Social Art Directions</span>
+                    <span>{socialSuiteCount} Editorial Studio Suites</span>
                   </button>
                   <button
                     type="button"
@@ -1564,7 +1637,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{logoCount} Official Logo Campaigns</span>
+                    <span>{logoCount} Official Logo</span>
                   </button>
                   <button
                     type="button"
@@ -1579,12 +1652,12 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{imageLedCount} Image-Led X Campaigns</span>
+                    <span>{imageLedCount} Image-Led X</span>
                   </button>
                 </div>
 
-                {/* Format Comparison Bar for the 5 Social Art Directions */}
-                {socialSuiteCount > 0 && (
+                {/* Format Comparison Bar */}
+                {(transCount > 0 || socialSuiteCount > 0) && (
                   <div className="pt-2">
                     <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-black/15 shadow-xs">
                       <span className="text-[10px] font-mono font-bold text-gray-400 uppercase px-2">
@@ -1593,7 +1666,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       {[
                         ['grid', '3×3 Grid'],
                         ['overview', 'Overview Boards'],
-                        ['carousel', 'Feed & Carousel'],
+                        ['carousel', 'Feed / Key Posts'],
                         ['stories', 'Stories (9:16)'],
                         ['reels', 'Reels Covers (9:16)']
                       ].map(([fmtKey, fmtLabel]) => (
@@ -1602,7 +1675,9 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                           type="button"
                           onClick={() => {
                             setComparisonFormatView(fmtKey);
-                            if (fmtKey !== 'grid') setComparisonFilter('social-suite');
+                            if (fmtKey !== 'grid' && comparisonFilter !== 'transitional-suite' && comparisonFilter !== 'social-suite') {
+                              setComparisonFilter(transCount > 0 ? 'transitional-suite' : 'social-suite');
+                            }
                           }}
                           className={`px-3 py-1 rounded-lg font-mono text-[11px] font-bold transition-all ${
                             comparisonFormatView === fmtKey
@@ -1751,9 +1826,9 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                             </div>
                           ))}
                         </div>
-                      ) : comparisonFormatView === 'carousel' && grid.feedExamples ? (
-                        <div className="grid grid-cols-3 gap-1 bg-neutral-200 p-1 rounded-xl mb-3.5 aspect-[3/2]">
-                          {[
+                      ) : comparisonFormatView === 'carousel' && (grid.feedExamples || grid.isTransitionalSuite) ? (
+                        <div className={`grid grid-cols-3 gap-1 bg-neutral-200 p-1 rounded-xl mb-3.5 ${grid.feedExamples ? 'aspect-[3/2]' : 'aspect-[3/1]'}`}>
+                          {(grid.feedExamples ? [
                             ...((grid.feedExamples.find((e) => e.slides)?.slides || []).map((s, si) => ({
                               key: `c-${si}`,
                               url: s,
@@ -1764,7 +1839,11 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                               url: e.tileImage,
                               title: e.formatType
                             }))
-                          ].map((item, kIdx) => (
+                          ] : [grid.posts[0], grid.posts[4], grid.posts[5] || grid.posts[8]].map((p) => ({
+                            key: p.id,
+                            url: p.tileImage,
+                            title: p.headline
+                          }))).map((item, kIdx) => (
                             <div
                               key={item.key}
                               onClick={() => setSelectedPost({
@@ -1777,7 +1856,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                                 isPlaceholder: true,
                                 placeholderTag: item.title,
                                 caption: `${grid.name} — ${item.title}`,
-                                _totalOverride: 6,
+                                _totalOverride: grid.feedExamples ? 6 : 3,
                                 _grid: grid
                               })}
                               className="aspect-square rounded overflow-hidden cursor-pointer bg-white hover:ring-2 hover:ring-[#4076E6]"

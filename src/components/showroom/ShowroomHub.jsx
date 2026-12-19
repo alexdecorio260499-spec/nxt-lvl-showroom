@@ -221,10 +221,10 @@ export default function ShowroomHub({
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-                5 New Social Media Art Directions + 3×3 Instagram Grid Suite
+                Transitional Photo-First Directions + Complete Social Suite
               </h3>
               <p className="text-xs text-gray-300 leading-relaxed">
-                Presenting 5 bright, editorial social communication systems built exclusively from NXT LVL’s official logo geometry and palette: <strong>The Creative Journal</strong>, <strong>Colour in Motion</strong>, <strong>The Culture Edit</strong>, <strong>The Playground</strong>, and <strong>Human Connections</strong> — complete with 3×3 grids, carousels, Stories, Reels covers, and overview boards.
+                Explore the 5 new <strong>Transitional Image-First Directions</strong> (<em>The Editorial Layer</em>, <em>The Organic Frame</em>, <em>The Visual Signature</em>, <em>The Colour Accent</em>, <em>The Documentary Story</em>) alongside our 5 Studio Suites, Official Logo grids, 3×3 grids, 9:16 Stories &amp; Reels covers.
               </p>
             </div>
             <button
