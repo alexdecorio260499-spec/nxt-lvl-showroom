@@ -34,3 +34,8 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Local Python generator deps & cache
+deliverables/deck-source/_pydeps/
+__pycache__/
+*.pyc
