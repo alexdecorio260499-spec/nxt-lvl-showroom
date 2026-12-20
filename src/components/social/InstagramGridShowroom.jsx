@@ -29,10 +29,12 @@ import {
   Layers,
   Image as ImageIcon,
   Trash2,
-  RotateCcw
+  RotateCcw,
+  Download
 } from 'lucide-react';
 import DeleteConfirmModal from '../common/DeleteConfirmModal.jsx';
 import Post01ComparisonSection from './Post01ComparisonSection.jsx';
+import OwnerExportModal from './OwnerExportModal.jsx';
 import { 
   WavyArmDivider, 
   RadiatingSpikesBurst, 
@@ -82,7 +84,8 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
   const [showBoardModal, setShowBoardModal] = useState(initialParams?.get('igBoard') === 'master');
   const [showPresentationModal, setShowPresentationModal] = useState(initialParams?.get('igBoard') === 'presentation');
   const [customLightbox, setCustomLightbox] = useState(null);
-  const [inspectorVariant, setInspectorVariant] = useState('single');
+  const [ownerExportState, setOwnerExportState] = useState({ isOpen: false, variant: 'compact8' });
+  const [inspectorVariant, setInspectorVariant] = useState('single'); // 'single' | 'compact8' | 'full15'
   const [inspectorCarouselIdx, setInspectorCarouselIdx] = useState(0);
   const [copiedCaption, setCopiedCaption] = useState(false);
   const [useExactSlideCrops, setUseExactSlideCrops] = useState(true);
@@ -662,17 +665,20 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
           );
         })()}
 
-        {/* POST 01 COMPARISON: SINGLE STATIC PHOTO vs. 15-SLIDE ARCHIVE CAROUSEL */}
+        {/* POST 01 COMPARISON: SINGLE STATIC PHOTO vs. 8-SLIDE & 15-SLIDE ARCHIVE CAROUSEL */}
         {(viewMode === 'suite' || viewMode === 'grid') && activeGrid?.post01Comparison && (
           <Post01ComparisonSection
             comparison={activeGrid.post01Comparison}
             onOpenLightbox={(payload) => setCustomLightbox(payload)}
-            onInspectSlide={(slide, slides) => {
+            onOpenOwnerExport={(variantKey) =>
+              setOwnerExportState({ isOpen: true, variant: variantKey || 'compact8' })
+            }
+            onInspectSlide={(slide, slides, lenKey) => {
               const p01 = activeGrid.posts?.[0];
               if (!p01) return;
               openPostInspector(
                 { ...p01, _grid: activeGrid },
-                'carousel',
+                lenKey === 'full15' ? 'full15' : 'compact8',
                 Math.max(0, slides.findIndex((x) => x.slideNumber === slide.slideNumber))
               );
             }}
@@ -2242,9 +2248,14 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
         const modalGrid = selectedPost._grid || activeGrid;
         const resolvedModalPost = resolvePostArtwork(selectedPost, modalGrid, { useExactSlideCrops });
         const hasP01Comparison = Boolean(modalGrid?.post01Comparison && selectedPost.gridPosition === 1);
-        const compSlides = modalGrid?.post01Comparison?.optionB?.slides || [];
-        const activeCompSlide = compSlides[inspectorCarouselIdx] || compSlides[0];
-        const showingCarouselInModal = hasP01Comparison && inspectorVariant === 'carousel' && activeCompSlide;
+        const compSlides =
+          inspectorVariant === 'full15'
+            ? (modalGrid?.post01Comparison?.optionBFull?.slides || [])
+            : (modalGrid?.post01Comparison?.optionB?.slides || []);
+        const safeModalSlideIdx = compSlides.length ? Math.min(inspectorCarouselIdx, compSlides.length - 1) : 0;
+        const activeCompSlide = compSlides[safeModalSlideIdx] || compSlides[0];
+        const showingCarouselInModal =
+          hasP01Comparison && (inspectorVariant === 'compact8' || inspectorVariant === 'full15') && activeCompSlide;
         return (
           <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSelectedPost(null)}>
             <div
@@ -2252,7 +2263,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
+              <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold" style={{ backgroundColor: `${selectedPost.pillarColor}15`, color: selectedPost.pillarColor }}>
                     {selectedPost.pillar}
@@ -2261,28 +2272,56 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     {modalGrid.shortName || modalGrid.name} · ITEM {String(selectedPost.gridPosition).padStart(2, '0')} / {String(selectedPost._totalOverride || modalGrid.posts.length).padStart(2, '0')}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   {hasP01Comparison && (
-                    <div className="inline-flex bg-[#FAF9F6] p-1 rounded-lg border border-black/15">
+                    <>
+                      <div className="inline-flex bg-[#FAF9F6] p-1 rounded-lg border border-black/15">
+                        <button
+                          type="button"
+                          onClick={() => setInspectorVariant('single')}
+                          className={`px-2 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
+                            inspectorVariant === 'single' ? 'bg-black text-white' : 'text-gray-600 hover:text-black'
+                          }`}
+                        >
+                          Option A
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInspectorVariant('compact8');
+                            setInspectorCarouselIdx(0);
+                          }}
+                          className={`px-2 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
+                            inspectorVariant === 'compact8' ? 'bg-[#D1211E] text-white' : 'text-gray-600 hover:text-black'
+                          }`}
+                        >
+                          8 Slides
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInspectorVariant('full15');
+                            setInspectorCarouselIdx(0);
+                          }}
+                          className={`px-2 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
+                            inspectorVariant === 'full15' ? 'bg-[#4076E6] text-white' : 'text-gray-600 hover:text-black'
+                          }`}
+                        >
+                          15 Slides
+                        </button>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => setInspectorVariant('single')}
-                        className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
-                          inspectorVariant === 'single' ? 'bg-black text-white' : 'text-gray-600 hover:text-black'
-                        }`}
+                        onClick={() => {
+                          setOwnerExportState({ isOpen: true, variant: inspectorVariant });
+                          setSelectedPost(null);
+                        }}
+                        className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-[10px] font-bold uppercase flex items-center gap-1"
                       >
-                        Option A · Single
+                        <Download className="w-3 h-3" />
+                        <span>Export Owner</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setInspectorVariant('carousel')}
-                        className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
-                          inspectorVariant === 'carousel' ? 'bg-[#4076E6] text-white' : 'text-gray-600 hover:text-black'
-                        }`}
-                      >
-                        Option B · 15 Carousel
-                      </button>
-                    </div>
+                    </>
                   )}
                   <button
                     onClick={() => setSelectedPost(null)}
@@ -2295,7 +2334,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
 
               {/* Modal Body */}
               <div className="p-6 overflow-y-auto space-y-5">
-                {/* Preview Box (Uses Single Source of Truth or Option B 15-Slide Carousel) */}
+                {/* Preview Box (Uses Single Source of Truth or Option B Carousel) */}
                 {showingCarouselInModal ? (
                   <div className="space-y-3">
                     <div className="relative w-full max-w-sm mx-auto aspect-square rounded-xl overflow-hidden shadow-lg border border-black/10 bg-white">
@@ -2326,7 +2365,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                           type="button"
                           onClick={() => setInspectorCarouselIdx(i)}
                           className={`px-2 py-1 rounded text-[10px] font-mono font-bold transition-colors ${
-                            i === inspectorCarouselIdx ? 'bg-[#D1211E] text-white' : 'bg-neutral-100 text-gray-700 hover:bg-neutral-200'
+                            i === safeModalSlideIdx ? 'bg-[#D1211E] text-white' : 'bg-neutral-100 text-gray-700 hover:bg-neutral-200'
                           }`}
                         >
                           {String(sl.slideNumber).padStart(2, '0')}
@@ -2587,6 +2626,15 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
           </div>
         </div>
       )}
+
+      {/* Owner Confirmation Mockup Exporter Modal */}
+      <OwnerExportModal
+        isOpen={ownerExportState.isOpen}
+        onClose={() => setOwnerExportState((prev) => ({ ...prev, isOpen: false }))}
+        comparison={activeGrid?.post01Comparison}
+        initialVariant={ownerExportState.variant}
+        defaultCaption={activeGrid?.posts?.[0]?.caption || ''}
+      />
 
       {/* Delete Confirmation Modal for Grids */}
       <DeleteConfirmModal

@@ -216,17 +216,17 @@ export default function ShowroomHub({
               <div className="space-y-2 max-w-2xl">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2.5 py-0.5 bg-[#D1211E] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded">
-                    NEW POST 01 CAROUSEL MOCKUPS ADDED
+                    OPTION B · 8-SLIDE TIGHT EDIT + OWNER EXPORT
                   </span>
                   <span className="text-xs font-mono text-[#4076E6] font-bold">
-                    OPTION A SINGLE vs. OPTION B 15-SLIDE ARCHIVE CAROUSEL
+                    8-SLIDE RECOMMENDED CUT · 15-SLIDE ARCHIVE · OWNER SIGN-OFF PACKAGE
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-                  Transitional Photo-First Directions + Post 01 Comparison Suite
+                  Transitional Photo-First Directions + Post 01 Comparison &amp; Owner Export
                 </h3>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Explore the 5 new <strong>Transitional Image-First Directions</strong> (<em>The Editorial Layer</em> featuring the new <strong>15-Slide Post 01 Archive Carousel</strong> vs. Single Photo comparison, plus <em>The Organic Frame</em>, <em>The Visual Signature</em>, <em>The Colour Accent</em> &amp; <em>The Documentary Story</em>).
+                  Explore the curated <strong>8-Slide Tight Edit</strong> (plus the full 15-slide Option B archive &amp; Single Option A comparison) and export an instant PNG confirmation board, PDF approval sheet, or publish-ready ZIP package for the owner.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
@@ -255,11 +255,11 @@ export default function ShowroomHub({
             >
               {[
                 { label: 'Option A · Single', src: '/assets/instagram/transitional/editorial_layer/grid_p01.jpg' },
-                { label: 'Slide 01 · Cover', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_01.jpg' },
-                { label: 'Slide 04 · Rooms', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_04.jpg' },
-                { label: 'Slide 09 · Horizons', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_09.jpg' },
-                { label: 'Slide 12 · Panorama', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_12.jpg' },
-                { label: 'Slide 15 · Finale', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_15.jpg' }
+                { label: '01/08 · Cover', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_01.jpg' },
+                { label: '03/08 · Craft', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_03.jpg' },
+                { label: '05/08 · Energy', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_05.jpg' },
+                { label: '06/08 · Panorama', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_06.jpg' },
+                { label: '08/08 · Finale', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_08.jpg' }
               ].map((thumb) => (
                 <div key={thumb.label} className="rounded-xl overflow-hidden bg-white/5 border border-white/15 group-hover:border-[#4076E6] transition-colors">
                   <div className="aspect-square overflow-hidden">

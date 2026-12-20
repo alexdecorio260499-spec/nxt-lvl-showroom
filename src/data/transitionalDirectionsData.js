@@ -399,6 +399,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
     ),
     post01Comparison: {
       comparisonBoard: '/assets/instagram/transitional/editorial_layer/post_01_single_vs_carousel_comparison.png',
+      shortBoard: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_slides_board.png',
       allSlidesBoard: '/assets/instagram/transitional/editorial_layer/post_01_carousel_all_15_slides_board.png',
       optionA: {
         label: 'Option A · Single Photo',
@@ -409,7 +410,77 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
         summary: 'Single static post using the 8 Feb 2017 IMPOSSIBLE IS NOTHING Facebook archive DJ silhouette photograph.'
       },
       optionB: {
-        label: 'Option B · 15-Slide Carousel',
+        label: 'Option B · 8-Slide Tight Edit',
+        title: '10 Years in the Making — 8-Slide Tight Edit',
+        slides: [
+          {
+            slideNumber: 1,
+            kicker: '01 // THE BEGINNING',
+            headline: '10 YEARS IN THE MAKING.',
+            note: 'Cobalt indoor DJ hall & beaming blue lights (Cover)',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_01.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_10.jpg'
+          },
+          {
+            slideNumber: 2,
+            kicker: 'WHERE IT ALL STARTED',
+            headline: 'IT STARTED WITH CONVERSATIONS.',
+            note: 'Friends on red cubes in twilight field',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_02.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_04.jpg'
+          },
+          {
+            slideNumber: 3,
+            kicker: '03 // PURE INTUITION',
+            headline: 'BORROWED CABLES & HONEST CRAFT.',
+            note: 'Close-up DJ hands on Allen & Heath mixer & cables',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_03.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_11.jpg'
+          },
+          {
+            slideNumber: 4,
+            kicker: '04 // EARLY ROOMS',
+            headline: 'SMALL ROOMS. BIG CONVICTION.',
+            note: 'B&W mezzanine overhead booth & diagonal beam',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_04.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_12.jpg'
+          },
+          {
+            slideNumber: 5,
+            kicker: '05 // PURE ENERGY',
+            headline: 'MOMENTS SHOULD NEVER FEEL ORDINARY.',
+            note: 'Rainbow prism stage rays silhouette',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_05.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_08.jpg'
+          },
+          {
+            slideNumber: 6,
+            kicker: '06 // PURE CONNECTION',
+            headline: 'BUILT BY EVERY SINGLE SMILE.',
+            note: 'Full uncropped panoramic tent celebration framed on Ivory mat',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_06.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_02.jpg'
+          },
+          {
+            slideNumber: 7,
+            kicker: '07 // SUNLIT SESSIONS',
+            headline: 'DAYS UNDER PALM SHADOWS.',
+            note: 'Daylight tropical beach gathering',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_07.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_01.jpg'
+          },
+          {
+            slideNumber: 8,
+            kicker: 'A NEW CHAPTER AHEAD',
+            headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
+            note: 'Golden sunset boat booth hands raised finale + CTA',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_08.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
+          }
+        ]
+      },
+      optionBFull: {
+        label: 'Option B · 15-Slide Full Archive',
         title: '10 Years in the Making — 15-Slide Archive Carousel',
         slides: [
           {
