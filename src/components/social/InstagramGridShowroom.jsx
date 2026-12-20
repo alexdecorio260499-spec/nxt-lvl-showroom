@@ -8,6 +8,7 @@ import {
   Smartphone, 
   LayoutGrid, 
   Columns3, 
+  Columns2,
   CheckCircle2, 
   ArrowLeft, 
   Share2, 
@@ -31,6 +32,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import DeleteConfirmModal from '../common/DeleteConfirmModal.jsx';
+import Post01ComparisonSection from './Post01ComparisonSection.jsx';
 import { 
   WavyArmDivider, 
   RadiatingSpikesBurst, 
@@ -79,8 +81,36 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
   const [selectedPost, setSelectedPost] = useState(null);
   const [showBoardModal, setShowBoardModal] = useState(initialParams?.get('igBoard') === 'master');
   const [showPresentationModal, setShowPresentationModal] = useState(initialParams?.get('igBoard') === 'presentation');
+  const [customLightbox, setCustomLightbox] = useState(null);
+  const [inspectorVariant, setInspectorVariant] = useState('single');
+  const [inspectorCarouselIdx, setInspectorCarouselIdx] = useState(0);
   const [copiedCaption, setCopiedCaption] = useState(false);
   const [useExactSlideCrops, setUseExactSlideCrops] = useState(true);
+
+  useEffect(() => {
+    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    if (params?.get('section') === 'post01') {
+      const idx = visibleGrids.findIndex((g) => g.id === 'dir-trans-01-editorial-layer');
+      if (idx >= 0) setActiveGridIndex(idx);
+      setViewMode('suite');
+      setTimeout(() => {
+        document.getElementById('post01-comparison-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 180);
+    }
+  }, []);
+
+  useEffect(() => {
+    setInspectorVariant(selectedPost?._defaultVariant || 'single');
+    setInspectorCarouselIdx(selectedPost?._defaultSlideIdx || 0);
+  }, [selectedPost]);
+
+  const openPostInspector = (postPayload, variant = 'single', slideIdx = 0) => {
+    setSelectedPost({
+      ...postPayload,
+      _defaultVariant: variant,
+      _defaultSlideIdx: slideIdx
+    });
+  };
 
   const stepCarouselSlide = (key, total, delta) => {
     setCarouselSlideIndices((prev) => {
@@ -425,7 +455,23 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     <span className="text-[11px] font-mono font-bold text-[#4076E6] uppercase">
                       {activeGrid.creativeTerritory || activeGrid.subtitle}
                     </span>
-                    {activeGrid.isSocialSuite && (
+                    {activeGrid.post01Comparison && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setViewMode('suite');
+                        setTimeout(() => {
+                          document.getElementById('post01-comparison-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 80);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-[#D1211E] hover:bg-black text-white font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5 shadow-sm"
+                    >
+                      <Columns2 className="w-3.5 h-3.5" />
+                      <span>Post 01: Single vs. 15 Carousel</span>
+                    </button>
+                  )}
+
+                  {activeGrid.isSocialSuite && (
                       <span className="px-2 py-0.5 bg-amber-100 text-amber-900 font-mono text-[10px] font-bold rounded uppercase inline-flex items-center gap-1">
                         <Camera className="w-3 h-3" /> Placeholders
                       </span>
@@ -456,6 +502,22 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         </button>
                       ))}
                     </div>
+                  )}
+
+                  {activeGrid.post01Comparison && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setViewMode('suite');
+                        setTimeout(() => {
+                          document.getElementById('post01-comparison-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 80);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-[#D1211E] hover:bg-black text-white font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5 shadow-sm"
+                    >
+                      <Columns2 className="w-3.5 h-3.5" />
+                      <span>Post 01: Single vs. 15 Carousel</span>
+                    </button>
                   )}
 
                   {activeGrid.isSocialSuite && (
@@ -599,6 +661,23 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
             </section>
           );
         })()}
+
+        {/* POST 01 COMPARISON: SINGLE STATIC PHOTO vs. 15-SLIDE ARCHIVE CAROUSEL */}
+        {(viewMode === 'suite' || viewMode === 'grid') && activeGrid?.post01Comparison && (
+          <Post01ComparisonSection
+            comparison={activeGrid.post01Comparison}
+            onOpenLightbox={(payload) => setCustomLightbox(payload)}
+            onInspectSlide={(slide, slides) => {
+              const p01 = activeGrid.posts?.[0];
+              if (!p01) return;
+              openPostInspector(
+                { ...p01, _grid: activeGrid },
+                'carousel',
+                Math.max(0, slides.findIndex((x) => x.slideNumber === slide.slideNumber))
+              );
+            }}
+          />
+        )}
 
         {/* VIEW MODE 0: FULL ART DIRECTION SUITE (Strategy Specs + 3×3 Explorer, 6 Feed Examples w/ Carousel, Stories & Safe-Crop Reels) */}
         {viewMode === 'suite' && (() => {
@@ -1144,7 +1223,23 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {activeGrid.isSocialSuite && (
+                      {activeGrid.post01Comparison && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setViewMode('suite');
+                        setTimeout(() => {
+                          document.getElementById('post01-comparison-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 80);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-[#D1211E] hover:bg-black text-white font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5 shadow-sm"
+                    >
+                      <Columns2 className="w-3.5 h-3.5" />
+                      <span>Post 01: Single vs. 15 Carousel</span>
+                    </button>
+                  )}
+
+                  {activeGrid.isSocialSuite && (
                         <button
                           type="button"
                           onClick={() => setViewMode('suite')}
@@ -2146,6 +2241,10 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
       {selectedPost && (() => {
         const modalGrid = selectedPost._grid || activeGrid;
         const resolvedModalPost = resolvePostArtwork(selectedPost, modalGrid, { useExactSlideCrops });
+        const hasP01Comparison = Boolean(modalGrid?.post01Comparison && selectedPost.gridPosition === 1);
+        const compSlides = modalGrid?.post01Comparison?.optionB?.slides || [];
+        const activeCompSlide = compSlides[inspectorCarouselIdx] || compSlides[0];
+        const showingCarouselInModal = hasP01Comparison && inspectorVariant === 'carousel' && activeCompSlide;
         return (
           <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSelectedPost(null)}>
             <div
@@ -2162,38 +2261,105 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                     {modalGrid.shortName || modalGrid.name} · ITEM {String(selectedPost.gridPosition).padStart(2, '0')} / {String(selectedPost._totalOverride || modalGrid.posts.length).padStart(2, '0')}
                   </span>
                 </div>
-                <button
-                  onClick={() => setSelectedPost(null)}
-                  className="p-1 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  {hasP01Comparison && (
+                    <div className="inline-flex bg-[#FAF9F6] p-1 rounded-lg border border-black/15">
+                      <button
+                        type="button"
+                        onClick={() => setInspectorVariant('single')}
+                        className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
+                          inspectorVariant === 'single' ? 'bg-black text-white' : 'text-gray-600 hover:text-black'
+                        }`}
+                      >
+                        Option A · Single
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setInspectorVariant('carousel')}
+                        className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
+                          inspectorVariant === 'carousel' ? 'bg-[#4076E6] text-white' : 'text-gray-600 hover:text-black'
+                        }`}
+                      >
+                        Option B · 15 Carousel
+                      </button>
+                    </div>
+                  )}
+                  <button
+                    onClick={() => setSelectedPost(null)}
+                    className="p-1 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
 
               {/* Modal Body */}
               <div className="p-6 overflow-y-auto space-y-5">
-                {/* Preview Box (Uses Single Source of Truth) */}
-                <div className={`w-full mx-auto rounded-xl overflow-hidden shadow-lg border border-black/10 ${selectedPost.aspectClass || 'max-w-sm aspect-square'}`}>
-                  {selectedPost.aspectClass ? (
-                    <img src={resolvedModalPost.tileImage} alt={selectedPost.headline} className="w-full h-full object-cover" />
-                  ) : (
-                    <InstagramPostTile post={resolvedModalPost} />
-                  )}
-                </div>
+                {/* Preview Box (Uses Single Source of Truth or Option B 15-Slide Carousel) */}
+                {showingCarouselInModal ? (
+                  <div className="space-y-3">
+                    <div className="relative w-full max-w-sm mx-auto aspect-square rounded-xl overflow-hidden shadow-lg border border-black/10 bg-white">
+                      <img
+                        src={activeCompSlide.image}
+                        alt={activeCompSlide.headline}
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setInspectorCarouselIdx((prev) => (prev - 1 + compSlides.length) % compSlides.length)}
+                        className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 border border-black/20 flex items-center justify-center shadow-md hover:bg-black hover:text-white"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setInspectorCarouselIdx((prev) => (prev + 1) % compSlides.length)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 border border-black/20 flex items-center justify-center shadow-md hover:bg-black hover:text-white"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap justify-center gap-1">
+                      {compSlides.map((sl, i) => (
+                        <button
+                          key={sl.slideNumber}
+                          type="button"
+                          onClick={() => setInspectorCarouselIdx(i)}
+                          className={`px-2 py-1 rounded text-[10px] font-mono font-bold transition-colors ${
+                            i === inspectorCarouselIdx ? 'bg-[#D1211E] text-white' : 'bg-neutral-100 text-gray-700 hover:bg-neutral-200'
+                          }`}
+                        >
+                          {String(sl.slideNumber).padStart(2, '0')}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="text-center text-xs text-gray-700">
+                      <strong className="text-[#4076E6] font-mono">{activeCompSlide.kicker}</strong> · {activeCompSlide.headline} — {activeCompSlide.note}
+                    </div>
+                  </div>
+                ) : (
+                  <div className={`w-full mx-auto rounded-xl overflow-hidden shadow-lg border border-black/10 ${selectedPost.aspectClass || 'max-w-sm aspect-square'}`}>
+                    {selectedPost.aspectClass ? (
+                      <img src={resolvedModalPost.tileImage} alt={selectedPost.headline} className="w-full h-full object-cover" />
+                    ) : (
+                      <InstagramPostTile post={resolvedModalPost} />
+                    )}
+                  </div>
+                )}
 
                 {/* Master Asset Metadata Bar */}
-                {resolvedModalPost.tileImage && (
+                {(showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage) && (
                   <div className="p-3 rounded-xl bg-neutral-50 border border-black/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                     <div>
                       <span className="text-[10px] font-bold uppercase text-gray-400 block">
                         SINGLE-SOURCE {selectedPost.aspectClass ? '1080×1920' : '1080×1080'} MASTER ASSET
                       </span>
                       <span className="text-[11px] font-bold text-black break-all">
-                        {resolvedModalPost.tileImage}
+                        {showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage}
                       </span>
                     </div>
                     <a
-                      href={resolvedModalPost.tileImage}
+                      href={showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage}
                       target="_blank"
                       rel="noreferrer"
                       className="px-3 py-1.5 rounded-lg bg-[#4076E6] text-white text-[11px] font-bold uppercase hover:bg-[#D1211E] transition-colors shrink-0"
@@ -2364,6 +2530,59 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               <p className="text-xs font-mono text-gray-600 text-center">
                 Concept presentation sheet pairing the NXT LVL official logo translation strategy, 9-post storytelling narrative, and full 3×3 grid preview.
               </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Generic High-Res Comparison / Carousel Board Lightbox Modal */}
+      {customLightbox && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setCustomLightbox(null)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-6xl w-full overflow-hidden shadow-2xl border border-white/20 flex flex-col max-h-[94vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
+              <div>
+                <span className="text-[10px] font-mono font-bold uppercase text-[#D1211E] block">
+                  {customLightbox.badge}
+                </span>
+                <h4 className="font-sans font-black text-lg uppercase text-black">
+                  {customLightbox.title}
+                </h4>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={customLightbox.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-[#4076E6] text-white text-xs font-mono font-bold hover:bg-[#D1211E] transition-colors"
+                >
+                  Open Original Image ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setCustomLightbox(null)}
+                  className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 hover:text-black"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="p-4 sm:p-6 overflow-y-auto bg-[#FAF9F6] flex flex-col items-center gap-3">
+              <img
+                src={customLightbox.image}
+                alt={customLightbox.title}
+                className="w-full max-w-[1060px] object-contain rounded-xl shadow-xl border border-black/15 bg-white"
+              />
+              {customLightbox.subtitle && (
+                <p className="text-xs font-mono text-gray-600 text-center">
+                  {customLightbox.subtitle}
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -28,7 +28,7 @@ import {
 } from '../brand/BrandMotifs.jsx';
 import { COMMUNICATION_STRATEGY } from '../../data/communicationStrategyData.js';
 
-export default function CommunicationStrategyView({ onBackToHub, onOpenInstagram }) {
+export default function CommunicationStrategyView({ onBackToHub, onOpenInstagram, onOpenPost01Comparison }) {
   const [activeTab, setActiveTab] = useState('december'); // 'december' | 'january' | 'rules'
   const [selectedWeek, setSelectedWeek] = useState(1);
   const [editingPostId, setEditingPostId] = useState(null);
@@ -100,6 +100,15 @@ export default function CommunicationStrategyView({ onBackToHub, onOpenInstagram
           </div>
 
           <div className="flex items-center gap-2">
+            {onOpenPost01Comparison && (
+              <button
+                onClick={onOpenPost01Comparison}
+                className="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-[#4076E6] text-white hover:bg-[#D1211E] shadow-sm font-mono"
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Post 01: Single vs. 15 Carousel</span>
+              </button>
+            )}
             <button
               onClick={onOpenInstagram}
               className="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-[#000000] text-white hover:bg-[#D1211E] shadow-sm font-mono"

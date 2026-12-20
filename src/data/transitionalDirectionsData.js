@@ -396,7 +396,145 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
           purpose: 'Production crew sharing a candid moment in daylight within central safe zone.'
         }
       ]
-    )
+    ),
+    post01Comparison: {
+      comparisonBoard: '/assets/instagram/transitional/editorial_layer/post_01_single_vs_carousel_comparison.png',
+      allSlidesBoard: '/assets/instagram/transitional/editorial_layer/post_01_carousel_all_15_slides_board.png',
+      optionA: {
+        label: 'Option A · Single Photo',
+        title: '8 Feb 2017 Archive DJ Silhouette',
+        tileImage: '/assets/instagram/transitional/editorial_layer/grid_p01.jpg',
+        inFeedImage: '/assets/instagram/transitional/editorial_layer/post_01_infeed_preview.png',
+        rawSource: '/assets/archive/fb_2017_02_impossible_dj_silhouette.jpg',
+        summary: 'Single static post using the 8 Feb 2017 IMPOSSIBLE IS NOTHING Facebook archive DJ silhouette photograph.'
+      },
+      optionB: {
+        label: 'Option B · 15-Slide Carousel',
+        title: '10 Years in the Making — 15-Slide Archive Carousel',
+        slides: [
+          {
+            slideNumber: 1,
+            kicker: '01 // THE BEGINNING',
+            headline: '10 YEARS IN THE MAKING.',
+            note: 'Cobalt indoor DJ hall & beaming blue lights (Cover)',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_01.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_10.jpg'
+          },
+          {
+            slideNumber: 2,
+            kicker: 'WHERE IT ALL STARTED',
+            headline: 'IT STARTED WITH CONVERSATIONS.',
+            note: 'Friends on red cubes in twilight field',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_02.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_04.jpg'
+          },
+          {
+            slideNumber: 3,
+            kicker: '03 // PURE INTUITION',
+            headline: 'BORROWED CABLES & HONEST CRAFT.',
+            note: 'Close-up DJ hands on Allen & Heath mixer & cables',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_03.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_11.jpg'
+          },
+          {
+            slideNumber: 4,
+            kicker: '04 // EARLY ROOMS',
+            headline: 'SMALL ROOMS. BIG CONVICTION.',
+            note: 'B&W mezzanine overhead booth & diagonal beam',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_04.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_12.jpg'
+          },
+          {
+            slideNumber: 5,
+            kicker: 'FIRST STAGES',
+            headline: 'TWO SPEAKERS & A DREAM',
+            note: 'Misty blue indoor hall stage & PA stands',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_05.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_14.jpg'
+          },
+          {
+            slideNumber: 6,
+            kicker: '06 // SOUND & DETAIL',
+            headline: 'EVERY SET BUILT MOMENTUM.',
+            note: 'Cobalt truss stage & Xone:4D mixer',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_06.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_06.jpg'
+          },
+          {
+            slideNumber: 7,
+            kicker: 'SIDE BY SIDE',
+            headline: 'MUSIC SHARED SIDE BY SIDE',
+            note: 'Crimson & blue smoke booth duo',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_07.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_05.jpg'
+          },
+          {
+            slideNumber: 8,
+            kicker: 'PURE ENERGY',
+            headline: 'MOMENTS SHOULD NEVER FEEL ORDINARY.',
+            note: 'Rainbow prism stage rays silhouette',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_08.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_08.jpg'
+          },
+          {
+            slideNumber: 9,
+            kicker: '09 // OPEN HORIZONS',
+            headline: 'STEPPING OUT UNDER OPEN SKIES.',
+            note: 'Coral sunset palms & poolside gazebo',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_09.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_09.jpg'
+          },
+          {
+            slideNumber: 10,
+            kicker: 'COMMUNITY NIGHTS',
+            headline: '10 // WARMER NIGHTS TOGETHER',
+            note: 'Warm amber patio crowd around DJ gazebo',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_10.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_15.jpg'
+          },
+          {
+            slideNumber: 11,
+            kicker: 'SPACES OPENING UP',
+            headline: 'ONE RHYTHM ACROSS THE LAWN.',
+            note: 'Elevated canopy booth opening to lawn dancers',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_11.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_07.jpg'
+          },
+          {
+            slideNumber: 12,
+            kicker: '12 // PURE CONNECTION',
+            headline: 'BUILT BY EVERY SINGLE SMILE.',
+            note: 'Full uncropped panoramic tent celebration framed on Ivory mat',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_12.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_02.jpg'
+          },
+          {
+            slideNumber: 13,
+            kicker: 'SUNLIT DAYLIGHT SESSIONS',
+            headline: 'DAYS UNDER PALM SHADOWS.',
+            note: 'Daylight tropical beach gathering',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_13.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_01.jpg'
+          },
+          {
+            slideNumber: 14,
+            kicker: '14 // ISLAND HORIZONS',
+            headline: 'ESCAPE THE ORDINARY.',
+            note: 'Swan catamaran sailing across open ocean',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_14.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_03.jpg'
+          },
+          {
+            slideNumber: 15,
+            kicker: 'A NEW CHAPTER AHEAD',
+            headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
+            note: 'Golden sunset boat booth hands raised finale + CTA',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_15.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
+          }
+        ]
+      }
+    }
   },
 
   // =========================================================================

@@ -29,7 +29,7 @@ export default function App() {
       if (urlParams.get('view') === 'strategy' || window.location.hash === '#strategy') {
         return 'strategy';
       }
-      if (urlParams.get('view') === 'instagram' || window.location.hash === '#instagram') {
+      if (urlParams.get('view') === 'instagram' || urlParams.get('section') === 'post01' || window.location.hash === '#instagram') {
         return 'instagram';
       }
     }
@@ -167,6 +167,14 @@ export default function App() {
     }
   };
 
+  const handleOpenPost01Comparison = () => {
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', '?view=instagram&igGrid=dir-trans-01-editorial-layer&section=post01');
+    }
+    setCurrentView('instagram');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="relative min-h-screen">
       {currentView === 'strategy' ? (
@@ -179,11 +187,15 @@ export default function App() {
             setCurrentView('instagram');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          onOpenPost01Comparison={handleOpenPost01Comparison}
         />
       ) : currentView === 'instagram' ? (
         <InstagramGridShowroom
           onBackToWebsite={() => {
             setCurrentView('hub');
+            if (typeof window !== 'undefined') {
+              window.history.replaceState(null, '', window.location.pathname);
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenStrategy={() => {
@@ -202,6 +214,7 @@ export default function App() {
             setCurrentView('instagram');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          onOpenPost01Comparison={handleOpenPost01Comparison}
           onOpenStrategy={() => {
             setCurrentView('strategy');
             window.scrollTo({ top: 0, behavior: 'smooth' });

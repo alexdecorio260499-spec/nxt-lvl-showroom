@@ -13,6 +13,7 @@ export default function ShowroomHub({
   onExploreConcept,
   onOpenSummary,
   onOpenInstagram,
+  onOpenPost01Comparison,
   onOpenStrategy,
   comments
 }) {
@@ -210,30 +211,66 @@ export default function ShowroomHub({
           <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-15 pointer-events-none flex items-center justify-end pr-8">
             <RadiatingSpikesBurst size={140} />
           </div>
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 bg-[#D1211E] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded">
-                  NEW FOR TOMORROW'S PRESENTATION
-                </span>
-                <span className="text-xs font-mono text-[#4076E6] font-bold">
-                  SLIDES 22 & 23 STRATEGY
-                </span>
+          <div className="relative z-10 space-y-5">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2.5 py-0.5 bg-[#D1211E] text-white font-mono text-[10px] font-bold uppercase tracking-wider rounded">
+                    NEW POST 01 CAROUSEL MOCKUPS ADDED
+                  </span>
+                  <span className="text-xs font-mono text-[#4076E6] font-bold">
+                    OPTION A SINGLE vs. OPTION B 15-SLIDE ARCHIVE CAROUSEL
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                  Transitional Photo-First Directions + Post 01 Comparison Suite
+                </h3>
+                <p className="text-xs text-gray-300 leading-relaxed">
+                  Explore the 5 new <strong>Transitional Image-First Directions</strong> (<em>The Editorial Layer</em> featuring the new <strong>15-Slide Post 01 Archive Carousel</strong> vs. Single Photo comparison, plus <em>The Organic Frame</em>, <em>The Visual Signature</em>, <em>The Colour Accent</em> &amp; <em>The Documentary Story</em>).
+                </p>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-                Transitional Photo-First Directions + Complete Social Suite
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Explore the 5 new <strong>Transitional Image-First Directions</strong> (<em>The Editorial Layer</em>, <em>The Organic Frame</em>, <em>The Visual Signature</em>, <em>The Colour Accent</em>, <em>The Documentary Story</em>) alongside our 5 Studio Suites, Official Logo grids, 3×3 grids, 9:16 Stories &amp; Reels covers.
-              </p>
+              <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                <button
+                  onClick={onOpenPost01Comparison}
+                  className="px-5 py-3 rounded-xl bg-[#4076E6] hover:bg-white hover:text-[#000000] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-2"
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>Post 01: Single vs. 15 Carousel</span>
+                </button>
+                <button
+                  onClick={onOpenInstagram}
+                  className="px-5 py-3 rounded-xl bg-[#D1211E] hover:bg-white hover:text-[#000000] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-2"
+                >
+                  <Smartphone className="w-4 h-4" />
+                  <span>Open Social Identity Suite</span>
+                </button>
+              </div>
             </div>
-            <button
-              onClick={onOpenInstagram}
-              className="px-5 py-3 rounded-xl bg-[#D1211E] hover:bg-white hover:text-[#000000] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-2 flex-shrink-0"
+
+            {/* Direct Thumbnail Preview Strip of Post 01 Comparison & Carousel Slides */}
+            <div
+              onClick={onOpenPost01Comparison}
+              className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 pt-4 border-t border-white/10 cursor-pointer group"
+              title="Click to inspect Post 01 Single vs. 15-Slide Carousel Comparison"
             >
-              <Smartphone className="w-4 h-4" />
-              <span>Open Social Identity Suite</span>
-            </button>
+              {[
+                { label: 'Option A · Single', src: '/assets/instagram/transitional/editorial_layer/grid_p01.jpg' },
+                { label: 'Slide 01 · Cover', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_01.jpg' },
+                { label: 'Slide 04 · Rooms', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_04.jpg' },
+                { label: 'Slide 09 · Horizons', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_09.jpg' },
+                { label: 'Slide 12 · Panorama', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_12.jpg' },
+                { label: 'Slide 15 · Finale', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_15.jpg' }
+              ].map((thumb) => (
+                <div key={thumb.label} className="rounded-xl overflow-hidden bg-white/5 border border-white/15 group-hover:border-[#4076E6] transition-colors">
+                  <div className="aspect-square overflow-hidden">
+                    <img src={thumb.src} alt={thumb.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  </div>
+                  <div className="px-2 py-1 text-[9px] font-mono font-bold text-gray-200 truncate">
+                    {thumb.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
