@@ -439,19 +439,19 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
           },
           {
             slideNumber: 4,
-            kicker: '04 // EARLY ROOMS',
-            headline: 'SMALL ROOMS. BIG CONVICTION.',
-            note: 'B&W mezzanine overhead booth & diagonal beam',
+            kicker: '04 // SOUND & DETAIL',
+            headline: 'EVERY SET BUILT MOMENTUM.',
+            note: 'Cobalt truss stage & Xone:4D booth session',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_04.jpg',
-            rawSource: '/assets/archive/post01_carousel_raw/img_12.jpg'
+            rawSource: '/assets/archive/post01_carousel_raw/img_06.jpg'
           },
           {
             slideNumber: 5,
-            kicker: '05 // PURE ENERGY',
-            headline: 'MOMENTS SHOULD NEVER FEEL ORDINARY.',
-            note: 'Rainbow prism stage rays silhouette',
+            kicker: '05 // SPACES OPENING UP',
+            headline: 'ONE RHYTHM ACROSS THE LAWN.',
+            note: 'Elevated canopy booth opening onto the lawn dancefloor',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_05.jpg',
-            rawSource: '/assets/archive/post01_carousel_raw/img_08.jpg'
+            rawSource: '/assets/archive/post01_carousel_raw/img_07.jpg'
           },
           {
             slideNumber: 6,

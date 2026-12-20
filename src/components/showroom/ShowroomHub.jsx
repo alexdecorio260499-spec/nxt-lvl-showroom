@@ -256,8 +256,8 @@ export default function ShowroomHub({
               {[
                 { label: 'Option A · Single', src: '/assets/instagram/transitional/editorial_layer/grid_p01.jpg' },
                 { label: '01/08 · Cover', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_01.jpg' },
-                { label: '03/08 · Craft', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_03.jpg' },
-                { label: '05/08 · Energy', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_05.jpg' },
+                { label: '04/08 · Booth', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_04.jpg' },
+                { label: '05/08 · Lawn', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_05.jpg' },
                 { label: '06/08 · Panorama', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_06.jpg' },
                 { label: '08/08 · Finale', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_08.jpg' }
               ].map((thumb) => (
