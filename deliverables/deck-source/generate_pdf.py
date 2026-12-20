@@ -442,17 +442,17 @@ def build_slides():
 
           <!-- 3-COLUMN FOCUSED SHEET: PLACEHOLDER ARTWORK | IDEA, GOAL & REAL IMAGE BRIEF | READY CAPTION -->
           <div style="display:grid;grid-template-columns:535px 1fr 1.02fr;gap:22px;height:825px;">
-            <!-- LEFT: LARGE ARTWORK MOCKUP + CLEAR PLACEHOLDER LABEL -->
+            <!-- LEFT: LARGE ARTWORK MOCKUP + SOURCE BADGE -->
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div style="background:#FFFFFF;border:1.5px solid #D1D5DB;border-radius:20px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,0.06);flex:1;display:flex;flex-direction:column;justify-content:space-between;">
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <span class="h-ext" style="font-size:10px;color:{BLUE};">VISUAL LAYOUT PREVIEW (TEMPORARY MOCKUP)</span>
-                    <span style="font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;background:#FEF3C7;color:#92400E;">PLACEHOLDER</span>
+                    <span class="h-ext" style="font-size:10px;color:{BLUE};">{'VISUAL ARTWORK (READY TO PUBLISH)' if not pub.get('is_placeholder', True) else 'VISUAL LAYOUT PREVIEW (TEMPORARY MOCKUP)'}</span>
+                    <span style="font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;background:{'#DBEAFE' if not pub.get('is_placeholder', True) else '#FEF3C7'};color:{'#1E40AF' if not pub.get('is_placeholder', True) else '#92400E'};">{'ARCHIVE · 8 FEB 2017' if not pub.get('is_placeholder', True) else 'PLACEHOLDER'}</span>
                   </div>
                   <img src="{uri(pub['artwork'])}" style="width:100%;aspect-ratio:1/1;border-radius:14px;object-fit:cover;display:block;"/>
                 </div>
-                <div style="padding:12px 14px;border-radius:12px;background:#FEF3C7;border:1px solid #FDE68A;color:#92400E;font-size:12px;font-weight:700;line-height:1.42;">
+                <div style="padding:12px 14px;border-radius:12px;background:{'#F1F5FE' if not pub.get('is_placeholder', True) else '#FEF3C7'};border:1px solid {'#BFDBFE' if not pub.get('is_placeholder', True) else '#FDE68A'};color:{'#1E3A8A' if not pub.get('is_placeholder', True) else '#92400E'};font-size:12px;font-weight:700;line-height:1.42;">
                   {esc(pub['placeholder_note'])}
                 </div>
               </div>

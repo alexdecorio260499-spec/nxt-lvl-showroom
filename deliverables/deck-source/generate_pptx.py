@@ -428,12 +428,14 @@ def build_pptx():
                                 f"{pub['date']} · {pub['time']}  |  Pillar: {pub['pillar']}  |  Format: {pub['format']}",
                                 accent=pc, note=f"POST 0{pub['pos']} BRIEF")
 
-        # Left column: Large Square Single-Source Artwork Mockup + Placeholder Warning
+        # Left column: Large Square Single-Source Artwork + Source Status Badge
+        is_ph = pub.get("is_placeholder", True)
         add_rect(sl, 0.48, 1.38, 4.05, 5.04, fill=C_WHITE, line_color=C_BORDER, rounded=True)
-        add_pill(sl, 0.62, 1.48, 1.85, 0.22, "TEMPORARY PLACEHOLDER MOCKUP", bg=C_AMBER_BG, fg=C_AMBER_FG, size=6.8)
+        add_pill(sl, 0.62, 1.48, 1.95, 0.22, "TEMPORARY PLACEHOLDER MOCKUP" if is_ph else "ARCHIVE PHOTO · 8 FEB 2017",
+                 bg=C_AMBER_BG if is_ph else C_SKY, fg=C_AMBER_FG if is_ph else C_BLUE, size=6.8)
         add_image_cover(sl, pub["artwork"], 0.62, 1.76, 3.77, 3.77)
-        add_rect(sl, 0.62, 5.62, 3.77, 0.68, fill=C_AMBER_BG, rounded=True)
-        add_textbox(sl, 0.70, 5.68, 3.61, 0.56, pub["placeholder_note"], font=F_BODY, size=7.8, bold=True, color=C_AMBER_FG)
+        add_rect(sl, 0.62, 5.62, 3.77, 0.68, fill=C_AMBER_BG if is_ph else C_SKY, rounded=True)
+        add_textbox(sl, 0.70, 5.68, 3.61, 0.56, pub["placeholder_note"], font=F_BODY, size=7.8, bold=True, color=C_AMBER_FG if is_ph else C_BLUE)
 
         add_rect(sl, 0.48, 6.50, 4.05, 0.48, fill=C_WHITE, line_color=C_BORDER, rounded=True)
         add_textbox(sl, 0.62, 6.60, 2.35, 0.26, f"SLOT: {pub['date'].upper()}", font=F_BODY, size=8.0, bold=True, color=C_BLACK)

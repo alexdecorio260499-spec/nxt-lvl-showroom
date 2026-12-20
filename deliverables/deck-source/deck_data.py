@@ -155,13 +155,14 @@ PUBLICATIONS = [
         "photo_req": "Authentic non-corporate planning moment outdoors or in a creative workshop. Do NOT use office conference room photos.",
         "real_image_brief": "USE REAL ARCHIVE IMAGE: An authentic early-day behind-the-scenes photo of the founders or early crew gathered around a table with notebooks, laptops, cables, vinyl records or sketches before an early project. Daylight or warm indoor loft feel. NEVER use sterile boardroom/office stock photos.",
         "headline": "10 YEARS IN THE MAKING.",
-        "subtext": "Early sketches, borrowed cables & genuine curiosity.",
-        "typo_spec": "Made Tommy Condensed (White 66px drop headline) · Monument Extended top pill · Suisse Int'l subcopy.",
-        "graphics_spec": "Thin Cobalt Blue wavy edge stroke top-right; small 44px Circular Eye seal bottom-right; zero obstructing central graphics.",
-        "colour_usage": "88% natural courtyard light + #4076E6 Cobalt badge & wavy stroke + #D1211E secondary contour line.",
+        "subtext": "Early rooms, borrowed cables & genuine curiosity.",
+        "typo_spec": "Made Tommy Condensed (White 72px drop headline) · Monument Extended top pill · Suisse Int'l subcopy.",
+        "graphics_spec": "Thin Cobalt Blue wavy edge stroke top-right; small 48px Circular Eye seal bottom-right; zero obstructing central graphics.",
+        "colour_usage": "Natural steel-blue archive atmosphere + #4076E6 Cobalt badge & wavy stroke + #D1211E secondary contour line.",
         "artwork": art(TRANS_DIR, "grid_p01.jpg"),
-        "raw_photo": ph("tr_collective_planning.jpg"),
-        "placeholder_note": "PLACEHOLDER // tr_collective_planning.jpg — Replace with real founding team/planning archive photo if supplied.",
+        "raw_photo": os.path.join(ROOT, "public/assets/archive/fb_2017_02_impossible_dj_silhouette.jpg"),
+        "is_placeholder": False,
+        "placeholder_note": "REAL ARCHIVE ASSET // fb_2017_02_impossible_dj_silhouette.jpg — Sourced from NXT LVL 'IMPOSSIBLE IS NOTHING' album (8 Feb 2017).",
         "caption": (
             "10 YEARS IN THE MAKING.\n\n"
             "Every lasting story begins long before the first crowd arrives. Ten years ago, NXT LVL started with hand-sketched ideas, borrowed cables, late conversations and one stubborn conviction: moments should never feel ordinary.\n\n"
