@@ -16,6 +16,12 @@
 // =========================================================================
 
 const PLACEHOLDER_CATALOG = {
+  fb_2017_02_impossible_dj_silhouette: {
+    path: '/assets/archive/fb_2017_02_impossible_dj_silhouette.jpg',
+    isPlaceholder: false,
+    tag: 'ARCHIVE PHOTO // IMPOSSIBLE IS NOTHING (8 FEB 2017)',
+    desc: 'Authentic early NXT LVL photograph from the 8 Feb 2017 IMPOSSIBLE IS NOTHING Facebook album showing a DJ silhouette behind decks and speakers.'
+  },
   tr_collective_planning: {
     path: '/assets/placeholders/tr_collective_planning.jpg',
     tag: 'PLACEHOLDER // EARLY ORGANISERS (COURTYARD)',
@@ -238,7 +244,7 @@ const buildTransitionalPosts = (prefix, slug, roleLabels, photoKeys) => {
       subheadline: ch.sub,
       tileImage: `/assets/instagram/transitional/${slug}/grid_${num}.jpg`,
       image: phMeta.path,
-      isPlaceholder: true,
+      isPlaceholder: phMeta.isPlaceholder !== undefined ? phMeta.isPlaceholder : true,
       placeholderTag: phMeta.tag,
       placeholderDesc: phMeta.desc,
       caption: ch.caption,
@@ -316,7 +322,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
       'tr01',
       'editorial_layer',
       [
-        'P01 THE BEGINNING · Courtyard Plan',
+        'P01 THE BEGINNING · Archive 8 Feb 2017',
         'P02 FIRST MOMENTS · Pure Brick Room',
         'P03 THE EVOLUTION · Mauritius Stage',
         'P04 THE PEOPLE · Backstage Bond',
@@ -327,7 +333,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
         'P09 THE FUTURE · Open Sea Horizon'
       ],
       [
-        'tr_collective_planning',
+        'fb_2017_02_impossible_dj_silhouette',
         'ch02_loft_crowd',
         'tr_festival_valley_stage',
         'tr_backstage_collective',
