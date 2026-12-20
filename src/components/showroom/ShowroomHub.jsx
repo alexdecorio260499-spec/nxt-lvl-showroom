@@ -258,7 +258,7 @@ export default function ShowroomHub({
                 { label: '01/08 · Cover', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_01.jpg' },
                 { label: '04/08 · Booth', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_04.jpg' },
                 { label: '05/08 · Lawn', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_05.jpg' },
-                { label: '06/08 · Panorama', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_06.jpg' },
+                { label: '06/08 · Crowd', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_06.jpg' },
                 { label: '08/08 · Finale', src: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_08.jpg' }
               ].map((thumb) => (
                 <div key={thumb.label} className="rounded-xl overflow-hidden bg-white/5 border border-white/15 group-hover:border-[#4076E6] transition-colors">

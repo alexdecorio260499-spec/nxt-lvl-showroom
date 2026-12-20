@@ -457,9 +457,9 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
             slideNumber: 6,
             kicker: '06 // PURE CONNECTION',
             headline: 'BUILT BY EVERY SINGLE SMILE.',
-            note: 'Full uncropped panoramic tent celebration framed on Ivory mat',
+            note: 'Full-bleed warm outdoor gazebo & poolside community gathering',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_06.jpg',
-            rawSource: '/assets/archive/post01_carousel_raw/img_02.jpg'
+            rawSource: '/assets/archive/post01_carousel_raw/img_15.jpg'
           },
           {
             slideNumber: 7,
