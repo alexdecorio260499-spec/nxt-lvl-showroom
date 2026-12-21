@@ -678,7 +678,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
               if (!p01) return;
               openPostInspector(
                 { ...p01, _grid: activeGrid },
-                lenKey === 'full15' ? 'full15' : 'compact8',
+                lenKey || 'v2_8',
                 Math.max(0, slides.findIndex((x) => x.slideNumber === slide.slideNumber))
               );
             }}
@@ -2249,13 +2249,15 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
         const resolvedModalPost = resolvePostArtwork(selectedPost, modalGrid, { useExactSlideCrops });
         const hasP01Comparison = Boolean(modalGrid?.post01Comparison && selectedPost.gridPosition === 1);
         const compSlides =
-          inspectorVariant === 'full15'
+          inspectorVariant === 'v2_8'
+            ? (modalGrid?.post01Comparison?.optionBV2?.slides || [])
+            : inspectorVariant === 'full15'
             ? (modalGrid?.post01Comparison?.optionBFull?.slides || [])
             : (modalGrid?.post01Comparison?.optionB?.slides || []);
         const safeModalSlideIdx = compSlides.length ? Math.min(inspectorCarouselIdx, compSlides.length - 1) : 0;
         const activeCompSlide = compSlides[safeModalSlideIdx] || compSlides[0];
         const showingCarouselInModal =
-          hasP01Comparison && (inspectorVariant === 'compact8' || inspectorVariant === 'full15') && activeCompSlide;
+          hasP01Comparison && (inspectorVariant === 'v2_8' || inspectorVariant === 'compact8' || inspectorVariant === 'full15') && activeCompSlide;
         return (
           <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSelectedPost(null)}>
             <div
@@ -2285,6 +2287,20 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         >
                           Option A
                         </button>
+                        {modalGrid?.post01Comparison?.optionBV2 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setInspectorVariant('v2_8');
+                              setInspectorCarouselIdx(0);
+                            }}
+                            className={`px-2 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
+                              inspectorVariant === 'v2_8' ? 'bg-[#D1211E] text-white' : 'text-gray-600 hover:text-black'
+                            }`}
+                          >
+                            V2 · 8 Slides
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
@@ -2292,10 +2308,10 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                             setInspectorCarouselIdx(0);
                           }}
                           className={`px-2 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
-                            inspectorVariant === 'compact8' ? 'bg-[#D1211E] text-white' : 'text-gray-600 hover:text-black'
+                            inspectorVariant === 'compact8' ? 'bg-[#4076E6] text-white' : 'text-gray-600 hover:text-black'
                           }`}
                         >
-                          8 Slides
+                          V1 · 8 Slides
                         </button>
                         <button
                           type="button"
@@ -2304,7 +2320,7 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                             setInspectorCarouselIdx(0);
                           }}
                           className={`px-2 py-1 rounded text-[10px] font-mono font-bold uppercase transition-colors ${
-                            inspectorVariant === 'full15' ? 'bg-[#4076E6] text-white' : 'text-gray-600 hover:text-black'
+                            inspectorVariant === 'full15' ? 'bg-black text-white' : 'text-gray-600 hover:text-black'
                           }`}
                         >
                           15 Slides

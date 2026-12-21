@@ -400,6 +400,8 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
     post01Comparison: {
       comparisonBoard: '/assets/instagram/transitional/editorial_layer/post_01_single_vs_carousel_comparison.png',
       shortBoard: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_slides_board.png',
+      v2Board: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_slides_v2_board.png',
+      v1VsV2Board: '/assets/instagram/transitional/editorial_layer/post_01_v1_v2_comparison.png',
       allSlidesBoard: '/assets/instagram/transitional/editorial_layer/post_01_carousel_all_15_slides_board.png',
       optionA: {
         label: 'Option A · Single Photo',
@@ -475,6 +477,76 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
             headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
             note: 'Golden sunset boat booth hands raised finale + CTA',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_08.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
+          }
+        ]
+      },
+      optionBV2: {
+        label: 'Option B · Mockup V2 (8 Slides)',
+        title: '10 Years in the Making — Mockup V2 (8-Slide Alternate)',
+        slides: [
+          {
+            slideNumber: 1,
+            kicker: '01 // THE BEGINNING',
+            headline: '10 YEARS IN THE MAKING.',
+            note: 'Misty cobalt indoor hall stage & PA speaker stands (Cover)',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_01.jpg',
+            rawSource: '/assets/archive/post01_v2_raw/v2_s01.jpg'
+          },
+          {
+            slideNumber: 2,
+            kicker: 'WHERE IT ALL STARTED',
+            headline: 'IT STARTED WITH CONVERSATIONS.',
+            note: 'Friends on red cubes in twilight field (kept from V1)',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_02.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_04.jpg'
+          },
+          {
+            slideNumber: 3,
+            kicker: '03 // PURE INTUITION',
+            headline: 'BORROWED CABLES & HONEST CRAFT.',
+            note: 'Close-up DJ hands on Allen & Heath mixer (kept from V1)',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_03.jpg',
+            rawSource: '/assets/archive/post01_carousel_raw/img_11.jpg'
+          },
+          {
+            slideNumber: 4,
+            kicker: '04 // SOUND & FLOOR',
+            headline: 'EVERY SET BUILT MOMENTUM.',
+            note: 'Intimate red/magenta tent surround crowd right around the DJ booth',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_04.jpg',
+            rawSource: '/assets/archive/post01_v2_raw/v2_s04.jpg'
+          },
+          {
+            slideNumber: 5,
+            kicker: '05 // SPACES OPENING UP',
+            headline: 'ONE RHYTHM ACROSS THE FLOOR.',
+            note: 'Daytime white canopy floor gathering around decks & sound rig',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_05.jpg',
+            rawSource: '/assets/archive/post01_v2_raw/v2_s05.jpg'
+          },
+          {
+            slideNumber: 6,
+            kicker: '06 // PURE CONNECTION',
+            headline: 'BUILT BY EVERY SINGLE SMILE.',
+            note: 'Joyful front-row arms raised together in celebration',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_06.jpg',
+            rawSource: '/assets/archive/post01_v2_raw/v2_s06.jpg'
+          },
+          {
+            slideNumber: 7,
+            kicker: '07 // SUNLIT SESSIONS',
+            headline: 'DAYS UNDER PALM SHADOWS.',
+            note: 'Barefoot tropical sand gathering under wooden palm thatch shelter',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_07.jpg',
+            rawSource: '/assets/archive/post01_v2_raw/v2_s07.jpg'
+          },
+          {
+            slideNumber: 8,
+            kicker: 'A NEW CHAPTER AHEAD',
+            headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
+            note: 'Golden sunset boat booth hands raised finale + CTA (kept from V1)',
+            image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_08.jpg',
             rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
           }
         ]

@@ -53,13 +53,17 @@ export default function OwnerExportModal({
   }, [isOpen, initialVariant, defaultCaption]);
 
   useEffect(() => {
-    if (selectedVariant === 'compact8') {
+    if (selectedVariant === 'v2_8') {
       setOwnerNote(
-        'Recommended 8-slide tight edit: keeps only the highest-impact frames from 2017 club rooms, craft, crowd energy, island daylight & sunset finale CTA.'
+        'Mockup V2 (8-slide alternate): retains Slides 02, 03 & 08 from V1 while introducing 5 intimate crowd & palm-shelter scenes (all 8K mastered).'
+      );
+    } else if (selectedVariant === 'compact8') {
+      setOwnerNote(
+        'Mockup V1 (approved 8-slide edit): keeps high-impact frames from 2017 cobalt clubs, craft, truss, lawn canopy & poolside crowd (all 8K mastered).'
       );
     } else if (selectedVariant === 'full15') {
       setOwnerNote(
-        'Extended 15-slide archive carousel featuring every uploaded photograph across the full 10-year progression.'
+        'Extended 15-slide archive carousel featuring all 15 original photographs across the full 10-year progression.'
       );
     } else {
       setOwnerNote(
@@ -70,9 +74,18 @@ export default function OwnerExportModal({
 
   const getActiveConfig = () => {
     if (!comparison) return null;
+    if (selectedVariant === 'v2_8' && comparison.optionBV2) {
+      return {
+        variantKey: 'Mockup_V2_8_Slides',
+        optionLabel: comparison.optionBV2.label,
+        optionTitle: comparison.optionBV2.title,
+        slides: comparison.optionBV2.slides || [],
+        singleImageUrl: ''
+      };
+    }
     if (selectedVariant === 'compact8' && comparison.optionB) {
       return {
-        variantKey: '8_Slides_Tight_Edit',
+        variantKey: 'Mockup_V1_8_Slides',
         optionLabel: comparison.optionB.label,
         optionTitle: comparison.optionB.title,
         slides: comparison.optionB.slides || [],
@@ -250,9 +263,14 @@ export default function OwnerExportModal({
               <div className="grid grid-cols-1 gap-2">
                 {[
                   {
+                    key: 'v2_8',
+                    title: 'Option B · Mockup V2 (8 Slides — Alternate)',
+                    desc: 'Kept Slides 02, 03, 08 + 5 new crowd/tent scenes (UHD / 8K)'
+                  },
+                  {
                     key: 'compact8',
-                    title: 'Option B · 8-Slide Tight Edit (Recommended)',
-                    desc: 'Faster swipe pacing with zero repetitive booth shots'
+                    title: 'Option B · Mockup V1 (8 Slides — Approved)',
+                    desc: 'Cobalt booth, lawn canopy & poolside 8-slide cut (UHD / 8K)'
                   },
                   {
                     key: 'full15',
