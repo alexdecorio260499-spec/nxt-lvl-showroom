@@ -489,7 +489,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
             slideNumber: 1,
             kicker: '01 // THE BEGINNING',
             headline: '10 YEARS IN THE MAKING.',
-            note: 'Misty cobalt indoor hall stage & PA speaker stands (Cover)',
+            note: 'Outdoor truss booth with blue/red lighting & crowd facing stage (Cover)',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_01.jpg',
             rawSource: '/assets/archive/post01_v2_raw/v2_s01.jpg'
           },
