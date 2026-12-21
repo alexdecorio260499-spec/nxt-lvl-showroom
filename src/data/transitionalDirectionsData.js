@@ -475,7 +475,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
             slideNumber: 8,
             kicker: 'A NEW CHAPTER AHEAD',
             headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
-            note: 'Golden sunset boat booth hands raised finale + CTA',
+            note: 'Golden sunset boat booth hands raised finale — A New Chapter Ahead',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8/slide_08.jpg',
             rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
           }
@@ -545,7 +545,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
             slideNumber: 8,
             kicker: 'A NEW CHAPTER AHEAD',
             headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
-            note: 'Golden sunset boat booth hands raised finale + CTA (kept from V1)',
+            note: 'Golden sunset boat booth hands raised finale — A New Chapter Ahead (kept from V1)',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel_8_v2/slide_08.jpg',
             rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
           }
@@ -671,7 +671,7 @@ export const TRANSITIONAL_DIRECTIONS_DATA = [
             slideNumber: 15,
             kicker: 'A NEW CHAPTER AHEAD',
             headline: 'ONE JOURNEY. COUNTLESS CONNECTIONS.',
-            note: 'Golden sunset boat booth hands raised finale + CTA',
+            note: 'Golden sunset boat booth hands raised finale — A New Chapter Ahead',
             image: '/assets/instagram/transitional/editorial_layer/post_01_carousel/slide_15.jpg',
             rawSource: '/assets/archive/post01_carousel_raw/img_13.jpg'
           }
