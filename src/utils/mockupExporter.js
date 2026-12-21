@@ -411,6 +411,43 @@ export function triggerDownload(blobOrUrl, filename) {
 }
 
 /**
+ * Fetches an image asset as a Blob and downloads it cleanly with the given filename.
+ */
+export async function downloadFileFromUrl(url, filename) {
+  if (!url) return false;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    triggerDownload(blob, filename || url.split('/').pop() || 'download.jpg');
+    return true;
+  } catch {
+    triggerDownload(url, filename || url.split('/').pop() || 'download.jpg');
+    return true;
+  }
+}
+
+/**
+ * Downloads a clean ready-to-post .zip containing ONLY the numbered carousel slide JPGs.
+ */
+export async function exportPostSlidesZip({ variantKey = 'V2', slides = [] }) {
+  if (!slides.length) return { fileCount: 0 };
+  const entries = [];
+  for (const sl of slides) {
+    const num = String(sl.slideNumber).padStart(2, '0');
+    const res = await fetch(sl.image);
+    const buf = await res.arrayBuffer();
+    entries.push({
+      name: `NXT_LVL_Post01_${variantKey}_Slide_${num}.jpg`,
+      data: new Uint8Array(buf)
+    });
+  }
+  const zipBlob = buildZipArchive(entries);
+  triggerDownload(zipBlob, `NXT_LVL_Post01_${variantKey}_Ready_To_Post_Slides.zip`);
+  return { fileCount: entries.length };
+}
+
+/**
  * Builds and downloads a self-contained .zip bundle for owner approval & posting:
  *  - 01_Owner_Confirmation_Mockup.png
  *  - slides/slide_XX.jpg (all selected slides)

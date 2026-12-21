@@ -42,6 +42,7 @@ import {
   IntertwinedWavySMark,
   BRAND_COLORS
 } from '../brand/BrandMotifs.jsx';
+import { downloadFileFromUrl, exportPostSlidesZip } from '../../utils/mockupExporter.js';
 
 export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy }) {
   const initialParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -2413,14 +2414,45 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                         {showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage}
                       </span>
                     </div>
-                    <a
-                      href={showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-[#4076E6] text-white text-[11px] font-bold uppercase hover:bg-[#D1211E] transition-colors shrink-0"
-                    >
-                      Open High-Res
-                    </a>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const assetUrl = showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage;
+                          const dlName = showingCarouselInModal
+                            ? `NXT_LVL_Post01_${inspectorVariant === 'v2_8' ? 'V2' : inspectorVariant === 'compact8' ? 'V1' : '15_Slides'}_Slide_${String(activeCompSlide.slideNumber).padStart(2, '0')}.jpg`
+                            : assetUrl.split('/').pop() || 'NXT_LVL_Post.jpg';
+                          downloadFileFromUrl(assetUrl, dlName);
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-[#D1211E] text-white text-[11px] font-bold uppercase hover:bg-black transition-colors flex items-center gap-1.5"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download Image</span>
+                      </button>
+                      {showingCarouselInModal && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            exportPostSlidesZip({
+                              variantKey: inspectorVariant === 'v2_8' ? 'V2' : inspectorVariant === 'compact8' ? 'V1' : '15_Slides',
+                              slides: compSlides
+                            })
+                          }
+                          className="px-3 py-1.5 rounded-lg bg-black text-white text-[11px] font-bold uppercase hover:bg-[#4076E6] transition-colors flex items-center gap-1.5"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>All {compSlides.length} (.ZIP)</span>
+                        </button>
+                      )}
+                      <a
+                        href={showingCarouselInModal ? activeCompSlide.image : resolvedModalPost.tileImage}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-3 py-1.5 rounded-lg bg-[#4076E6] text-white text-[11px] font-bold uppercase hover:bg-[#D1211E] transition-colors"
+                      >
+                        Open High-Res
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -2508,6 +2540,17 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                 </h4>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = activeGrid.boardImage.endsWith('.png') ? activeGrid.boardImage.replace('board_preview.png', 'board_3240.png') : activeGrid.boardImage;
+                    downloadFileFromUrl(url, `${activeGrid.id || 'nxtlvl'}_board.jpg`);
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-[#D1211E] text-white text-xs font-mono font-bold hover:bg-black transition-colors flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download</span>
+                </button>
                 <a
                   href={activeGrid.boardImage.endsWith('.png') ? activeGrid.boardImage.replace('board_preview.png', 'board_3240.png') : activeGrid.boardImage}
                   target="_blank"
@@ -2559,6 +2602,14 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                 </h4>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => downloadFileFromUrl(activeGrid.presentationBoard, `${activeGrid.id || 'nxtlvl'}_presentation_board.jpg`)}
+                  className="px-3 py-1.5 rounded-lg bg-black text-white text-xs font-mono font-bold hover:bg-[#4076E6] transition-colors flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download</span>
+                </button>
                 <a
                   href={activeGrid.presentationBoard}
                   target="_blank"
@@ -2610,6 +2661,14 @@ export default function InstagramGridShowroom({ onBackToWebsite, onOpenStrategy 
                 </h4>
               </div>
               <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => downloadFileFromUrl(customLightbox.image, customLightbox.image.split('/').pop() || 'NXT_LVL_Image.png')}
+                  className="px-3 py-1.5 rounded-lg bg-[#D1211E] text-white text-xs font-mono font-bold hover:bg-black transition-colors flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Image</span>
+                </button>
                 <a
                   href={customLightbox.image}
                   target="_blank"

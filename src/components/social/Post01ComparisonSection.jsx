@@ -6,11 +6,13 @@ import {
   Camera,
   Download,
   ExternalLink,
+  FileArchive,
   Image as ImageIcon,
   Layers,
   Sparkles,
   Maximize2
 } from 'lucide-react';
+import { downloadFileFromUrl, exportPostSlidesZip } from '../../utils/mockupExporter.js';
 
 /**
  * Interactive comparison showcase for Post 01 ('10 YEARS IN THE MAKING.'):
@@ -27,6 +29,7 @@ export default function Post01ComparisonSection({
   const [slideIdx, setSlideIdx] = useState(0);
   const [optionAView, setOptionAView] = useState('square'); // 'square' | 'infeed'
   const [galleryTab, setGalleryTab] = useState('slides'); // 'slides' | 'boards' | 'raw'
+  const [isDownloadingAll, setIsDownloadingAll] = useState(false);
 
   if (!comparison) return null;
 
@@ -37,9 +40,20 @@ export default function Post01ComparisonSection({
       : carouselLength === 'full15' && optionBFull
       ? optionBFull
       : optionB;
+  const variantTag = carouselLength === 'v2_8' ? 'V2' : carouselLength === 'compact8' ? 'V1' : '15_Slides';
   const slides = activeOptionB?.slides || [];
   const safeIdx = slides.length ? Math.min(slideIdx, slides.length - 1) : 0;
   const activeSlide = slides[safeIdx] || slides[0];
+
+  const handleDownloadAllSlides = async () => {
+    if (!slides.length || isDownloadingAll) return;
+    setIsDownloadingAll(true);
+    try {
+      await exportPostSlidesZip({ variantKey: variantTag, slides });
+    } finally {
+      setIsDownloadingAll(false);
+    }
+  };
 
   const handleLengthChange = (nextLen) => {
     setCarouselLength(nextLen);
@@ -76,6 +90,15 @@ export default function Post01ComparisonSection({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadAllSlides}
+            disabled={isDownloadingAll || !slides.length}
+            className="px-4 py-2.5 rounded-xl bg-[#4076E6] hover:bg-black text-white font-mono text-xs font-bold uppercase transition-colors flex items-center gap-2 shadow-md disabled:opacity-60"
+          >
+            <FileArchive className="w-4 h-4" />
+            <span>{isDownloadingAll ? 'Zipping Slides...' : `Download All ${slides.length} Slides (.ZIP)`}</span>
+          </button>
           {onOpenOwnerExport && (
             <button
               type="button"
@@ -193,17 +216,34 @@ export default function Post01ComparisonSection({
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-gray-700 leading-relaxed">{optionA.summary}</p>
-            {onOpenOwnerExport && (
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <p className="text-xs text-gray-700 leading-relaxed flex-1 min-w-[160px]">{optionA.summary}</p>
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => onOpenOwnerExport('single')}
-                className="px-2.5 py-1.5 rounded-lg border border-black/20 hover:bg-black hover:text-white font-mono text-[10px] font-bold uppercase shrink-0 transition-colors"
+                onClick={() =>
+                  downloadFileFromUrl(
+                    optionAView === 'infeed' ? optionA.inFeedImage : optionA.tileImage,
+                    optionAView === 'infeed'
+                      ? 'NXT_LVL_Post01_OptionA_InFeed.png'
+                      : 'NXT_LVL_Post01_OptionA_1080x1080.jpg'
+                  )
+                }
+                className="px-2.5 py-1.5 rounded-lg bg-[#4076E6] hover:bg-black text-white font-mono text-[10px] font-bold uppercase flex items-center gap-1 transition-colors"
               >
-                Export A ↗
+                <Download className="w-3 h-3" />
+                <span>Download</span>
               </button>
-            )}
+              {onOpenOwnerExport && (
+                <button
+                  type="button"
+                  onClick={() => onOpenOwnerExport('single')}
+                  className="px-2.5 py-1.5 rounded-lg border border-black/20 hover:bg-black hover:text-white font-mono text-[10px] font-bold uppercase transition-colors"
+                >
+                  Export A ↗
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -384,6 +424,31 @@ export default function Post01ComparisonSection({
                   </div>
                 </div>
 
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadFileFromUrl(
+                        activeSlide.image,
+                        `NXT_LVL_Post01_${variantTag}_Slide_${String(activeSlide.slideNumber).padStart(2, '0')}.jpg`
+                      )
+                    }
+                    className="py-2.5 px-3 rounded-xl bg-[#4076E6] hover:bg-[#D1211E] text-white font-mono text-[11px] font-bold uppercase transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download Slide {String(activeSlide.slideNumber).padStart(2, '0')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadAllSlides}
+                    disabled={isDownloadingAll}
+                    className="py-2.5 px-3 rounded-xl bg-black hover:bg-[#4076E6] text-white font-mono text-[11px] font-bold uppercase transition-colors flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-60"
+                  >
+                    <FileArchive className="w-3.5 h-3.5" />
+                    <span>{isDownloadingAll ? 'Zipping...' : `All ${slides.length} (.ZIP)`}</span>
+                  </button>
+                </div>
+
                 {onOpenOwnerExport && (
                   <button
                     type="button"
@@ -458,6 +523,20 @@ export default function Post01ComparisonSection({
                     >
                       {String(sl.slideNumber).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
                     </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        downloadFileFromUrl(
+                          sl.image,
+                          `NXT_LVL_Post01_${variantTag}_Slide_${String(sl.slideNumber).padStart(2, '0')}.jpg`
+                        );
+                      }}
+                      title={`Download Slide ${String(sl.slideNumber).padStart(2, '0')} (.JPG)`}
+                      className="absolute top-1.5 right-1.5 p-1.5 rounded-lg bg-white/95 hover:bg-[#4076E6] text-black hover:text-white border border-black/15 shadow-sm transition-colors"
+                    >
+                      <Download className="w-3 h-3" />
+                    </button>
                   </div>
                   <div className="p-2 space-y-0.5">
                     <div className="text-[9px] font-mono font-bold text-[#4076E6] truncate">
@@ -602,6 +681,17 @@ export default function Post01ComparisonSection({
                     <Camera className="w-2.5 h-2.5" />
                     {sl.rawSource.split('/').pop()}
                   </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      downloadFileFromUrl(sl.rawSource, sl.rawSource.split('/').pop());
+                    }}
+                    title={`Download raw archive ${sl.rawSource.split('/').pop()}`}
+                    className="absolute top-1.5 right-1.5 p-1.5 rounded-lg bg-white/95 hover:bg-[#4076E6] text-black hover:text-white border border-black/15 shadow-sm transition-colors"
+                  >
+                    <Download className="w-3 h-3" />
+                  </button>
                 </div>
                 <div className="p-2 flex items-center justify-between gap-1 text-[10px] font-mono">
                   <span className="font-bold text-black">Used on Slide {String(sl.slideNumber).padStart(2, '0')}</span>
