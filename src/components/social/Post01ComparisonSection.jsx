@@ -307,7 +307,7 @@ export default function Post01ComparisonSection({
                 <div className="bg-white rounded-xl p-3.5 border border-black/10 space-y-2">
                   <div className="flex items-center justify-between text-[10px] font-mono">
                     <span className="font-black text-[#D1211E]">SLIDE {String(activeSlide.slideNumber).padStart(2, '0')} / {slides.length}</span>
-                    <span className="text-gray-400">1080 × 1080</span>
+                    <span className="text-gray-400">{carouselLength === 'compact8' ? '2160 × 2160 UHD (8K MASTERED)' : '1080 × 1080'}</span>
                   </div>
                   <div className="text-[11px] font-mono font-bold text-[#4076E6] uppercase">
                     {activeSlide.kicker}
@@ -338,7 +338,7 @@ export default function Post01ComparisonSection({
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#4076E6] hover:underline mt-0.5"
                     >
-                      <span>Open 1080×1080 JPG</span>
+                      <span>{carouselLength === 'compact8' ? 'Open 2160×2160 JPG' : 'Open 1080×1080 JPG'}</span>
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   </div>
@@ -365,9 +365,9 @@ export default function Post01ComparisonSection({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex flex-wrap bg-[#FAF9F6] p-1 rounded-xl border border-black/15 gap-1">
             {[
-              ['slides', `All ${slides.length} Carousel Slides (1080×1080)`],
+              ['slides', `All ${slides.length} Carousel Slides (${carouselLength === 'compact8' ? '2160×2160 UHD' : '1080×1080'})`],
               ['boards', 'Master Overview & Comparison Boards'],
-              ['raw', `${slides.length} Source Archive Photos`]
+              ['raw', `${slides.length} Enhanced Source Photos (4K)`]
             ].map(([tabKey, tabLabel]) => (
               <button
                 key={tabKey}
